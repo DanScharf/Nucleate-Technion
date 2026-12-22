@@ -165,7 +165,7 @@ async function purgeOld(){ if(S.purged||!isAdmin()) return; S.purged=true; const
 
 const whenExists = (col,id) => new Promise(res=>{ let n=0; const tick=()=>{ if(S[col].some(x=>x.id===id)||++n>40) return res(); setTimeout(tick,50); }; tick(); });
 // ───────── render loop ─────────
-window.__APP_BUILD="202612221800";
+window.__APP_BUILD="202612221900";
 let raf=0, renderFails=0; function render(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ try{ doRender(); renderFails=0; }catch(err){ console.error(err); if(++renderFails<3) return; const m=$("#main"); if(m) m.innerHTML=`<div class="empty"><b>Something went wrong showing this page</b>Try a hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). If it keeps happening, send a screenshot of this message to Dan.<br><br><code style="font-size:12px">${esc(String(err&&err.message||err))}</code><br><br><button class="btn pri" onclick="location.reload()">Reload</button></div>`; } }); }
 const NAV=[["home","Home",[]],["news","Newsletter",[["board","Pipeline"],["issue","This issue"],["sources","Sources"],["inbox","Suggestions"],["archive","Archive"]]],["events","Events",[["events","Event planner"],["calendar","Calendar"]]],["team","Team",[["tasks","Tasks"],["contacts","Contacts"],["team","People & access"]]]];
 const sectionOf = v => v==="home"?"home":["board","issue","sources","inbox","archive","places"].includes(v)?"news":["events","event","calendar"].includes(v)?"events":["tasks","contacts","team"].includes(v)?"team":"";
@@ -458,7 +458,7 @@ const flyPref = (k,def) => { try{ return localStorage.getItem(k)||def; }catch{ r
 const flyerLang = () => flyPref("flyerLang","en")==="he"? "he" : "en";
 function flyerItem(i, big, T){ const d=parseD(i.date||i.deadline); const where=i.city||i.location; const f=(x,o)=>x.toLocaleDateString(T.loc,o);
   return {title:clip(i.title,110),
-    desc: big? clip(i.summary||i.why,220) : "",
+    desc: clip(i.summary||i.why, big? 220 : 90),    // events: a short paragraph; everything else: one line
     when: i.date? f(parseD(i.date),{weekday:"short",day:"numeric",month:"short"}) : "", where: where? clip(where,40) : (i.online? T.online : ""),
     deadline: i.deadline&&daysTo(i.deadline)>=0? T.by+f(parseD(i.deadline),{day:"numeric",month:"short"}) : "",
     tags:[i.region==="abroad"?T.abroad:i.region==="israel"?T.israel:""].filter(Boolean),

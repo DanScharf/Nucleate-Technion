@@ -39,7 +39,6 @@ const CSS = `
 .nlf .f-sh .f-tt{background:var(--c);color:#fff;font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:8px}
 .nlf[dir=rtl] .f-sh .f-tt{letter-spacing:0;font-size:17px}
 .nlf .f-sh .f-rule{flex:1;height:2px;background:var(--c);opacity:.35}
-.nlf .f-sh .f-c{color:var(--c);font-weight:800;font-size:16px}
 .nlf .f-feat .f-sh .f-tt{font-size:17px;padding:8px 16px}
 .nlf .f-kind{font-size:16px;font-weight:800;color:var(--c);margin:12px 0 2px}
 .nlf .f-lvl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:10px 0 2px}
@@ -58,7 +57,8 @@ const CSS = `
 .nlf .f-ev .f-x{flex:1;min-width:0}
 .nlf .f-it{display:block;padding:10px 0}
 .nlf .f-it .f-ti{font-size:18px}
-.nlf .f-it .f-mt{font-size:14.5px}
+.nlf .f-it .f-ds{font-size:15px;line-height:1.35;margin-top:3px}
+.nlf .f-it .f-mt{font-size:14.5px;margin-top:3px}
 .nlf.t-list .f-blk:not(.f-start) .f-ev{border-top:1px solid #D3E4E1}
 .nlf.t-list .f-blk:not(.f-start) .f-it{border-top:1px solid var(--line)}
 .nlf .f-ft{flex:none;display:flex;align-items:center;gap:16px;padding:14px 40px;background:var(--navy);color:#EAF2FA}
@@ -79,9 +79,9 @@ function html(d){
   const meta = (i,withDate) => [withDate&&i.when, i.where, i.deadline, ...(i.tags||[])].filter(Boolean).map(esc).join("  ·  ");
   const link = (i,inner,cls) => `<div class="${cls}">${inner}</div>`;
   const ev = (i,soon) => link(i, `<div class="f-date${i.day?"":" f-none"}"><b>${esc(i.day||"–")}</b><span>${esc(i.mon||"")}</span></div><div class="f-x">${soon?`<div class="f-wk">${esc(U.thisWeek||"This week")}</div>`:""}<div class="f-ti" dir="auto">${esc(i.title)}</div>${i.desc?`<div class="f-ds" dir="auto">${esc(i.desc)}</div>`:""}${meta(i,false)?`<div class="f-mt" dir="auto">${meta(i,false)}</div>`:""}</div>`, "f-ev");
-  const it = i => { const m=meta(i,true); return link(i, `<div class="f-ti" dir="auto">${esc(i.title)}</div>${m?`<div class="f-mt" dir="auto">${m}</div>`:""}`, "f-it"); };
+  const it = i => { const m=meta(i,true); return link(i, `<div class="f-ti" dir="auto">${esc(i.title)}</div>${i.desc?`<div class="f-ds" dir="auto">${esc(i.desc)}</div>`:""}${m?`<div class="f-mt" dir="auto">${m}</div>`:""}`, "f-it"); };
   // Each item is a block; headings travel with the first item under them, so a heading never ends up alone at the bottom of a column.
-  const blocks = s => { const n=s.groups.reduce((a,g)=>a+g.items.length,0); let head=`<div class="f-sh"><span class="f-tt">${esc(s.title)}</span><span class="f-rule"></span><span class="f-c">${n}</span></div>`; let out=""; let first=true; const big=feat.has(s.key); const sc=SEC_C[s.key]||SEC_C.events;
+  const blocks = s => { let head=`<div class="f-sh"><span class="f-tt">${esc(s.title)}</span><span class="f-rule"></span></div>`; let out=""; let first=true; const big=feat.has(s.key); const sc=SEC_C[s.key]||SEC_C.events;
     s.groups.forEach(g=>{ head+=(g.kind?`<div class="f-kind">${esc(g.kind)}</div>`:"")+(g.label?`<div class="f-lvl">${esc(g.label)}</div>`:"");
       g.items.forEach((i,ix)=>{ out+=`<div class="f-blk${first?" f-start":""}" style="--c:${sc[0]};--cs:${sc[1]}">${ix===0?head:""}${big?ev(i,s.key==="soon"):it(i)}</div>`; first=false; }); head=""; });
     return out; };
