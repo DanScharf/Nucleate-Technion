@@ -165,7 +165,7 @@ async function purgeOld(){ if(S.purged||!isAdmin()) return; S.purged=true; const
 
 const whenExists = (col,id) => new Promise(res=>{ let n=0; const tick=()=>{ if(S[col].some(x=>x.id===id)||++n>40) return res(); setTimeout(tick,50); }; tick(); });
 // ───────── render loop ─────────
-window.__APP_BUILD="202612221900";
+window.__APP_BUILD="202612222000";
 let raf=0, renderFails=0; function render(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ try{ doRender(); renderFails=0; }catch(err){ console.error(err); if(++renderFails<3) return; const m=$("#main"); if(m) m.innerHTML=`<div class="empty"><b>Something went wrong showing this page</b>Try a hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). If it keeps happening, send a screenshot of this message to Dan.<br><br><code style="font-size:12px">${esc(String(err&&err.message||err))}</code><br><br><button class="btn pri" onclick="location.reload()">Reload</button></div>`; } }); }
 const NAV=[["home","Home",[]],["news","Newsletter",[["board","Pipeline"],["issue","This issue"],["sources","Sources"],["inbox","Suggestions"],["archive","Archive"]]],["events","Events",[["events","Event planner"],["calendar","Calendar"]]],["team","Team",[["tasks","Tasks"],["contacts","Contacts"],["team","People & access"]]]];
 const sectionOf = v => v==="home"?"home":["board","issue","sources","inbox","archive","places"].includes(v)?"news":["events","event","calendar"].includes(v)?"events":["tasks","contacts","team"].includes(v)?"team":"";
@@ -432,12 +432,44 @@ function issueItems(){
   its.forEach(i=>{ const d=i.date?daysTo(i.date):(i.deadline?daysTo(i.deadline):null); if(d!==null&&d>=0&&d<=7){out.soon.push(i);return;} const s=SECTIONS.find(s=>s.types&&s.types.includes(i.type)); (out[s?s.key:"resources"]).push(i); });
   for(const k in out) out[k].sort(order); return out;
 }
+// ---- One language for the picture and the message ----
+// Texts written in the other language are translated (Chrome's built-in translator, or typed by hand) and kept in this browser.
+const HE_RE=/[\u0590-\u05FF]/g, LAT_RE=/[A-Za-z]/g;
+const langOf = t => { t=String(t||""); const h=(t.match(HE_RE)||[]).length, l=(t.match(LAT_RE)||[]).length; return !h&&!l? "" : h>=l? "he" : "en"; };
+const TR_STORE="nlf-tr";
+const TRC=(()=>{ try{ return JSON.parse(localStorage.getItem(TR_STORE)||"{}")||{}; }catch{ return {}; } })();
+const trSave=()=>{ try{ localStorage.setItem(TR_STORE, JSON.stringify(TRC)); }catch{} };
+const trKey=(to,t)=>to+"|"+String(t).trim();
+// A text in the chosen language: as typed, or its translation when there is one.
+function inLang(t, to){ t=String(t||"").trim(); if(!t) return t; const l=langOf(t); if(!l||l===to) return t; return TRC[trKey(to,t)] || t; }
+const needsTr=(t,to)=>{ t=String(t||"").trim(); const l=langOf(t); return !!t&&!!l&&l!==to&&!TRC[trKey(to,t)]; };
+// Every title, description and place that goes into this issue's picture and message.
+function trFields(){ const out=[], seen=new Set(); Object.values(issueItems()).flat().forEach(i=>[["title",i.title],["desc",i.summary||i.why],["where",i.city||i.location]].forEach(([f,t])=>{ t=String(t||"").trim(); if(t&&!seen.has(t)){ seen.add(t); out.push({f,t}); } })); return out; }
+let trBusy=false;
+async function autoTranslate(to, quiet){
+  const todo=trFields().map(x=>x.t).filter(t=>needsTr(t,to)); if(!todo.length||trBusy) return;
+  if(!("Translator" in self)){ if(!quiet) toast("Automatic translation works in Chrome on a computer. You can type the translations under the picture."); return; }
+  trBusy=true; toast(`Translating ${plural(todo.length,"text")}…`);
+  try{ const tr=await Translator.create({sourceLanguage:to==="he"?"en":"he", targetLanguage:to});
+    for(const t of todo){ TRC[trKey(to,t)]=(await tr.translate(t)).trim(); }
+    trSave(); toast(`Translated ${plural(todo.length,"text")}. Check them under the picture.`); }
+  catch(e){ console.error(e); toast("Couldn't translate automatically here. You can type the translations under the picture."); }
+  finally{ trBusy=false; render(); }
+}
+// Re-draw the picture preview and the message without re-rendering the page (keeps the cursor in the box being typed in).
+function refreshOutputs(){ const pv=$("#flyerPrev"); if(pv&&window.__flyer){ pv.innerHTML=window.__flyer.html(flyerData()); window.__flyer.fit(pv); } const b=document.querySelector(".bubble"); if(b) b.innerHTML=waHtml(composeText()); }
+function trPanel(){ const L=flyerLang(); const fs=trFields().filter(x=>{ const l=langOf(x.t); return l&&l!==L; }); if(!fs.length) return "";
+  const missing=fs.filter(x=>needsTr(x.t,L)).length; const other=L==="he"?"English":"Hebrew", target=L==="he"?"Hebrew":"English";
+  const lab={title:"Title",desc:"Description",where:"Place"};
+  return `<details class="sec" style="margin-top:14px"${missing?" open":""}><summary style="cursor:pointer"><b>${plural(fs.length,"text")} written in ${other}</b> · ${missing?`<span style="color:var(--warn,#B45309)">${missing} not translated yet</span>`:"all translated to "+target}</summary>
+    <div class="toolbar" style="margin:10px 0 6px"><button class="btn sm" data-act="tr-auto" ${missing?"":"disabled"}>Translate to ${target}</button><span class="hint">Uses Chrome's built-in translator (Chrome on a computer). Fix any line below; fixes are kept in this browser.</span></div>
+    ${fs.map(x=>`<label class="f" style="margin-top:8px"><span class="hint" dir="auto">${lab[x.f]}: ${esc(clip(x.t,90))}</span><textarea rows="${x.f==="desc"?2:1}" dir="auto" data-trk="${esc(trKey(L,x.t))}" placeholder="${target} version">${esc(TRC[trKey(L,x.t)]||"")}</textarea></label>`).join("")}</details>`; }
 // One line per item in the message: the title, then its link. Everything else is in the picture.
-function itemText(i){ const t=`▪️ *${(i.title||"").trim()}*`; return i.url? t+"\n"+i.url : t; }
+function itemText(i){ const t=`▪️ *${inLang(i.title,flyerLang())}*`; return i.url? t+"\n"+i.url : t; }
 function composeText(){
-  const st=settings(); const secs=issueItems(); const parts=[];
+  const st=settings(); const secs=issueItems(); const parts=[]; const T=FLY_T[flyerLang()]; const emo=t=>String(t).split(" ")[0];
   SECTIONS.forEach(s=>{ const its=secs[s.key]; if(!its.length) return; const gs=s.key==="opps"? oppGroups(its) : [{label:"",items:its}];
-    parts.push(`━━━━━━━━━━\n*${s.title}*\n\n`+gs.map(g=>(g.kindLabel?g.kindLabel.replace(/^(\S+)\s+(.*)$/,"$1 *$2*")+"\n\n":"")+(g.label?`🎓 _${g.label}_\n\n`:"")+g.items.map(itemText).join("\n\n")).join("\n\n")); });
+    parts.push(`━━━━━━━━━━\n*${emo(s.title)} ${T.sec[s.key]}*\n\n`+gs.map(g=>(g.kindLabel?`${emo(g.kindLabel)} *${T.kind[g.key.split("|")[0]]}*\n\n`:"")+(g.label?`🎓 _${flyLvl(g.key.split("|").pop(),T)}_\n\n`:"")+g.items.map(itemText).join("\n\n")).join("\n\n")); });
   const head=issueHeader(st).trim(), foot=issueFooter(st).trim();
   let t=head; if(parts.length) t+=(t?"\n":"")+parts.join("\n\n"); if(foot) t+=(t?"\n\n":"")+"━━━━━━━━━━\n"+foot; return t;
 }
@@ -456,20 +488,20 @@ const FLY_T = {
 const clip = (t,n) => { t=String(t||"").replace(/\s+/g," ").trim(); return t.length>n? t.slice(0,n-1).replace(/\s+\S*$/,"").trim()+"…" : t; };
 const flyPref = (k,def) => { try{ return localStorage.getItem(k)||def; }catch{ return def; } };
 const flyerLang = () => flyPref("flyerLang","en")==="he"? "he" : "en";
-function flyerItem(i, big, T){ const d=parseD(i.date||i.deadline); const where=i.city||i.location; const f=(x,o)=>x.toLocaleDateString(T.loc,o);
-  return {title:clip(i.title,110),
-    desc: clip(i.summary||i.why, big? 220 : 90),    // events: a short paragraph; everything else: one line
+const flyLvl=(k,T)=>{ if(!k) return T.all; const p=k.split("+").map(x=>T.lvl[x]||x); return p.length<2? p[0] : p.slice(0,-1).join(", ")+T.and+p[p.length-1]; };
+function flyerItem(i, big, T, L){ const d=parseD(i.date||i.deadline); const where=inLang(i.city||i.location,L); const f=(x,o)=>x.toLocaleDateString(T.loc,o);
+  return {title:clip(inLang(i.title,L),110),
+    desc: clip(inLang(i.summary||i.why,L), big? 220 : 90),    // events: a short paragraph; everything else: one line
     when: i.date? f(parseD(i.date),{weekday:"short",day:"numeric",month:"short"}) : "", where: where? clip(where,40) : (i.online? T.online : ""),
     deadline: i.deadline&&daysTo(i.deadline)>=0? T.by+f(parseD(i.deadline),{day:"numeric",month:"short"}) : "",
     tags:[i.region==="abroad"?T.abroad:i.region==="israel"?T.israel:""].filter(Boolean),
     day: d? String(d.getDate()) : "", mon: d? f(d,{month:"short"}) : ""}; }
 function flyerData(lang){
   const L=lang||flyerLang(); const T=FLY_T[L]; const st=settings(); const secs=issueItems(); const FEAT=["soon","events"];
-  const lvlName=k=>{ if(!k) return T.all; const p=k.split("+").map(x=>T.lvl[x]||x); return p.length<2? p[0] : p.slice(0,-1).join(", ")+T.and+p[p.length-1]; };
   return {lang:L, ui:T.ui, title:"Nucletter", issue:st.nextIssue, date:new Date().toLocaleDateString(T.loc,{day:"numeric",month:"long",year:"numeric"}), featured:FEAT,
     // Same sections and groups as the WhatsApp text (composeText).
     sections:SECTIONS.map(s=>{ const its=secs[s.key]; const gs=s.key==="opps"? oppGroups(its) : [{label:"",items:its}];
-      return {key:s.key, title:T.sec[s.key], groups:gs.map(g=>({kind:g.kindLabel? T.kind[g.key.split("|")[0]] : "", label:g.label? lvlName(g.key.split("|").pop()) : "", items:g.items.map(i=>flyerItem(i,FEAT.includes(s.key),T))}))}; })};
+      return {key:s.key, title:T.sec[s.key], groups:gs.map(g=>({kind:g.kindLabel? T.kind[g.key.split("|")[0]] : "", label:g.label? flyLvl(g.key.split("|").pop(),T) : "", items:g.items.map(i=>flyerItem(i,FEAT.includes(s.key),T,L))}))}; })};
 }
 let flyerBusy=false, flyerCache=null;
 async function flyerExport(kind){
@@ -504,9 +536,10 @@ function vIssue(){
   const sendBtn=isAdmin()?`<button class="btn" data-act="send-issue" ${total?"":"disabled"}>Mark issue #${st.nextIssue} as sent</button>`:`<span class="hint">An admin sends the issue.</span>`;
   const langSw=`<div class="seg" role="tablist" aria-label="Picture language">${[["en","English"],["he","עברית"]].map(([k,l])=>`<button role="tab" aria-selected="${flyerLang()===k}" data-flang="${k}">${l}</button>`).join("")}</div>`;
   const right=`<div>
-    <div class="toolbar" style="margin:0 0 10px;align-items:center"><div class="eyebrow">1 · Picture</div>${langSw}</div>
+    <div class="toolbar" style="margin:0 0 10px;align-items:center"><div class="eyebrow">1 · Picture</div>${langSw}<span class="hint">Language of the picture and the message</span></div>
     ${window.__flyer?`<div class="nlf-scroll"><div class="nlf-prev" id="flyerPrev">${window.__flyer.html(flyerData())}</div></div>`:`<div class="empty"><b>The picture didn't load</b>Hard-refresh the page (Cmd+Shift+R).</div>`}
     <div class="toolbar" style="margin-top:10px"><button class="btn pri" data-act="flyer-png" ${total?"":"disabled"}>Download image</button>${window.__flyer&&window.__flyer.canShareFiles()?`<button class="btn" data-act="flyer-share" ${total?"":"disabled"}>Share image</button>`:""}</div>
+    ${trPanel()}
     <div class="phone" style="margin-top:18px"><div class="eyebrow" style="margin-bottom:8px">2 · WhatsApp message</div><div class="bubble" dir="auto">${waHtml(composeText())}</div></div>
     <div class="toolbar" style="margin-top:12px"><button class="btn pri" data-act="copy-issue" ${total?"":"disabled"}>Copy message</button>${sendBtn}</div>
     <div class="hint" style="margin-top:6px">Send the picture with the message as its caption (or right after it). On a phone, <b>Share image</b> also copies the message, so you can paste it straight in.</div><div id="sendConfirm"></div></div>`;
@@ -1211,7 +1244,7 @@ document.addEventListener("click", async e=>{
   if(ds.etab){ e.preventDefault(); S.etab=ds.etab; render(); window.scrollTo(0,0); return; }
   if(ds.etf){ S.etf=ds.etf; render(); return; }
   if(ds.itk){ S.itk=ds.itk; render(); return; }
-  if(ds.flang){ try{ localStorage.setItem("flyerLang",ds.flang); }catch{} render(); return; }
+  if(ds.flang){ try{ localStorage.setItem("flyerLang",ds.flang); }catch{} render(); autoTranslate(ds.flang,true); return; }
   if(ds.dzset){ const p=S.plans.find(x=>x.id===S.eventId); const [k,v]=ds.dzset.split(":"); designState(p)[k]=v; render(); return; }
   const EP=()=>S.plans.find(x=>x.id===S.eventId);
   if(ds.evstage){ const p=EP(); if(p&&p.stage!==ds.evstage) evUpdate(p,{stage:ds.evstage},`moved event to ${PSTAGE[ds.evstage]}:`); return; }
@@ -1267,6 +1300,7 @@ document.addEventListener("click", async e=>{
   else if(a==="rm-no"){ S.confirmRemove=null; render(); }
   else if(a==="rm-yes"){ const em=ds.email; S.confirmRemove=null; if(await saveAccess(accessList("admins").filter(e=>e!==em),accessList("members").filter(e=>e!==em))){ logAct("removed from the team:",em); toast(`${em} no longer has access.`); } }
   else if(a==="copy-issue") copyText(composeText());
+  else if(a==="tr-auto") autoTranslate(flyerLang());
   else if(a==="flyer-png") flyerExport("png");
   else if(a==="flyer-share") flyerExport("share");
   else if(a==="republish"){ republishAll(); }
@@ -1324,6 +1358,7 @@ document.addEventListener("submit", async e=>{
 document.addEventListener("input", e=>{
   if(e.target.dataset.dz){ const p=S.plans.find(x=>x.id===S.eventId); if(p){ designState(p)[e.target.dataset.dz]=e.target.value; refreshPoster(); } return; }
   if(e.target.dataset.hf){ const b=document.querySelector(".bubble"); if(b) b.innerHTML=waHtml(composeText()); return; }
+  if(e.target.dataset.trk!==undefined){ const k=e.target.dataset.trk, v=e.target.value.trim(); if(v) TRC[k]=v; else delete TRC[k]; trSave(); clearTimeout(S._trT); S._trT=setTimeout(refreshOutputs,250); return; }
   if(e.target.id==="fq"){ S.f.q=e.target.value; clearTimeout(S._qT); S._qT=setTimeout(()=>{ render(); requestAnimationFrame(()=>{ const q=$("#fq"); if(q){ q.focus(); q.setSelectionRange(q.value.length,q.value.length);} }); },200); }
   if(e.target.id==="cq"){ S.cf.q=e.target.value; clearTimeout(S._cT); S._cT=setTimeout(render,200); }
 });
