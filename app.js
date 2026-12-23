@@ -165,7 +165,7 @@ async function purgeOld(){ if(S.purged||!isAdmin()) return; S.purged=true; const
 
 const whenExists = (col,id) => new Promise(res=>{ let n=0; const tick=()=>{ if(S[col].some(x=>x.id===id)||++n>40) return res(); setTimeout(tick,50); }; tick(); });
 // ───────── render loop ─────────
-window.__APP_BUILD="202612222000";
+window.__APP_BUILD="202612232330";
 let raf=0, renderFails=0; function render(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ try{ doRender(); renderFails=0; }catch(err){ console.error(err); if(++renderFails<3) return; const m=$("#main"); if(m) m.innerHTML=`<div class="empty"><b>Something went wrong showing this page</b>Try a hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). If it keeps happening, send a screenshot of this message to Dan.<br><br><code style="font-size:12px">${esc(String(err&&err.message||err))}</code><br><br><button class="btn pri" onclick="location.reload()">Reload</button></div>`; } }); }
 const NAV=[["home","Home",[]],["news","Newsletter",[["board","Pipeline"],["issue","This issue"],["sources","Sources"],["inbox","Suggestions"],["archive","Archive"]]],["events","Events",[["events","Event planner"],["calendar","Calendar"]]],["team","Team",[["tasks","Tasks"],["contacts","Contacts"],["team","People & access"]]]];
 const sectionOf = v => v==="home"?"home":["board","issue","sources","inbox","archive","places"].includes(v)?"news":["events","event","calendar"].includes(v)?"events":["tasks","contacts","team"].includes(v)?"team":"";
@@ -993,9 +993,9 @@ function drawMotif(g, kind, W, H, T, st, sq){ const cy=H*T.helixY, amp=T.amp;
     g.globalAlpha=1; return; }
   drawHelix(g,-40,W+40,cy,amp,st,Math.PI*2/(sq?360:420)); }
 async function drawPoster(p, cv){ const z=designState(p); const F=DFORMATS[z.format], st=DSTYLES[z.style]; cv.width=F.w; cv.height=F.h; const g=cv.getContext("2d"); const W=F.w, H=F.h;
-  try{ await Promise.all(["800 80px 'Bricolage Grotesque'","600 40px 'IBM Plex Sans'","500 30px 'IBM Plex Mono'","400 40px 'IBM Plex Sans Hebrew'"].map(f=>document.fonts.load(f))); }catch{}
+  try{ await Promise.all(["700 80px 'Instrument Sans'","500 30px 'Instrument Sans'","400 40px 'IBM Plex Sans Hebrew'"].map(f=>document.fonts.load(f))); }catch{}
   const grd=g.createLinearGradient(0,0,0,H); grd.addColorStop(0,st.bg); grd.addColorStop(1,st.bg2); g.fillStyle=grd; g.fillRect(0,0,W,H);
-  const disp="'Bricolage Grotesque','IBM Plex Sans Hebrew',sans-serif", body="'IBM Plex Sans','IBM Plex Sans Hebrew',sans-serif", mono="'IBM Plex Mono',monospace";
+  const disp="'Instrument Sans','IBM Plex Sans Hebrew',sans-serif", body=disp, mono=disp;
   const M=Math.round(W*0.08), CW=W-2*M, sq=z.format==="post";
   const run=evRunShared(p); const showRun=z.showRun&&run.length;
   const qrSize=z.showQR&&p.link?(sq?200:250):0;

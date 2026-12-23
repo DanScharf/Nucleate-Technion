@@ -1,0 +1,5 @@
+/* The one place that sets the website's font.
+   Instrument Sans is a free font (Google Fonts, SIL Open Font License) chosen because it measured closest to Roobert, Nucleate's brand font.
+   Hebrew uses IBM Plex Sans Hebrew.
+   When you have licensed Roobert web files (not the TRIAL ones), add an @font-face for them here and put "Roobert" first in the list below. */
+:root{--display:"Instrument Sans","IBM Plex Sans Hebrew",system-ui,-apple-system,"Segoe UI",sans-serif;--body:var(--display);--mono:var(--display)}

@@ -43,7 +43,7 @@
 /* header (sits on the page background, like the other sections) */
 #nbm .nbm-hd{display:grid;grid-template-columns:1fr auto;gap:12px 32px;align-items:end;margin-bottom:16px}
 #nbm .nbm-hd h1,#nbm .nbm-hd h2{margin:6px 0 6px}
-#nbm .nbm-hd h1{font-family:var(--display,inherit);font-weight:800;font-size:clamp(30px,4.5vw,44px);line-height:1.05;letter-spacing:-.02em}
+#nbm .nbm-hd h1{font-family:var(--display,inherit);font-weight:700;font-size:clamp(30px,4.5vw,44px);line-height:1.05;letter-spacing:-.02em}
 #nbm .nbm-lede{margin:0;color:var(--nbm-muted);max-width:62ch}
 #nbm .nbm-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 #nbm .nbm-search{position:relative}
@@ -89,7 +89,7 @@
 #nbm .nbm-back{border:0;background:none;color:var(--nbm-link);font-weight:600;cursor:pointer;padding:4px 0;display:inline-flex;gap:6px;align-items:center}
 #nbm .nbm-back svg{transform:scaleX(-1)}
 #nbm[dir=rtl] .nbm-back svg{transform:none}
-#nbm .nbm-detail h3{font-family:var(--display,inherit);font-weight:800;font-size:26px;line-height:1.15;margin:14px 0 6px;text-align:start}
+#nbm .nbm-detail h3{font-family:var(--display,inherit);font-weight:700;font-size:26px;line-height:1.15;margin:14px 0 6px;text-align:start}
 #nbm .nbm-tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px}
 #nbm .nbm-desc{font-size:16px;margin:14px 0 18px;max-width:46ch}
 #nbm .nbm-web{margin:-6px 0 18px;display:flex;gap:6px 16px;align-items:baseline;flex-wrap:wrap}

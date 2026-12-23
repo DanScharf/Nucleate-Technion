@@ -2,7 +2,7 @@
 
 The website of Nucleate's Technion branch, a student community connecting Technion students with the biotech industry.
 
-**Visit:** https://danscharf.github.io/nucleate-newsletter/public.html
+**Visit:** https://danscharf.github.io/nucleate-newsletter/
 
 ## What's on the site
 

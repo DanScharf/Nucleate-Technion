@@ -6,7 +6,7 @@
 "use strict";
 const root = document.getElementById("nbm");
 if (!root) return;
-if (!window.d3 || !window.topojson) { root.innerHTML = '<p class="nbm-empty">The map could not load. Please refresh the page.</p>'; return; }
+if (!window.d3 || !window.topojson) { root.innerHTML = '<p class="nbm-empty">The map could not load. <button type="button" class="btn" onclick="location.reload()">Try again</button></p>'; return; }
 const d3 = window.d3, topojson = window.topojson;
 const BASE = root.dataset.base ?? "data/";
 const HTAG = root.dataset.heading === "1" ? "h1" : "h2";   // the map page uses h1; a section inside another page uses h2
@@ -166,7 +166,7 @@ function applyLang() {
 }
 root.querySelector("#nbm-langgrp").addEventListener("click", e => {
   const b = e.target.closest("button[data-lang]"); if (!b || b.dataset.lang === lang) return;
-  lang = b.dataset.lang; store.set("nbm-lang", lang); applyLang(); b.focus();
+  lang = b.dataset.lang; window.setSiteLang ? window.setSiteLang(lang) : store.set("nbm-lang", lang); applyLang(); b.focus();
 });
 
 /* ---------- helpers ---------- */
@@ -510,11 +510,11 @@ function start() {
     compute(); applyLang();
     return topo.then(build).catch(err => {
       console.warn("[ecosystem map]", err);
-      stage.insertAdjacentHTML("beforeend", `<p class="nbm-msg">${esc(t().failed)}</p>`);
+      stage.insertAdjacentHTML("beforeend", `<p class="nbm-msg">${esc(t().failed)} <button type="button" class="btn" onclick="location.reload()">${lang === "he" ? "לנסות שוב" : "Try again"}</button></p>`);
     });
   }).catch(err => {
     console.warn("[ecosystem map]", err);
-    listEl.innerHTML = `<li class="nbm-empty">${esc(t().failed)}</li>`;
+    listEl.innerHTML = `<li class="nbm-empty">${lang === "he" ? "הנתונים לא נטענו." : "The company list didn't load."} <button type="button" class="btn" onclick="location.reload()">${lang === "he" ? "לנסות שוב" : "Try again"}</button></li>`;
   });
 }
 // Load the data only when the section is about to scroll into view

@@ -283,7 +283,7 @@ function focusPanel() { const h = $("#u-panel h2"); if (h) { h.tabIndex = -1; h.
 function wire() {
   root.addEventListener("click", e => {
     const el = e.target.closest("button, [data-sel], .fld, .core, a"); if (!el) return;
-    if (el.closest("#u-lang") && el.dataset.lang) { if (el.dataset.lang !== lang) { lang = el.dataset.lang; store.set("nbm-lang", lang); all(); el.focus(); } return; }
+    if (el.closest("#u-lang") && el.dataset.lang) { if (el.dataset.lang !== lang) { lang = el.dataset.lang; window.setSiteLang ? window.setSiteLang(lang) : store.set("nbm-lang", lang); all(); el.focus(); } return; }
     if (el.dataset.mode) { setMode(el.dataset.mode); return; }
     if (el.dataset.go === "quiz") { setMode("quiz"); focusPanel(); return; }
     if (el.dataset.sel) { select(el.dataset.sel); if (el.closest(".uall")) reveal(narrow() ? $("#u-panel") : $("#u-mode")); return; }
@@ -322,8 +322,8 @@ function wire() {
   addEventListener("hashchange", fromHash);
 }
 function fromHash() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  if (byId[h]) select(h, null, false); else if (h === "quiz") { st.mode = "quiz"; render(); }
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) {}
+  if (byId[h]) select(h); else if (h === "quiz") { st.mode = "quiz"; render(); }
 }
 
 /* ---------- load ---------- */
@@ -331,5 +331,5 @@ fetch("biotech-universe.json").then(r => { if (!r.ok) throw new Error(r.status);
   F = d.fields; Q = d.questions; byId = Object.fromEntries(F.map(f => [f.id, f]));
   try { const s = JSON.parse(store.get("nbu-quiz") || "null"); if (s && Array.isArray(s.a)) { st.answers = s.a.slice(0, Q.length); st.done = !!s.d; st.qi = Math.min(Q.length - 1, s.q || 0); } } catch (e) {}
   skeleton(); wire(); all(); fromHash();
-}).catch(err => { console.warn("[biotech universe]", err); root.innerHTML = `<p class="ulede" style="padding:40px 0">${esc(T[lang].failed)}</p>`; });
+}).catch(err => { console.warn("[biotech universe]", err); root.innerHTML = `<p class="ulede" style="padding:40px 0">${esc(T[lang].failed)}</p><p><button type="button" class="btn" onclick="location.reload()">${lang === "he" ? "לנסות שוב" : "Try again"}</button></p>`; });
 })();

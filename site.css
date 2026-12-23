@@ -1,8 +1,8 @@
-/* Shared by public.html, map.html and sun.html.
+/* Shared by index.html, public.html, map.html and sun.html.
    Loaded AFTER each page's own <style>, so it wins: one header, one nav, calmer and more readable type. */
 
 /* ---------- readability ---------- */
-:root{--muted:#4B5C6F;--line:#D3DCE5}
+:root{--muted:#4B5C6F;--line:#D3DCE5;--helix-a:#63D4B0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--muted:#A3B4C6;--line:#263649}}
 :root[data-theme="dark"]{--muted:#A3B4C6;--line:#263649}
 body{font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -11,32 +11,96 @@ html{scroll-padding-top:84px}
 h2{line-height:1.15;text-wrap:balance}
 main{padding-bottom:56px}
 
-/* ---------- header + main nav ---------- */
-.top .wrap{height:64px;gap:18px}
-.brand{flex:none}
-.mainnav{display:flex;gap:4px;margin-inline:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:4px}
-.mainnav a{display:flex;align-items:center;gap:8px;color:var(--band-muted);text-decoration:none;padding:8px 14px;border-radius:9px;font-weight:600;font-size:14.5px;white-space:nowrap;transition:background .15s,color .15s}
-.mainnav a svg{flex:none;opacity:.85}
-.mainnav a:hover{color:var(--band-ink);background:rgba(255,255,255,.07)}
-.mainnav a[aria-current="page"]{background:var(--band-ink);color:var(--band)}
-.mainnav a[aria-current="page"] svg{opacity:1}
+/* ---------- type: one family, medium-bold headings ---------- */
+h1,h2,h3,.isec h4{font-weight:600;letter-spacing:-.025em}
+h1{letter-spacing:-.035em}
+.eyebrow,.kicker{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none}
+.ihead .meta{font-size:13px;letter-spacing:.02em;font-weight:500}
+
+/* ---------- header: white, because the Nucleate logo keeps its own colours (also in dark mode) ---------- */
+.top{background:#fff;color:#111;border-bottom:1px solid #E3E7EB;backdrop-filter:none;color-scheme:light}
+.top .wrap{height:64px;gap:18px;max-width:1240px}
+.brand{flex:none;color:#111;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.nlogo{flex:none;display:block;padding:8px 0}
+.nlogo img{display:block;width:210px;height:auto}
+.mainnav{display:flex;gap:4px;margin-inline:auto;background:#F1F4F6;border-radius:12px;padding:4px}
+.mainnav a{display:flex;align-items:center;gap:8px;color:#47535F;text-decoration:none;padding:8px 14px;border-radius:9px;font-weight:500;font-size:15px;white-space:nowrap;transition:background .15s,color .15s}
+.mainnav a svg{flex:none}
+.mainnav a:hover{color:#111;background:#E4E9ED}
+.mainnav a[aria-current="page"]{background:#10223B;color:#fff}
 .mainnav .s{display:none}
 .top .btn.wa{flex:none;margin-left:0}
 .top .btn.wa .s{display:none}
-/* phones + small tablets: nav becomes a full-width tab row under the brand */
-@media (max-width:860px){
+@media (max-width:1100px){
+  .top .btn.wa .l{display:none} .top .btn.wa .s{display:inline}
+  .nlogo img{width:180px}
+}
+/* phones + small tablets: nav becomes a full-width tab row */
+@media (max-width:900px){
   html{scroll-padding-top:124px}
-  .top .wrap{height:auto;flex-wrap:wrap;row-gap:0;padding-top:8px;padding-bottom:8px}
-  .brand{order:1;height:44px}
-  .top .btn.wa{order:2;margin-left:auto;padding:8px 12px;font-size:13.5px}
-  .mainnav{order:3;flex-basis:100%;margin:8px 0 0;display:grid;grid-template-columns:repeat(3,1fr)}
+  .top .wrap{height:auto;flex-wrap:wrap;gap:0 12px;padding-top:6px;padding-bottom:8px}
+  .brand{order:1;height:44px;margin-right:auto}
+  .top .btn.wa{order:2;padding:6px 12px;font-size:13.5px}
+  .nlogo{order:3;padding:12px 0}
+  .mainnav{order:4;flex-basis:100%;margin:4px 0 0;display:grid;grid-template-columns:repeat(3,1fr)}
   .mainnav a{justify-content:center;flex-direction:column;gap:2px;padding:7px 4px;font-size:13px;line-height:1.2}
 }
 @media (max-width:420px){
   .mainnav .l{display:none} .mainnav .s{display:inline}
-  .top .btn.wa .l{display:none} .top .btn.wa .s{display:inline}
-  .brand small{display:none}
+  .brand{font-size:14px} .nlogo img{width:150px}
 }
+@media (max-width:380px){.top .wrap{column-gap:8px} .brand{font-size:13.5px} .top .btn.wa{padding:6px 9px;font-size:13px} .nlogo img{width:138px}}
+@media (max-width:350px){.top .btn.wa{display:none}}
+
+/* ---------- heroes ---------- */
+.hero .in{padding-block:64px 56px}
+.hero.slim .in{padding-block:60px 44px}
+.hero.slim h1{font-size:clamp(38px,5.4vw,58px)}
+
+/* ---------- front page: three doors ---------- */
+.doorh{margin:36px 0 16px;font-size:clamp(22px,3vw,28px)}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.door{display:flex;flex-direction:column;padding:24px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.door:hover{border-color:var(--accent);transform:translateY(-2px)}
+.door .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:18px}
+.door b{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.door .d{color:var(--muted);margin:6px 0 20px}
+.door .go{margin-top:auto;color:var(--accent);font-weight:600}
+@media (max-width:760px){
+  .doorh{margin-top:26px}
+  .doors{grid-template-columns:1fr;gap:12px}
+  .door{display:grid;grid-template-columns:52px 1fr;column-gap:16px;padding:18px}
+  .door .ic{grid-row:1/4;margin:0} .door .d{margin:4px 0 10px;font-size:15px}
+}
+
+/* ---------- language switch: plain words in the corner of the hero, on purpose not a button ---------- */
+.hero .wrap{position:relative}
+.langsw{position:absolute;z-index:2;top:12px;inset-inline-start:8px;display:flex;gap:2px}
+.langsw button{border:0;background:none;cursor:pointer;font:inherit;font-size:14px;color:var(--band-ink);opacity:.72;padding:8px}
+.langsw button:hover,.langsw button[aria-pressed=true]{opacity:1}
+.langsw button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.langsw :focus-visible{outline-color:var(--helix-a)}
+
+@media (max-width:640px){.hero canvas{top:30px} .langsw{top:4px}}
+.ipick small{display:inline-block;margin-left:0;margin-inline-start:6px}
+
+/* ---------- Hebrew: the page flips, the header keeps the logo on the right ---------- */
+[dir=rtl] .mainnav{direction:rtl}
+[dir=rtl] .hero canvas{transform:scaleX(-1)}
+[dir=rtl] .arr{display:inline-block;transform:scaleX(-1)}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] h4{letter-spacing:0}
+[dir=rtl] .ihead::after{right:auto;left:-60px}
+[dir=rtl] .hero h1{line-height:1.08}
+
+/* ---------- front page: who we are ---------- */
+.who{display:grid;grid-template-columns:1fr 2fr;gap:12px 32px;margin-top:52px}
+.who h2{margin:0;font-size:clamp(22px,3vw,28px)}
+.who p{margin:0 0 10px;font-size:17px;max-width:60ch}
+.who a{font-weight:600;text-decoration:none} .who a:hover{text-decoration:underline}
+@media (max-width:760px){.who{grid-template-columns:1fr;margin-top:36px} .who p{font-size:16px}}
+
+/* ---------- "ended" / "closed" labels ---------- */
+.chips{display:flex;gap:6px;flex-wrap:wrap} .chip.gone{--tc:var(--muted)}
 
 /* ---------- cards & panels: a little more air ---------- */
 .card{padding:18px 18px 14px;gap:10px;border-radius:16px}
@@ -51,12 +115,12 @@ footer a{color:var(--muted)} footer a:hover{color:var(--accent)}
 
 /* ---------- newsletter hero: shorter and calmer on phones ---------- */
 @media (max-width:640px){
-  .hero .in{padding-top:178px!important;padding-bottom:36px!important}
+  .hero .in,.hero.slim .in{padding-top:190px;padding-bottom:32px}
+  .hero.home .in{padding-top:168px;padding-bottom:26px} .hero.home h1{font-size:34px;margin:0 0 8px}
   .hero h1{font-size:40px}
   .hero .lead{font-size:16.5px}
   .hero .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .hero .acts .btn{white-space:normal;text-align:center;padding:11px 10px}
-  .stats{gap:22px;margin-top:26px}
   .cards{grid-template-columns:1fr}
   section.blk{padding-top:40px}
   .ihead{padding:18px}
@@ -72,4 +136,4 @@ footer a{color:var(--muted)} footer a:hover{color:var(--accent)}
 .xcard span{color:var(--muted);font-size:14.5px;line-height:1.45;display:block}
 .xcard .go{margin-inline-start:auto;flex:none;color:var(--accent);font-size:20px}
 
-@media (prefers-reduced-motion:reduce){.xcard,.mainnav a{transition:none}}
+@media (prefers-reduced-motion:reduce){.xcard,.door,.mainnav a{transition:none}}
