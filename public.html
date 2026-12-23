@@ -113,21 +113,21 @@ footer{color:var(--muted);font-size:13px;padding-block:28px 40px;display:flex;ga
 </head>
 <body>
 <header class="top" dir="ltr"><div class="wrap">
-  <a class="brand" href="./">Technion Branch</a>
+  <a class="brand" href="./">Technion <span>Branch</span></a>
   <nav class="mainnav" aria-label="Main"><a href="public.html" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="l">Newsletter</span><span class="s">Newsletter</span></a><a href="map.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg><span class="l">Ecosystem map</span><span class="s">Map</span></a><a href="sun.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="l">Biotech universe</span><span class="s">Universe</span></a></nav>
-  <a class="btn wa" data-join href="https://chat.whatsapp.com/G3W1YmnVYJpI4gkq1LAKXu" target="_blank" rel="noopener"><span class="l">Join on WhatsApp</span><span class="s">Join</span></a>
   <a class="nlogo" href="./"><img src="logo-nucleate-israel.svg" alt="Nucleate Israel" width="920" height="86"></a>
+  <a class="btn wa" data-join href="https://chat.whatsapp.com/G3W1YmnVYJpI4gkq1LAKXu" target="_blank" rel="noopener"><span class="l">Join on WhatsApp</span><span class="s">Join</span></a>
 </div></header>
 
 <section class="hero slim"><canvas class="dna" data-x0="0.55" aria-hidden="true"></canvas><div class="wrap"><div class="langsw" role="group" aria-label="Language / שפה"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="he" lang="he" aria-pressed="false">עברית</button></div><div class="in">
   <h1>The Nucletter</h1>
-  <p class="lead">Biotech events, jobs and opportunities worth your time, gathered into one newsletter for Technion students.</p>
+  <p class="lead">Biotech events, jobs and opportunities worth your time, gathered into one site for all students.</p>
   <div class="acts"><a class="btn pri" href="#newsletter">Read the latest issue</a><a class="btn wa" id="joinHero" data-join href="https://chat.whatsapp.com/G3W1YmnVYJpI4gkq1LAKXu" target="_blank" rel="noopener">Join the WhatsApp group</a></div>
 </div></div></section>
 
 <main class="wrap">
   <section class="blk" id="newsletter">
-    <div class="eyebrow">The newsletter</div><h2>Latest issue</h2>
+    <div class="eyebrow">The newsletter</div><h2 id="issueH">Latest issue</h2>
     <p class="sub">Tap ★ on anything you're interested in, so we know what to bring more of.</p>
     <div class="ipick" id="ipick" role="group" aria-label="Choose an issue"></div>
     <div id="issue"><div class="empty">Loading…</div></div>
@@ -193,6 +193,8 @@ const pageUrl = h => location.href.split("#")[0] + (h ? "#" + h : "");
 // ── calendar + share helpers ──
 const ymd = s => (s || "").replace(/-/g, "");
 const nextDay = s => { const d = parseD(s); d.setDate(d.getDate() + 1); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"); };
+// Things students can no longer go to or apply for leave the page by themselves. News and tools stay.
+const gone = it => it.deadline ? isPast(it.deadline) : ["research", "industry", "tool"].includes(it.type) ? false : isPast(it.date);
 const isPast = s => { const d = parseD(s); const t = new Date(); t.setHours(0, 0, 0, 0); return !!d && d < t; };
 const gcal = it => "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(it.title) + "&dates=" + ymd(it.date) + "/" + nextDay(it.date) + "&details=" + encodeURIComponent([it.summary, it.url].filter(Boolean).join("\n\n")) + "&location=" + encodeURIComponent(it.location || "");
 function ics(it) { const L = s => String(s || "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/[,;]/g, m => "\\" + m);
@@ -214,7 +216,7 @@ const ITEMS = {};
 function cardHtml(issue, it) { ITEMS[issue + ":" + it.id] = it; const [lbl, col] = tInfo(it.type); const u = safe(it.url); const on = mine.has(issue + ":" + it.id); const url = pageUrl("item-" + issue + "-" + it.id);
   const meta = [it.region ? `<span>${it.region === "abroad" ? "🌍 " + tr("Abroad") : "🇮🇱 " + tr("In Israel")}</span>` : "", it.date ? `<span>🗓 ${esc(fmtD(it.date))}</span>` : "", it.location ? `<span dir="auto">📍 ${esc(it.location)}</span>` : it.online ? `<span>🌐 ${tr("Online")}</span>` : "", it.deadline ? `<span>⏳ ${tr("Apply by")} ${esc(fmtD(it.deadline))}</span>` : ""].join("");
   return `<article class="card" id="item-${issue}-${esc(it.id)}" style="--tc:var(${col})" data-type="${esc(it.type)}">
-    <span class="chips"><span class="chip">${esc(tr(lbl))}</span>${isPast(it.deadline) ? `<span class="chip gone">${tr("Closed")}</span>` : it.type === "event" && isPast(it.date) ? `<span class="chip gone">${tr("Ended")}</span>` : ""}</span>
+    <span class="chip">${esc(tr(lbl))}</span>
     <div class="t" dir="auto">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</div>
     ${it.summary ? `<div class="s" dir="auto">${linkify(it.summary)}</div>${it.summary.length > 260 || (it.summary.match(/\n/g) || []).length > 4 ? `<button class="more" type="button">${tr("Read more")}</button>` : ""}` : ""}
     ${meta ? `<div class="m">${meta}</div>` : ""}
@@ -258,22 +260,24 @@ function oppGroups(items) { const kinds = [[trT("💸 Funding & scholarships"), 
 
 // ── newsletter ──
 let issues = [], cur = null, filt = "";
-function renderIssue() { let is = issues.find(x => x.number === cur); if (is && !(is.sections && is.sections.length) && is.text) { const pz = parseText(is); if (pz.sections.length) is = Object.assign({}, is, { sections: pz.sections, header: is.header || pz.header, footer: is.footer || pz.footer }); } const box = $("#issue"); if (!is) { box.innerHTML = `<div class="empty">${tr("The first issue hasn't been published yet. Join the WhatsApp group to get it when it's out.")}</div>`; return; }
+function renderIssue() { let is = issues.find(x => x.number === cur); if (is && !(is.sections && is.sections.length) && is.text) { const pz = parseText(is); if (pz.sections.length) is = Object.assign({}, is, { sections: pz.sections, header: is.header || pz.header, footer: is.footer || pz.footer }); } const box = $("#issue"); $("#issueH").textContent = !is || is === issues[0] || is.number === issues[0].number ? tr("Latest issue") : `${tr("Issue")} #${is.number}`; if (!is) { box.innerHTML = `<div class="empty">${tr("The first issue hasn't been published yet. Join the WhatsApp group to get it when it's out.")}</div>`; return; }
   const date = new Date(is.sentAt).toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" });
   const hd = (is.header || "").trim().split("\n"); const title = hd[0] || `${is.name || "Newsletter"} #${is.number}`; const lead = hd.slice(1).join("\n").trim();
   const url = pageUrl("issue-" + is.number);
   let html = `<div class="ihead"><div><div class="meta">${tr("ISSUE")} #${is.number} · ${esc(date.toUpperCase())}</div><h3 dir="auto">${esc(title)}</h3>${lead ? `<p dir="auto">${esc(lead)}</p>` : ""}</div><span class="dd"><button class="btn" type="button" data-share="${esc(url)}" data-title="${esc(title)}">⤴ ${tr("Share this issue")}</button><span class="ddm" hidden>${shareMenu(title, url)}</span></span></div>`;
-  if (is.sections && is.sections.length) {
-    const types = [...new Set(is.sections.flatMap(s => s.items.map(i => i.type)).filter(Boolean))];
+  const all = is.sections && is.sections.length ? is.sections : null; const secs = all && all.map(s => ({ ...s, items: s.items.filter(i => !gone(i)) })).filter(s => s.items.length);
+  if (all && !secs.length) html += `<div class="empty">${tr("Everything in this issue has already passed.")}</div>`;
+  else if (all) {
+    const types = [...new Set(secs.flatMap(s => s.items.map(i => i.type)).filter(Boolean))];
     if (types.length > 1) html += `<div class="ifilter" role="group" aria-label="${tr("Filter")}"><button type="button" data-f="" aria-pressed="${!filt}">${tr("All")}</button>${types.map(t => `<button type="button" data-f="${esc(t)}" aria-pressed="${filt === t}">${esc(tr(tInfo(t)[0]))}</button>`).join("")}</div>`;
-    html += is.sections.map(s => { const its = s.items.filter(i => !filt || i.type === filt); if (!its.length) return "";
-      return `<div class="isec"><h4>${esc(trT(s.title))} <span class="n">${its.length}</span></h4>${(/opportunit/i.test(s.title) || s.key === "opps" ? oppGroups(its) : levelGroups(its)).map(g => (g.kindLabel ? `<div class="kindh">${esc(g.kindLabel)}</div>` : "") + (g.label ? `<div class="lvlh">🎓 ${esc(g.label)}</div>` : "") + `<div class="cards">${g.items.map(i => cardHtml(is.number, i)).join("")}</div>`).join("")}</div>`; }).join("");
+    html += secs.map(s => { const its = s.items.filter(i => !filt || i.type === filt); if (!its.length) return "";
+      return `<div class="isec"><h4>${esc(trT(s.key === "soon" || /coming up next week/i.test(s.title) ? "⏰ Coming up soon" : s.title))} <span class="n">${its.length}</span></h4>${(/opportunit/i.test(s.title) || s.key === "opps" ? oppGroups(its) : levelGroups(its)).map(g => (g.kindLabel ? `<div class="kindh">${esc(g.kindLabel)}</div>` : "") + (g.label ? `<div class="lvlh">🎓 ${esc(g.label)}</div>` : "") + `<div class="cards">${g.items.map(i => cardHtml(is.number, i)).join("")}</div>`).join("")}</div>`; }).join("");
     if ((is.footer || "").trim()) html += `<div class="ifoot" dir="auto">${linkify(freshJoin(is.footer.trim()))}</div>`;
   } else html += `<div class="bubble" dir="auto">${waHtml(freshJoin(is.text))}</div>`;
   box.innerHTML = html;
   document.querySelectorAll(".card .s").forEach(s => { const b = s.nextElementSibling; if (b && b.classList.contains("more") && s.scrollHeight <= s.clientHeight + 2) b.remove(); });
 }
-function renderPicker() { $("#ipick").innerHTML = issues.length > 1 ? issues.map(is => `<button type="button" data-issue="${is.number}" aria-pressed="${is.number === cur}">#${is.number}<small>${new Date(is.sentAt).toLocaleDateString(loc(), { day: "numeric", month: "short" })}</small></button>`).join("") : ""; }
+function renderPicker() { $("#ipick").innerHTML = issues.length > 1 ? issues.map(is => `<button type="button" data-issue="${is.number}" aria-pressed="${is.number === cur}">#${is.number}</button>`).join("") : ""; }
 function renderUpcoming() { const today = new Date(); today.setHours(0, 0, 0, 0); const seen = new Set(); const ev = [];
   issues.forEach(is => (is.events || []).forEach(e => { const d = parseD(e.date); const k = (e.title || "") + "|" + e.date; if (!d || d < today || seen.has(k)) return; seen.add(k); ev.push({ ...e, id: e.id || k, issue: is.number }); }));
   ev.sort((a, b) => a.date < b.date ? -1 : 1);
@@ -287,7 +291,7 @@ function openHash(jump) {
   const h = /^#(?:issue|item)-(\d+)/.exec(hash); if (h && issues.some(x => x.number === +h[1])) { cur = +h[1]; filt = ""; }
   renderPicker(); renderIssue(); if (!h || !jump) return;
   const el = hash.startsWith("#item-") && document.getElementById(hash.slice(1));
-  if (el) { el.classList.add("hl"); setTimeout(() => el.scrollIntoView({ block: "center" }), 200); } else setTimeout(() => $("#newsletter").scrollIntoView(), 200);
+  if (el) { el.classList.add("hl"); setTimeout(() => el.scrollIntoView({ block: "center" }), 200); } else { setTimeout(() => $("#newsletter").scrollIntoView(), 200); if (hash.startsWith("#item-")) toast(tr("That one has already passed. Here's the rest of the issue.")); }
 }
 let loading = false;
 async function load() {

@@ -1,24 +1,24 @@
 # Nucleate – Technion Branch
 
-The website of Nucleate's Technion branch, a student community connecting Technion students with the biotech industry.
+The website of Nucleate's Technion branch. We're students who connect the Technion community with the biotech industry.
 
-**Visit:** https://danscharf.github.io/nucleate-newsletter/
+**Visit the site: https://danscharf.github.io/Nucleate-Technion/**
 
 ## What's on the site
 
-- **Newsletter:** the latest weekly issue: events, jobs, internships, grants and scholarships, plus research and industry news. You can also find upcoming events and a form to suggest something for the next issue.
-- **Ecosystem map:** an interactive map of Israel's life-sciences companies, incubators and research organisations. You can search it and filter it by field and region.
-- **Biotech universe:** a guide to the main fields of biotechnology. Explore them all at once, or answer a few short questions to find the fields that suit you.
+- **[Newsletter](https://danscharf.github.io/Nucleate-Technion/public.html):** events, jobs, internships, grants and scholarships, plus research and industry news. You can also see upcoming events and suggest something for the next issue.
+- **[Ecosystem map](https://danscharf.github.io/Nucleate-Technion/map.html):** an interactive map of Israel's life-sciences companies, incubators and research organisations. Search it, or filter by field and region.
+- **[Biotech universe](https://danscharf.github.io/Nucleate-Technion/sun.html):** a guide to ten fields of biotechnology. Explore them all, or answer a few short questions to find the ones that suit you.
 
-Available in English and Hebrew.
+Everything is available in English and Hebrew.
 
-## Get the newsletter
+## About Nucleate
 
-Join the Nucleate Technion WhatsApp group from the site.
+[Nucleate](https://nucleate.org/) is a global, student-led organization that helps grow the next generation of biotech leaders.
 
 ## Contact
 
-Spotted a mistake or want to suggest something? Use the suggestion form on the site.
+Spotted a mistake or want to suggest something? Use the [suggestion form](https://danscharf.github.io/Nucleate-Technion/public.html#suggest). To get the newsletter, join our WhatsApp group from the site.
 
 ---
 

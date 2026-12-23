@@ -22,8 +22,8 @@ const HE = {
   "At the Technion, we connect students with the industry through events, company visits and a newsletter. We're volunteers, and it's free and open to everyone.": "בטכניון אנחנו מחברים בין סטודנטים לתעשייה דרך אירועים, סיורים בחברות וניוזלטר. אנחנו מתנדבים, והכול בחינם ופתוח לכולם.",
   "More about Nucleate": "עוד על נוקלייאט",
   // newsletter
-  "Biotech events, jobs and opportunities worth your time, gathered into one newsletter for Technion students.": "אירועים, משרות והזדמנויות בביוטק ששווים את הזמן שלכם, מרוכזים בניוזלטר אחד לסטודנטים בטכניון.",
-  "Join the WhatsApp group": "לקבוצת הוואטסאפ", "The newsletter": "הניוזלטר", "Latest issue": "הגיליון האחרון",
+  "Biotech events, jobs and opportunities worth your time, gathered into one site for all students.": "אירועים, משרות והזדמנויות בביוטק ששווים את הזמן שלכם, מרוכזים באתר אחד לכל הסטודנטים.",
+  "Join the WhatsApp group": "לקבוצת הוואטסאפ", "The newsletter": "הניוזלטר", "Latest issue": "הגיליון האחרון", "Issue": "גיליון", "Everything in this issue has already passed.": "כל מה שהיה בגיליון הזה כבר עבר.", "That one has already passed. Here's the rest of the issue.": "זה כבר עבר. הנה שאר הגיליון.",
   "Tap ★ on anything you're interested in, so we know what to bring more of.": "לחצו על ★ במה שמעניין אתכם, וככה נדע ממה להביא עוד.",
   "Loading…": "טוען…", "Calendar": "לוח אירועים", "Coming up": "בקרוב", "Upcoming events from recent issues.": "אירועים קרובים מהגיליונות האחרונים.",
   "Know something we should share?": "יש משהו שכדאי לשתף?",
@@ -34,8 +34,8 @@ const HE = {
   "Get the newsletter every week": "לקבל את הניוזלטר בוואטסאפ", "Join the Nucleate Technion WhatsApp group. Share it with friends who'd want it.": "הצטרפו לקבוצת הוואטסאפ של נוקלייאט טכניון, ושתפו חברים שזה יעניין אותם.",
   // newsletter: issues and cards
   "Event": "אירוע", "Funding / Grant": "מימון / מענק", "Job / Internship": "משרה / התמחות", "Research scholarship": "מלגת מחקר", "Research news": "חדשות מחקר", "Industry news": "חדשות מהתעשייה", "Call for applications": "קול קורא", "Tool / Resource": "כלי / משאב", "Item": "פריט",
-  "Coming up next week": "בשבוע הקרוב", "Events": "אירועים", "Opportunities": "הזדמנויות", "Science & industry": "מדע ותעשייה", "Resources": "כלים ומשאבים", "Funding & scholarships": "מימון ומלגות", "Jobs & programs": "משרות ותוכניות",
-  "Bachelor's": "תואר ראשון", "Master's": "תואר שני", "PhD": "דוקטורט", "All levels": "לכל התארים", "All": "הכול", "Ended": "הסתיים", "Closed": "נסגר", "ISSUE": "גיליון",
+  "Coming up soon": "ממש בקרוב", "Events": "אירועים", "Opportunities": "הזדמנויות", "Science & industry": "מדע ותעשייה", "Resources": "כלים ומשאבים", "Funding & scholarships": "מימון ומלגות", "Jobs & programs": "משרות ותוכניות",
+  "Bachelor's": "תואר ראשון", "Master's": "תואר שני", "PhD": "דוקטורט", "All levels": "לכל התארים", "All": "הכול", "ISSUE": "גיליון",
   "Abroad": "בחו״ל", "In Israel": "בארץ", "Online": "אונליין", "Apply by": "הגשה עד", "Read more": "לקריאה נוספת", "Show less": "פחות", "Open": "פתיחה", "Add to calendar": "הוספה ליומן", "Add": "ליומן", "Google Calendar": "יומן Google", "Apple / Outlook (.ics)": "Apple / Outlook (.ics)",
   "I'm interested": "מעניין אותי", "Interested": "סימנתי", "Share": "שיתוף", "Share this issue": "שיתוף הגיליון", "Share on WhatsApp": "שיתוף בוואטסאפ", "Copy link": "העתקת קישור", "Filter": "סינון", "Choose an issue": "בחירת גיליון",
   "The first issue hasn't been published yet. Join the WhatsApp group to get it when it's out.": "הגיליון הראשון עוד לא פורסם. הצטרפו לקבוצת הוואטסאפ כדי לקבל אותו כשייצא.",
@@ -54,7 +54,7 @@ const HE = {
   window.siteLang = read();
   window.tr = s => window.siteLang === "he" && HE[s] || s;
   // These parts are drawn by their own scripts, in the right language already.
-  const OWN = "script,style,noscript,#nbm,#u,#issue,#upcoming,#ipick,#sMsg,[data-lang]";
+  const OWN = "script,style,noscript,#nbm,#u,#issue,#upcoming,#ipick,#issueH,#sMsg,[data-lang]";
   const texts = [], attrs = [];
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = walk.nextNode());) { const k = n.nodeValue.trim(); if (k && HE[k] && !n.parentElement.closest(OWN)) texts.push([n, k, n.nodeValue]); }

@@ -2,7 +2,7 @@
   "name": "Nucleate – Technion Branch",
   "short_name": "Nucleate",
   "description": "Newsletter and team desk for the Nucleate Technion Branch.",
-  "id": "/nucleate-newsletter/",
+  "id": "/Nucleate-Technion/",
   "start_url": "./team.html",
   "scope": "./",
   "display": "standalone",

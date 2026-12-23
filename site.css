@@ -17,45 +17,59 @@ h1{letter-spacing:-.035em}
 .eyebrow,.kicker{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none}
 .ihead .meta{font-size:13px;letter-spacing:.02em;font-weight:500}
 
-/* ---------- header: white, because the Nucleate logo keeps its own colours (also in dark mode) ---------- */
-.top{background:#fff;color:#111;border-bottom:1px solid #E3E7EB;backdrop-filter:none;color-scheme:light}
-.top .wrap{height:64px;gap:18px;max-width:1240px}
-.brand{flex:none;color:#111;font-weight:600;font-size:16px;letter-spacing:-.01em}
-.nlogo{flex:none;display:block;padding:8px 0}
-.nlogo img{display:block;width:210px;height:auto}
-.mainnav{display:flex;gap:4px;margin-inline:auto;background:#F1F4F6;border-radius:12px;padding:4px}
+/* ---------- header: white, because the Nucleate logo keeps its own colours (also in dark mode) ----------
+   Technion Branch · the three pages (exactly in the middle) · Nucleate Israel · Join (far right) */
+.top{background:#fff;color:#000;border-bottom:1px solid #E3E7EB;backdrop-filter:none;color-scheme:light;--title:210px}
+.top .wrap{height:68px;max-width:none;display:grid;grid-template-columns:1fr var(--title) auto var(--title) 1fr;gap:0 24px;padding-inline:20px}
+/* same height and colours as the logo next to it */
+.brand{grid-column:2;display:block;text-align:right;color:#000;font-weight:500;font-size:calc(var(--title)*.1255);line-height:1;letter-spacing:-.035em;white-space:nowrap}
+.brand span{color:#AAAAAA;font-weight:400;margin-inline-start:.07em}
+.nlogo{grid-column:4;display:block;padding:8px 0}
+.nlogo img{display:block;width:var(--title);height:auto}
+.top .btn.wa{grid-column:5;justify-self:end;margin-left:0}
+.top .btn.wa .s{display:none}
+.mainnav{grid-column:3;display:flex;gap:4px;background:#F1F4F6;border-radius:12px;padding:4px}
 .mainnav a{display:flex;align-items:center;gap:8px;color:#47535F;text-decoration:none;padding:8px 14px;border-radius:9px;font-weight:500;font-size:15px;white-space:nowrap;transition:background .15s,color .15s}
 .mainnav a svg{flex:none}
 .mainnav a:hover{color:#111;background:#E4E9ED}
 .mainnav a[aria-current="page"]{background:#10223B;color:#fff}
 .mainnav .s{display:none}
-.top .btn.wa{flex:none;margin-left:0}
-.top .btn.wa .s{display:none}
-@media (max-width:1100px){
+@media (min-width:1500px){.top{--title:230px} .top .wrap{gap:0 40px}}
+@media (max-width:1339px){
+  .top{--title:180px} .top .wrap{gap:0 16px}
   .top .btn.wa .l{display:none} .top .btn.wa .s{display:inline}
-  .nlogo img{width:180px}
 }
-/* phones + small tablets: nav becomes a full-width tab row */
-@media (max-width:900px){
+/* phones + small tablets: the two titles on top, the pages and Join below */
+@media (max-width:1080px){
   html{scroll-padding-top:124px}
-  .top .wrap{height:auto;flex-wrap:wrap;gap:0 12px;padding-top:6px;padding-bottom:8px}
-  .brand{order:1;height:44px;margin-right:auto}
-  .top .btn.wa{order:2;padding:6px 12px;font-size:13.5px}
-  .nlogo{order:3;padding:12px 0}
-  .mainnav{order:4;flex-basis:100%;margin:4px 0 0;display:grid;grid-template-columns:repeat(3,1fr)}
-  .mainnav a{justify-content:center;flex-direction:column;gap:2px;padding:7px 4px;font-size:13px;line-height:1.2}
+  .top{--title:180px}
+  .top .wrap{height:auto;grid-template-columns:auto 1fr auto;gap:10px 8px;padding:14px 16px 8px}
+  .brand,.nlogo{grid-row:1;padding:0}
+  .brand{grid-column:1} .nlogo{grid-column:2/4;justify-self:end}
+  .mainnav{grid-row:2;grid-column:1/3;display:grid;grid-template-columns:repeat(3,1fr)}
+  .mainnav a{justify-content:center}
+  .top .btn.wa{grid-row:2;grid-column:3;align-self:stretch}
 }
-@media (max-width:420px){
+@media (max-width:640px){
+  .top{--title:clamp(136px,42.5vw,170px)}
+  .mainnav a{flex-direction:column;gap:2px;padding:7px 4px;font-size:13px;line-height:1.2}
   .mainnav .l{display:none} .mainnav .s{display:inline}
-  .brand{font-size:14px} .nlogo img{width:150px}
+  .top .btn.wa{padding:6px 11px;font-size:13px}
 }
-@media (max-width:380px){.top .wrap{column-gap:8px} .brand{font-size:13.5px} .top .btn.wa{padding:6px 9px;font-size:13px} .nlogo img{width:138px}}
-@media (max-width:350px){.top .btn.wa{display:none}}
 
 /* ---------- heroes ---------- */
 .hero .in{padding-block:64px 56px}
 .hero.slim .in{padding-block:60px 44px}
 .hero.slim h1{font-size:clamp(38px,5.4vw,58px)}
+
+/* computers: the title sits in the middle and the DNA runs past it on both sides */
+@media (min-width:900px){
+  .hero .in{max-width:none;text-align:center}
+  .hero h1{max-width:12ch;margin-inline:auto} .hero.slim h1{max-width:none}
+  .hero .lead{margin-inline:auto} .hero .acts{justify-content:center}
+  .hero .langsw{left:50%;right:auto;transform:translateX(-50%)}
+  .doorh{text-align:center}
+}
 
 /* ---------- front page: three doors ---------- */
 .doorh{margin:36px 0 16px;font-size:clamp(22px,3vw,28px)}
@@ -82,7 +96,6 @@ h1{letter-spacing:-.035em}
 .langsw :focus-visible{outline-color:var(--helix-a)}
 
 @media (max-width:640px){.hero canvas{top:30px} .langsw{top:4px}}
-.ipick small{display:inline-block;margin-left:0;margin-inline-start:6px}
 
 /* ---------- Hebrew: the page flips, the header keeps the logo on the right ---------- */
 [dir=rtl] .mainnav{direction:rtl}
@@ -99,8 +112,6 @@ h1{letter-spacing:-.035em}
 .who a{font-weight:600;text-decoration:none} .who a:hover{text-decoration:underline}
 @media (max-width:760px){.who{grid-template-columns:1fr;margin-top:36px} .who p{font-size:16px}}
 
-/* ---------- "ended" / "closed" labels ---------- */
-.chips{display:flex;gap:6px;flex-wrap:wrap} .chip.gone{--tc:var(--muted)}
 
 /* ---------- cards & panels: a little more air ---------- */
 .card{padding:18px 18px 14px;gap:10px;border-radius:16px}
