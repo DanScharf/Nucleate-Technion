@@ -14,12 +14,12 @@ const HE = {
   // front page
   "Nucleate": "נוקלייאט", "We connect Technion students with the biotech industry.": "מחברים בין סטודנטים בטכניון לתעשיית הביוטק.",
   "Where do you want to start?": "מאיפה מתחילים?",
-  "Events, jobs, grants and news picked for Technion students.": "אירועים, משרות, מלגות וחדשות שבחרנו לסטודנטים בטכניון.", "Read the latest issue": "לגיליון האחרון",
+  "Events, jobs, grants and news picked for all students.": "אירועים, משרות, מלגות וחדשות שבחרנו לכל הסטודנטים.", "Read the latest issue": "לגיליון האחרון",
   "Over 400 Israeli biotech, pharma and foodtech companies on one map.": "יותר מ-400 חברות ביוטק, פארמה ופודטק ישראליות על מפה אחת.", "Explore the map": "למפה",
   "Ten fields of biotech, and a 2-minute quiz to find the one that fits you.": "עשרה תחומים בביוטק, ושאלון של 2 דקות שיעזור למצוא את התחום שמתאים לכם.", "Find your field": "למצוא את התחום שלי",
   "Who we are": "מי אנחנו",
   "Nucleate is a global, student-led organization that helps grow the next generation of biotech leaders.": "נוקלייאט הוא ארגון בינלאומי בהובלת סטודנטים, שעוזר להצמיח את הדור הבא של מובילי הביוטק.",
-  "At the Technion, we connect students with the industry through events, company visits and a newsletter. We're volunteers, and it's free and open to everyone.": "בטכניון אנחנו מחברים בין סטודנטים לתעשייה דרך אירועים, סיורים בחברות וניוזלטר. אנחנו מתנדבים, והכול בחינם ופתוח לכולם.",
+  "At the Technion, we connect students with the industry through events, company visits and a newsletter.": "בטכניון אנחנו מחברים בין סטודנטים לתעשייה דרך אירועים, סיורים בחברות וניוזלטר.",
   "More about Nucleate": "עוד על נוקלייאט",
   // newsletter
   "Biotech events, jobs and opportunities worth your time, gathered into one site for all students.": "אירועים, משרות והזדמנויות בביוטק ששווים את הזמן שלכם, מרוכזים באתר אחד לכל הסטודנטים.",
