@@ -1,5 +1,5 @@
 // Nucleate Technion · Newsletter flyer.
-// Turns the issue into one A4 PNG image. The links go in the WhatsApp message sent with it.
+// Turns the issue into one PNG image (A4, or longer when there is a lot of text). The links go in the WhatsApp message sent with it.
 // Layout: events lead in a highlighted panel; the other sections are listed in columns below, items as rows under each heading.
 // app.js builds the data; this file draws it and exports it. The image library loads only when someone exports.
 (() => {
@@ -57,6 +57,12 @@ const CSS = `
 .nlf .f-ev .f-x{flex:1;min-width:0}
 .nlf .f-it{display:block;padding:10px 0}
 .nlf .f-it .f-ti{font-size:18px}
+.nlf .f-who{display:flex;gap:11px;align-items:center}
+.nlf .f-who .f-x{flex:1;min-width:0}
+.nlf .f-lg{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;background:var(--cs);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.nlf .f-lg img{display:block;width:100%;height:100%;object-fit:cover}
+.nlf .f-lg b{font-size:19px;font-weight:800;color:var(--c);text-transform:uppercase}
+.nlf .f-co{font-size:15px;font-weight:700;color:var(--c);text-align:start}
 .nlf .f-it .f-ds{font-size:15px;line-height:1.35;margin-top:3px}
 .nlf .f-it .f-mt{font-size:14.5px;margin-top:3px}
 .nlf.t-list .f-blk:not(.f-start) .f-ev{border-top:1px solid #D3E4E1}
@@ -79,7 +85,11 @@ function html(d){
   const meta = (i,withDate) => [withDate&&i.when, i.where, i.deadline, ...(i.tags||[])].filter(Boolean).map(esc).join("  ·  ");
   const link = (i,inner,cls) => `<div class="${cls}">${inner}</div>`;
   const ev = (i,soon) => link(i, `<div class="f-date${i.day?"":" f-none"}"><b>${esc(i.day||"–")}</b><span>${esc(i.mon||"")}</span></div><div class="f-x">${soon?`<div class="f-wk">${esc(U.thisWeek||"This week")}</div>`:""}<div class="f-ti" dir="auto">${esc(i.title)}</div>${i.desc?`<div class="f-ds" dir="auto">${esc(i.desc)}</div>`:""}${meta(i,false)?`<div class="f-mt" dir="auto">${meta(i,false)}</div>`:""}</div>`, "f-ev");
-  const it = i => { const m=meta(i,true); return link(i, `<div class="f-ti" dir="auto">${esc(i.title)}</div>${i.desc?`<div class="f-ds" dir="auto">${esc(i.desc)}</div>`:""}${m?`<div class="f-mt" dir="auto">${m}</div>`:""}`, "f-it"); };
+  // Company logo in a circle (or its first letter), with the company name unless the title already says it.
+  const who = i => { const ti=`<div class="f-ti" dir="auto">${esc(i.title)}</div>`; if(!i.logo&&!i.company) return ti; const said=!i.company||i.title.toLowerCase().includes(i.company.toLowerCase());
+    const heb=/^[^A-Za-z\u0590-\u05FF]*[\u0590-\u05FF]/.test(i.title);   // logo and name follow the title's side
+    return `<div class="f-who" dir="${heb?"rtl":"ltr"}"><div class="f-lg">${/^data:image\//.test(i.logo||"")?`<img src="${esc(i.logo)}" alt="">`:`<b>${esc([...i.company.trim()][0]||"")}</b>`}</div><div class="f-x">${said?"":`<div class="f-co">${esc(i.company)}</div>`}${ti}</div></div>`; };
+  const it = i => { const m=meta(i,true); return link(i, `${who(i)}${i.desc?`<div class="f-ds" dir="auto">${esc(i.desc)}</div>`:""}${m?`<div class="f-mt" dir="auto">${m}</div>`:""}`, "f-it"); };
   // Each item is a block; headings travel with the first item under them, so a heading never ends up alone at the bottom of a column.
   const blocks = s => { let head=`<div class="f-sh"><span class="f-tt">${esc(s.title)}</span><span class="f-rule"></span></div>`; let out=""; let first=true; const big=feat.has(s.key); const sc=SEC_C[s.key]||SEC_C.events;
     s.groups.forEach(g=>{ head+=(g.kind?`<div class="f-kind">${esc(g.kind)}</div>`:"")+(g.label?`<div class="f-lvl">${esc(g.label)}</div>`:"");
@@ -87,15 +97,13 @@ function html(d){
     return out; };
   const live = d.sections.filter(s=>s.groups.some(g=>g.items.length));
   const top = live.filter(s=>feat.has(s.key)).map(blocks).join(""), rest = live.filter(s=>!feat.has(s.key)).map(blocks).join("");
-  return `<div class="nlf t-list" dir="${rtl?"rtl":"ltr"}" lang="${rtl?"he":"en"}">
+  return `<div class="nlf t-list" dir="${rtl?"rtl":"ltr"}" lang="${rtl?"he":"en"}"${d.zoom?` data-zoom="${+d.zoom}"`:""}>
     <div class="f-hd"><img class="f-logo" src="${LOGO}" alt="Nucleate"><div class="f-name"><span class="f-h1">${esc(d.title||"Nucletter")}</span><span class="f-org">${esc(U.org||"Nucleate Technion")}</span></div><div class="f-iss"><b>${esc(U.issue||"Issue")} #${esc(d.issue)}</b>${d.date?`<span>${esc(d.date)}</span>`:""}</div></div>
     <div class="f-bd"><div class="f-bdi">${top?`<div class="f-feat"><div class="f-fcols"><div class="f-col">${top}</div></div></div>`:""}<div class="f-rest"><div class="f-col">${rest}</div></div>${top||rest?"":`<div class="f-mt">${esc(U.empty||"Nothing in this issue yet.")}</div>`}</div></div>
     <div class="f-ft"><span class="f-q">${esc(U.foot||"All the links are in the message 👇")}</span><span class="f-org2">${esc(U.org||"Nucleate Technion")}</span></div></div>`;
 }
 
-// Fit everything on one A4 page. Events run full width; the other sections are packed into columns in reading order.
-// If it's still too tall, the page is laid out wider (with more columns) and scaled down to fit.
-const PADX=80, GAP=34, COLW=(W-PADX-GAP)/2;
+const PADX=80, GAP=34;
 // Put blocks into k equal columns, filled top to bottom in reading order, as evenly as possible.
 function pack(cont, blocks, k){ if(!cont) return;
   const put=groups=>{ cont.innerHTML=""; for(let c=0;c<Math.max(k,groups.length);c++){ const col=document.createElement("div"); col.className="f-col"; (groups[c]||[]).forEach(b=>col.append(b)); cont.append(col); } };
@@ -103,30 +111,30 @@ function pack(cont, blocks, k){ if(!cont) return;
   const split=cap=>{ const g=[[]]; let used=0; blocks.forEach((b,i)=>{ if(used+h[i]>cap&&g[g.length-1].length){ g.push([]); used=0; } g[g.length-1].push(b); used+=h[i]; }); return g; };
   let lo=Math.max(...h), hi=h.reduce((a,b)=>a+b,0); while(hi-lo>2){ const m=(lo+hi)/2; split(m).length<=k? hi=m : lo=m; }
   put(split(hi)); }
-// Fit everything on one A4 page. Events sit in the highlighted panel (one column, or two when there are many);
-// the other sections are packed into columns below. If it's still too tall, the page is laid out wider (more columns) and scaled down.
+// Choose the text size. Automatic: as big as fits, up to MAX. When a page of A4 can't hold the text at a comfortable size (GOOD),
+// the page grows up to the shape of a phone screen (TALL); only after that does the text start to shrink.
+// Set by hand (+ and − above the picture): exactly that size, and the page gets as long as it needs to be.
+const MAX=1.5, GOOD=1.25, TALL=Math.round(W*16/9);
 function layout(nlf){ const bd=nlf.querySelector(".f-bd"), bi=nlf.querySelector(".f-bdi"), fc=nlf.querySelector(".f-fcols"), rest=nlf.querySelector(".f-rest"); if(!bd||!bi) return;
   const fb=fc?[...fc.querySelectorAll(".f-blk")]:[], rb=rest?[...rest.querySelectorAll(".f-blk")]:[];
-  bi.style.transform=""; bi.style.width=""; nlf.dataset.scale=1; const room=bd.clientHeight;
-  const tries=[[1,2]]; if(fb.length>=3) tries.push([2,2]); for(let n=3;n<=6;n++) tries.push([fb.length>=3?2:1,n]);
-  const apply=(k,n,V)=>{ bi.style.width=V+"px"; pack(fc,fb,k); pack(rest,rb,n); return bi.offsetHeight; };
-  let best=null;
-  for(const [k,n] of tries){ const V=n*COLW+(n-1)*GAP+PADX; const total=apply(k,n,V); const m0=Math.min(1,W/V);
-    const m=Math.min(m0,room/total); if(!best||m>best.m+0.001) best={k,n,V,m};
-    if(total*m0<=room){ best={k,n,V,m:m0}; break; }
-    if(m>=0.85*m0&&m>=0.8){ best={k,n,V,m}; break; } }   // shrinking a little beats splitting into more columns
-  if(best.m>=1){ bi.style.width=""; pack(fc,fb,best.k); pack(rest,rb,best.n); return; }
-  // Use the full page width after scaling: lay out at W/scale (wider columns are a bit shorter), then scale.
-  // Find the largest scale that still fits with this column setup (bigger scale = bigger text).
-  const fits=m=>apply(best.k,best.n,W/m)*m<=room;
-  let lo=best.m, hi=1; if(!fits(lo)) lo=Math.min(W/best.V,room/apply(best.k,best.n,best.V))*0.98;
-  while(lo>.1&&!fits(lo)) lo*=.95;   // very long texts: keep shrinking until everything is on the page
-  for(let i=0;i<12;i++){ const m=(lo+hi)/2; fits(m)? lo=m : hi=m; }
-  apply(best.k,best.n,W/lo); bi.style.transform=`scale(${lo})`; nlf.dataset.scale=lo.toFixed(3); }
+  nlf.style.height=""; bi.style.transform=""; const a4=bd.clientHeight, tall=a4+TALL-H;
+  const setups=[]; for(const k of fb.length>=3?[1,2]:[1]) for(let n=1;n<=Math.max(1,Math.min(5,rb.length));n++) setups.push([k,n]);
+  const wide=(k,n,m)=>{ const w=W/m-PADX; return (n===1||(w-(n-1)*GAP)/n>=235)&&(k===1||(w-72)/2>=330); };   // columns wide enough to read
+  const apply=(k,n,m)=>{ bi.style.width=W/m+"px"; pack(fc,fb,k); pack(rest,rb,n); return bi.offsetHeight*m; };
+  const biggest=(room,max)=>{ let best=null; for(const [k,n] of setups){ const ok=m=>wide(k,n,m)&&apply(k,n,m)<=room; if(best&&best.m>=max) break;
+      let lo=best?best.m*1.04:.1, hi=max; if(lo>=hi||!ok(lo)) continue; if(ok(hi)){ best={k,n,m:hi}; continue; }
+      for(let i=0;i<8;i++){ const m=(lo+hi)/2; ok(m)? lo=m : hi=m; } best={k,n,m:lo}; } return best||{k:1,n:1,m:.1}; };
+  let b; const zoom=+nlf.dataset.zoom||0;
+  if(zoom){ let least=Infinity; for(const [k,n] of setups){ if(!wide(k,n,zoom)) continue; const h=apply(k,n,zoom); if(h<least*.96){ least=h; b={k,n,m:zoom}; } } b=b||{k:1,n:1,m:zoom}; }
+  else { b=biggest(a4,MAX); if(b.m<GOOD){ const t=biggest(tall,GOOD); if(t.m>b.m*1.03) b=t; } }
+  const need=apply(b.k,b.n,b.m); if(need>a4) nlf.style.height=Math.ceil(H+need-a4)+"px";
+  bi.style.transform=`scale(${b.m})`; nlf.dataset.scale=b.m.toFixed(3); }
 
 // Scale a preview box (.nlf-prev holding a .nlf) to the width it has.
 function fit(box){ if(!box) return; const f=box.querySelector(".nlf"); if(!f) return; layout(f); const s=box.clientWidth/W; f.style.transform=`scale(${s})`; box.style.height=Math.ceil(f.offsetHeight*s)+"px";
-  const h=document.getElementById("flyerHint"); if(h) h.hidden=!(+f.dataset.scale<.7); }
+  if(box.id!=="flyerPrev") return; const m=+f.dataset.scale, hand=+f.dataset.zoom>0, $=id=>document.getElementById(id);
+  const z=$("flyerZoom"); if(z) z.textContent=Math.round(m*100)+"%"; const au=$("flyerAuto"); if(au) au.setAttribute("aria-pressed",String(!hand));
+  const h=$("flyerHint"); if(h){ const t=f.offsetHeight>W*2.2?"This picture is very long, so WhatsApp may show it small. Tap − for smaller text, or shorten some blurbs." : m<.9?"There's a lot of text, so the letters are small. Tap + for bigger letters (the picture gets longer), or tap Edit on an item and shorten its blurb." : ""; h.textContent=t; h.hidden=!t; } }
 function fitAll(){ document.querySelectorAll(".nlf-prev").forEach(fit); }
 window.addEventListener("resize", ()=>requestAnimationFrame(fitAll));
 
@@ -143,7 +151,7 @@ async function capture(d){
     const node=host.firstElementChild; if(document.fonts&&document.fonts.ready) await document.fonts.ready;
     layout(node);
     // 2x = 1800 x 2546 px: sharp on phones; send it in WhatsApp as HD so it isn't compressed.
-    return await window.htmlToImage.toCanvas(node,{pixelRatio:2,backgroundColor:"#FFFFFF",skipFonts:true,width:W,height:H});
+    return await window.htmlToImage.toCanvas(node,{pixelRatio:2,backgroundColor:"#FFFFFF",skipFonts:true,width:W,height:node.offsetHeight});
   } finally { host.remove(); }
 }
 const fileName = d => `nucletter-${String(d.issue).replace(/[^\w-]/g,"")||"issue"}.png`;

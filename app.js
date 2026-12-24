@@ -165,7 +165,7 @@ async function purgeOld(){ if(S.purged||!isAdmin()) return; S.purged=true; const
 
 const whenExists = (col,id) => new Promise(res=>{ let n=0; const tick=()=>{ if(S[col].some(x=>x.id===id)||++n>40) return res(); setTimeout(tick,50); }; tick(); });
 // ───────── render loop ─────────
-window.__APP_BUILD="202612241230";
+window.__APP_BUILD="202612241330";
 let raf=0, renderFails=0; function render(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ try{ doRender(); renderFails=0; }catch(err){ console.error(err); if(++renderFails<3) return; const m=$("#main"); if(m) m.innerHTML=`<div class="empty"><b>Something went wrong showing this page</b>Try a hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). If it keeps happening, send a screenshot of this message to Dan.<br><br><code style="font-size:12px">${esc(String(err&&err.message||err))}</code><br><br><button class="btn pri" onclick="location.reload()">Reload</button></div>`; } }); }
 const NAV=[["home","Home",[]],["news","Newsletter",[["board","Pipeline"],["issue","This issue"],["sources","Sources"],["inbox","Suggestions"],["archive","Archive"]]],["events","Events",[["events","Event planner"],["calendar","Calendar"]]],["team","Team",[["tasks","Tasks"],["contacts","Contacts"],["team","People & access"]]]];
 const sectionOf = v => v==="home"?"home":["board","issue","sources","inbox","archive","places"].includes(v)?"news":["events","event","calendar"].includes(v)?"events":["tasks","contacts","team"].includes(v)?"team":"";
@@ -490,9 +490,14 @@ const clip = (t,n) => { t=String(t||"").replace(/\s+/g," ").trim(); return t.len
 const full = t => String(t||"").replace(/\s+/g," ").trim();
 const flyPref = (k,def) => { try{ return localStorage.getItem(k)||def; }catch{ return def; } };
 const flyerLang = () => flyPref("flyerLang","en")==="he"? "he" : "en";
+// Text size of the picture: automatic, or set with + and − (remembered in this browser, for this issue only).
+const flyerZoom = () => { const [n,z]=flyPref("flyerZoom","").split(":"); return +n===settings().nextIssue? +z||0 : 0; };
+function setFlyerZoom(k){ const now=+(document.querySelector("#flyerPrev .nlf")||{dataset:{}}).dataset.scale||1; const z=k==="auto"? 0 : Math.max(.5,Math.min(2.5,Math.round((now+(k==="+"?.1:-.1))*10)/10));
+  try{ localStorage.setItem("flyerZoom",settings().nextIssue+":"+z); }catch{} refreshOutputs(); }
 const flyLvl=(k,T)=>{ if(!k) return T.all; const p=k.split("+").map(x=>T.lvl[x]||x); return p.length<2? p[0] : p.slice(0,-1).join(", ")+T.and+p[p.length-1]; };
 function flyerItem(i, T, L){ const d=parseD(i.date||i.deadline); const where=inLang(i.city||i.location,L); const f=(x,o)=>x.toLocaleDateString(T.loc,o);
-  return {title:full(inLang(i.title,L)),
+  const opp=OPP_TYPES.includes(i.type);
+  return {title:full(inLang(i.title,L)), company:opp? full(i.company) : "", logo:opp? i.logo||"" : "",
     desc: full(inLang(i.summary||i.why,L)),
     when: i.date? f(parseD(i.date),{weekday:"short",day:"numeric",month:"short"}) : "", where: where? full(where) : (i.online? T.online : ""),
     deadline: i.deadline&&daysTo(i.deadline)>=0? T.by+f(parseD(i.deadline),{day:"numeric",month:"short"}) : "",
@@ -500,7 +505,7 @@ function flyerItem(i, T, L){ const d=parseD(i.date||i.deadline); const where=inL
     day: d? String(d.getDate()) : "", mon: d? f(d,{month:"short"}) : ""}; }
 function flyerData(lang){
   const L=lang||flyerLang(); const T=FLY_T[L]; const st=settings(); const secs=issueItems(); const FEAT=["soon","events"];
-  return {lang:L, ui:T.ui, title:"Nucletter", issue:st.nextIssue, date:new Date().toLocaleDateString(T.loc,{day:"numeric",month:"long",year:"numeric"}), featured:FEAT,
+  return {lang:L, zoom:flyerZoom(), ui:T.ui, title:"Nucletter", issue:st.nextIssue, date:new Date().toLocaleDateString(T.loc,{day:"numeric",month:"long",year:"numeric"}), featured:FEAT,
     // Same sections and groups as the WhatsApp text (composeText).
     sections:SECTIONS.map(s=>{ const its=secs[s.key]; const gs=s.key==="opps"? oppGroups(its) : [{label:"",items:its}];
       return {key:s.key, title:T.sec[s.key], groups:gs.map(g=>({kind:g.kindLabel? T.kind[g.key.split("|")[0]] : "", label:g.label? flyLvl(g.key.split("|").pop(),T) : "", items:g.items.map(i=>flyerItem(i,T,L))}))}; })};
@@ -525,6 +530,26 @@ function hfBox(k,label,val,custom,rows){ const ad=isAdmin();
   return `<div class="sec"><div class="sec-h"><h3>${label}</h3><span class="eyebrow">${custom?"edited for this issue":"from the template"}</span></div>
     <textarea id="hf-${k}" data-hf="${k}" rows="${rows}" dir="auto" ${ad?"":"disabled"}>${esc(val)}</textarea>
     ${ad?`<div class="toolbar" style="margin:8px 0 0">${custom?`<button class="btn sm" data-act="hf-reset" data-k="${k}">Back to the template</button>`:""}<button class="btn sm ghost" data-act="hf-default" data-k="${k}">Save as the template for future issues</button></div>`:`<div class="hint" style="margin-top:6px">Admins edit the opening and closing.</div>`}</div>`; }
+// ---- company logos (Opportunities) ----
+const OPP_TYPES = SECTIONS.find(s=>s.key==="opps").types;
+const logoImg = (src,px) => /^data:image\//.test(src||"")? `<img src="${esc(src)}" alt="" style="width:${px}px;height:${px}px;border-radius:50%;border:1px solid var(--line);flex:none;object-fit:cover">` : "";
+const noLogo = () => window.__logos&&S.canWrite? Object.values(issueItems()).flat().filter(i=>OPP_TYPES.includes(i.type)&&!i.logo&&canEditItem(i)) : [];
+let logoBusy=false;
+async function findLogos(){ if(logoBusy) return; const l=noLogo(); if(!l.length) return; logoBusy=true; let n=0; const miss=[]; toast(`Looking for ${plural(l.length,"logo")}…`);
+  try{ for(const i of l){ let r=null; try{ r=await window.__logos.find({company:i.company,title:i.title,url:i.url}); }catch(e){ console.warn(e); }
+      if(r&&r.logo){ await upd("items",i.id,{logo:r.logo,company:i.company||r.company||"",...stamp()}); n++; } else { if(r&&r.company&&!i.company) await upd("items",i.id,{company:r.company,...stamp()}); miss.push(i.title); } }
+    toast(miss.length? `Found ${n} of ${l.length}. For the rest, tap Edit and type the company name or website, or upload the logo.` : `Found ${n===1?"it":"all "+n}. Check they're the right companies.`); }
+  finally{ logoBusy=false; render(); } }
+// The company box in the item form. It updates in place, so typing isn't interrupted.
+function logoBoxHtml(d,dis){ return `<div style="display:flex;gap:12px;align-items:center">${logoImg(d.logo,52)||`<span style="width:52px;height:52px;border-radius:50%;border:1px dashed var(--line);flex:none;display:grid;place-items:center;color:var(--muted);font-size:11px">logo</span>`}
+  ${dis?"":`<div class="toolbar" style="margin:0"><button type="button" class="btn sm" data-act="logo-find">Find logo</button><label class="btn sm" style="cursor:pointer">Upload logo<input type="file" id="dLogoFile" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label>${d.logo?`<button type="button" class="btn sm ghost" data-act="logo-del">Remove</button>`:""}</div>`}</div>`; }
+function paintLogo(msg){ const D=S.drawer, b=$("#logoBox"); if(b&&D&&D.draft) b.innerHTML=logoBoxHtml(D.draft,""); const m=$("#logoMsg"); if(m) m.textContent=msg||""; }
+let logoRun=0;
+async function drawerLogo(){ const D=S.drawer; if(!D||D.kind!=="item"||!window.__logos) return; const d=readItemForm(); if(!OPP_TYPES.includes(d.type)) return; const run=++logoRun; const site=($("#dSite")||{}).value||""; if(!site&&!d.company&&!d.title&&!d.url) return;
+  paintLogo("Looking for the logo…"); let r=null; try{ r=await window.__logos.find({site:site.trim(),company:d.company,title:d.title,url:d.url}); }catch(e){ console.warn(e); }
+  if(S.drawer!==D||run!==logoRun) return; const c=$("#dCompany"); if(r&&r.company&&c&&!c.value.trim()){ c.value=r.company; d.company=r.company; }
+  if(r&&r.logo){ d.logo=r.logo; d.logoByHand=false; paintLogo(`Found at ${r.from}. Wrong one? Type the company's website, or upload the logo.`); } else paintLogo("Couldn't find it. Type the company's website, or upload the logo."); }
+async function uploadLogo(file){ const D=S.drawer; if(!D||!file) return; logoRun++; try{ const t=await window.__logos.tidy(file); if(S.drawer!==D) return; D.draft.logo=t.logo; D.draft.logoByHand=true; paintLogo("Logo added. Save to keep it."); }catch{ paintLogo("That file didn't open as a picture. Try a PNG or JPG."); } }
 function vIssue(){
   const st=settings(); const secs=issueItems(); const total=Object.values(secs).reduce((a,b)=>a+b.length,0);
   const ownerSel=key=>pick("sec-"+key,secOwners(key),{save:"sec:"+key,dis:!isAdmin(),label:"Section owners"});
@@ -532,15 +557,16 @@ function vIssue(){
     ${hfBox("header","Opening (header)",issueHeader(st),!!(st.draftHeader||"").trim(),3)}
     ${SECTIONS.map(s=>`<div class="sec"><div class="sec-h"><h3>${s.title}</h3>${s.key==="soon"?`<span class="eyebrow">auto: within 7 days</span>`:ownerSel(s.key)}</div>
       ${s.key==="opps"&&secs[s.key].length?`<div class="hint" style="margin:-2px 0 6px">Tap B / M / P to mark who it's for (Bachelor's, Master's, PhD). Items are grouped by level in the message. None marked = all levels.</div>`:""}
-      ${secs[s.key].length? (s.key==="opps"?oppGroups(secs[s.key]):[{key:"",label:"",items:secs[s.key]}]).map(g=>(g.kindLabel?`<div class="kindh">${esc(g.kindLabel)}</div>`:"")+(g.label?`<div class="lvlh">🎓 ${esc(g.label)}</div>`:"")+g.items.map((i,ix)=>`<div class="mini"><span class="dot" style="color:${tcol(i.type)}"></span><span class="t" dir="auto">${esc(i.title)}</span>${s.key==="opps"?`<span class="lvls">${LEVELS.map(([k,l])=>`<button class="lv" type="button" data-lvl="${esc(i.id)}:${k}" aria-pressed="${lvls(i).includes(k)}" title="${l}" ${S.canWrite?"":"disabled"}>${l[0]==="P"?"P":l[0]}</button>`).join("")}</span>`:""}${S.canWrite?`<button class="btn sm ghost" data-move="${esc(i.id)}" data-sec="${s.key}" data-grp="${esc(g.key)}" data-dir="-1" aria-label="Move up" ${ix===0?"disabled":""}>↑</button><button class="btn sm ghost" data-move="${esc(i.id)}" data-sec="${s.key}" data-grp="${esc(g.key)}" data-dir="1" aria-label="Move down" ${ix===g.items.length-1?"disabled":""}>↓</button>`:""}<button class="btn sm" data-open="${esc(i.id)}">Edit</button></div>`).join("")).join("") : `<div class="colempty">No items. Move cards to "In this issue" on the pipeline.</div>`}
+      ${secs[s.key].length? (s.key==="opps"?oppGroups(secs[s.key]):[{key:"",label:"",items:secs[s.key]}]).map(g=>(g.kindLabel?`<div class="kindh">${esc(g.kindLabel)}</div>`:"")+(g.label?`<div class="lvlh">🎓 ${esc(g.label)}</div>`:"")+g.items.map((i,ix)=>`<div class="mini">${s.key==="opps"&&i.logo?logoImg(i.logo,24):`<span class="dot" style="color:${tcol(i.type)}"></span>`}<span class="t" dir="auto">${esc(i.title)}</span>${s.key==="opps"?`<span class="lvls">${LEVELS.map(([k,l])=>`<button class="lv" type="button" data-lvl="${esc(i.id)}:${k}" aria-pressed="${lvls(i).includes(k)}" title="${l}" ${S.canWrite?"":"disabled"}>${l[0]==="P"?"P":l[0]}</button>`).join("")}</span>`:""}${S.canWrite?`<button class="btn sm ghost" data-move="${esc(i.id)}" data-sec="${s.key}" data-grp="${esc(g.key)}" data-dir="-1" aria-label="Move up" ${ix===0?"disabled":""}>↑</button><button class="btn sm ghost" data-move="${esc(i.id)}" data-sec="${s.key}" data-grp="${esc(g.key)}" data-dir="1" aria-label="Move down" ${ix===g.items.length-1?"disabled":""}>↓</button>`:""}<button class="btn sm" data-open="${esc(i.id)}">Edit</button></div>`).join("")).join("") : `<div class="colempty">No items. Move cards to "In this issue" on the pipeline.</div>`}
     </div>`).join("")}
     ${hfBox("footer","Closing (footer)",issueFooter(st),!!(st.draftFooter||"").trim(),9)}</div>`;
   const sendBtn=isAdmin()?`<button class="btn" data-act="send-issue" ${total?"":"disabled"}>Mark issue #${st.nextIssue} as sent</button>`:`<span class="hint">An admin sends the issue.</span>`;
   const langSw=`<div class="seg" role="tablist" aria-label="Picture language">${[["en","English"],["he","עברית"]].map(([k,l])=>`<button role="tab" aria-selected="${flyerLang()===k}" data-flang="${k}">${l}</button>`).join("")}</div>`;
   const right=`<div>
     <div class="toolbar" style="margin:0 0 10px;align-items:center"><div class="eyebrow">1 · Picture</div>${langSw}<span class="hint">Language of the picture and the message</span></div>
+    <div class="toolbar" style="margin:0 0 10px;align-items:center"><span class="hint">Text size</span><div class="seg" style="margin:0" role="group" aria-label="Text size of the picture"><button data-fzoom="-" aria-label="Smaller text" style="font-size:18px;line-height:1">−</button><span id="flyerZoom" style="align-self:center;min-width:48px;text-align:center;font-weight:600" aria-live="polite">100%</span><button data-fzoom="+" aria-label="Bigger text" style="font-size:18px;line-height:1">+</button><button data-fzoom="auto" id="flyerAuto" aria-pressed="true">Auto</button></div>${noLogo().length?`<button class="btn sm" data-act="find-logos">Find ${plural(noLogo().length,"missing logo")}</button>`:""}</div>
     ${window.__flyer?`<div class="nlf-scroll"><div class="nlf-prev" id="flyerPrev">${window.__flyer.html(flyerData())}</div></div>`:`<div class="empty"><b>The picture didn't load</b>Hard-refresh the page (Cmd+Shift+R).</div>`}
-    <div class="hint" id="flyerHint" style="margin-top:8px" hidden>There's a lot of text, so the letters in the picture are small. To make them bigger, tap <b>Edit</b> on an item and shorten its blurb.</div>
+    <div class="hint" id="flyerHint" style="margin-top:8px" hidden></div>
     <div class="toolbar" style="margin-top:10px"><button class="btn pri" data-act="flyer-png" ${total?"":"disabled"}>Download image</button>${window.__flyer&&window.__flyer.canShareFiles()?`<button class="btn" data-act="flyer-share" ${total?"":"disabled"}>Share image</button>`:""}</div>
     ${trPanel()}
     <div class="phone" style="margin-top:18px"><div class="eyebrow" style="margin-bottom:8px">2 · WhatsApp message</div><div class="bubble" dir="auto">${waHtml(composeText())}</div></div>
@@ -661,6 +687,8 @@ function drawItem(key, live){
       </div>
       ${LEVEL_TYPES.includes(d.type)?`<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);font-weight:500">Who is it for? <span style="font-weight:400">(leave empty for all levels)</span><div class="seg" style="margin:0">${LEVELS.map(([k,l])=>`<label style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;cursor:pointer;color:var(--ink)"><input type="checkbox" name="dLevel" value="${k}" ${(d.levels||[]).includes(k)?"checked":""} ${dis}>${l}</label>`).join("")}</div></div>`:""}
       ${d.type==="scholarship"?`<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);font-weight:500">Where is the research?<div class="seg" style="margin:0" role="radiogroup" aria-label="Where">${REGIONS.map(([k,l])=>`<label style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;cursor:pointer;color:var(--ink)"><input type="radio" name="dRegion" value="${k}" ${d.region===k?"checked":""} ${dis}>${l}</label>`).join("")}</div></div>`:""}
+      ${OPP_TYPES.includes(d.type)?`<div class="f" style="display:flex;flex-direction:column;gap:8px"><div class="grid2"><label class="f">Company or organization<input id="dCompany" dir="auto" value="${esc(d.company||"")}" placeholder="Eitan Medical" ${dis}></label>
+        <label class="f">Its website (only to find the logo)<input id="dSite" dir="ltr" placeholder="eitanmedical.com" ${dis}></label></div><div id="logoBox">${logoBoxHtml(d,dis)}</div><div class="hint" id="logoMsg" role="status"></div></div>`:""}
       <div id="formErr"></div>
       <details class="more" ${isNew?"":"open"}><summary>More details (optional)</summary><div style="display:flex;flex-direction:column;gap:12px">
         ${isNew?"":`<label class="f">Stage<select id="dStatus" ${S.canWrite?"":"disabled"} ${locked?'data-quickstage="1"':""}>${STAGES.filter(([k])=>!locked||k!=="archived"||d.status==="archived").map(([k,l])=>`<option value="${k}" ${d.status===k?"selected":""}>${l}</option>`).join("")}</select></label>`}
@@ -684,14 +712,15 @@ function readItemForm(){ const d=S.drawer.draft, v=id=>{const e=$("#"+id); retur
   Object.assign(d,{type:ty?ty.value:d.type,title:(v("dTitle")||"").trim(),url:(v("dUrl")||"").trim(),summary:(v("dSummary")??d.summary??"").trim(),date:v("dDate")||"",location:(v("dLoc")||"").trim(),city:(v("dCity")??d.city??"").trim(),audience:v("dAud")??d.audience,recurring:v("dRec")??d.recurring,sourceId:v("dSrc")??d.sourceId??"",tags:(v("dTags")??(d.tags||[]).join(",")).split(",").map(s=>s.trim()).filter(Boolean)});
   if(document.querySelector('input[name="dLevel"]')) d.levels=[...document.querySelectorAll('input[name="dLevel"]:checked')].map(x=>x.value); if(!LEVEL_TYPES.includes(d.type)) d.levels=[];
   const rg=document.querySelector('input[name="dRegion"]:checked'); if(rg) d.region=rg.value; if(d.type!=="scholarship") d.region="";
+  if($("#dCompany")) d.company=$("#dCompany").value.trim();
   if($("#dStatus")) d.status=$("#dStatus").value; if(d.location&&/^online$/i.test(d.location)) d.online=true; return d; }
 const metaCache={};
 async function fetchMeta(url){
   if(!safeUrl(url)) return; const D=S.drawer; if(!D) return;
   const box=$("#formErr"); if(box) box.innerHTML=`<div class="hint">Looking up the page title…</div>`;
-  try{ const m = metaCache[url] || (metaCache[url] = await fetch("https://api.microlink.io/?url="+encodeURIComponent(url)).then(r=>r.json()));
+  try{ const m = metaCache[url] || (metaCache[url] = await (window.__logos? window.__logos.meta(url).then(d=>d?{status:"success",data:d}:null) : fetch("https://api.microlink.io/?url="+encodeURIComponent(url)).then(r=>r.json())));
     if(S.drawer!==D) return; readItemForm();
-    if(m&&m.status==="success"&&m.data){ if(!D.draft.title&&m.data.title) D.draft.title=String(m.data.title).trim(); if(!D.draft.summary&&m.data.description) D.draft.summary=String(m.data.description).trim(); bump(); const b=$("#formErr"); if(b) b.innerHTML=`<div class="hint">Filled from the page. Check it before saving.</div>`; }
+    if(m&&m.status==="success"&&m.data){ if(!D.draft.title&&m.data.title) D.draft.title=String(m.data.title).trim(); if(!D.draft.summary&&m.data.description) D.draft.summary=String(m.data.description).trim(); bump(); const b=$("#formErr"); if(b) b.innerHTML=`<div class="hint">Filled from the page. Check it before saving.</div>`; if(!D.draft.logo) drawerLogo(); }
     else { const b=$("#formErr"); if(b) b.innerHTML=""; }
   }catch{ const b=$("#formErr"); if(b) b.innerHTML=""; }
 }
@@ -701,7 +730,7 @@ async function submitItem(){
   if(miss.length){ $("#formErr").innerHTML=`<div class="dup">Add ${miss.join(", ").replace(/, ([^,]*)$/," and $1")} first.</div>`; return; }
   if(!D.id && !D.dupAck){ const nu=normUrl(d.url), nt=d.title.toLowerCase(); const dup=A("items").find(i=>(nu&&normUrl(i.url)===nu)||(i.title||"").trim().toLowerCase()===nt);
     if(dup){ D.dup=dup; D.dupAck=true; bump(); return; } }
-  const now=Date.now(); const fields=(({type,status,title,url,summary,date,location,city,audience,recurring,sourceId,online,tags,region,levels})=>({type,status,title,url,summary,date,location,city,audience,recurring,sourceId,online:!!online,tags,region:region||"",levels:levels||[]}))(d);
+  const now=Date.now(); const fields=(({type,status,title,url,summary,date,location,city,audience,recurring,sourceId,online,tags,region,levels,company,logo})=>({company:company||"",logo:logo||"",type,status,title,url,summary,date,location,city,audience,recurring,sourceId,online:!!online,tags,region:region||"",levels:levels||[]}))(d);
   try{
     if(!D.id){ fields.status="found"; if(d.suggestedBy) fields.suggestedBy=d.suggestedBy; const id=await saveItem(null,Object.assign(fields,{addedBy:S.meId,owner:null,votes:{},comments:{},createdAt:now,...stamp()}),true); logAct("added",d.title,id); if(D.fromPlan) await upd("plans",D.fromPlan,{itemId:id,...stamp()}); toast("Added to the desk."); }
     else { const prev=S.items.find(i=>i.id===D.id); const wb=document.querySelector('.ppick[data-pp="dWriters"]'); if(wb){ const w=pickVal(wb); fields.owners=w; fields.owner=w[0]||null; } await saveItem(D.id,Object.assign(fields,stamp())); logAct(prev&&prev.status!==d.status?`moved to ${STAGE[d.status]}:`:"edited",d.title,D.id); toast("Saved."); }
@@ -1226,7 +1255,7 @@ async function importBackup(file){ let data; try{ data=JSON.parse(await file.tex
 document.addEventListener("click", async e=>{
   const mb=e.target.closest("[data-menu]"); if(mb){ const m=$("#menu-"+mb.dataset.menu); const open=m.hidden; closeMenus(); m.hidden=!open; mb.setAttribute("aria-expanded",String(open)); if(open) m.querySelector("button,a")?.focus(); return; }
   if(!e.target.closest(".menu")) closeMenus(); else setTimeout(closeMenus,0);
-  const t=e.target.closest("[data-act],[data-open],[data-meet],[data-plan],[data-task],[data-contact],[data-vote],[data-next],[data-pnext],[data-check],[data-delsrc],[data-move],[data-copyissue],[data-cal],[data-day],[data-done],[data-tf],[data-rsvp],[data-pstage],[data-ck],[data-ckdel],[data-mention],[data-restore],[data-purge],[data-sugg-ok],[data-lvl],[data-sugg-no],[data-unskip],[data-ppid],[data-itk],[data-flang],[data-dzset],[data-etab],[data-etf],[data-evstage],[data-tplapply],[data-roledel],[data-buddel],[data-guestdel],[data-rundel]");
+  const t=e.target.closest("[data-act],[data-fzoom],[data-open],[data-meet],[data-plan],[data-task],[data-contact],[data-vote],[data-next],[data-pnext],[data-check],[data-delsrc],[data-move],[data-copyissue],[data-cal],[data-day],[data-done],[data-tf],[data-rsvp],[data-pstage],[data-ck],[data-ckdel],[data-mention],[data-restore],[data-purge],[data-sugg-ok],[data-lvl],[data-sugg-no],[data-unskip],[data-ppid],[data-itk],[data-flang],[data-dzset],[data-etab],[data-etf],[data-evstage],[data-tplapply],[data-roledel],[data-buddel],[data-guestdel],[data-rundel]");
   if(!t){ if(e.target.classList.contains("scrim")) closeDrawer(); return; }
   const ds=t.dataset;
   if(ds.ppid){ const box=t.closest(".ppick"); const cur=pickVal(box); const next=cur.includes(ds.ppid)?cur.filter(x=>x!==ds.ppid):[...cur,ds.ppid]; pickSet(box,next); box.dataset.dirty="1"; if(box.dataset.ppsave) savePick(box,box.dataset.ppsave,next,cur); return; }
@@ -1247,6 +1276,7 @@ document.addEventListener("click", async e=>{
   if(ds.etab){ e.preventDefault(); S.etab=ds.etab; render(); window.scrollTo(0,0); return; }
   if(ds.etf){ S.etf=ds.etf; render(); return; }
   if(ds.itk){ S.itk=ds.itk; render(); return; }
+  if(ds.fzoom){ setFlyerZoom(ds.fzoom); return; }
   if(ds.flang){ try{ localStorage.setItem("flyerLang",ds.flang); }catch{} render(); autoTranslate(ds.flang,true); return; }
   if(ds.dzset){ const p=S.plans.find(x=>x.id===S.eventId); const [k,v]=ds.dzset.split(":"); designState(p)[k]=v; render(); return; }
   const EP=()=>S.plans.find(x=>x.id===S.eventId);
@@ -1285,6 +1315,9 @@ document.addEventListener("click", async e=>{
   else if(a==="del"){ S.drawer.confirmDel=true; bump(); }
   else if(a==="del-no"){ S.drawer.confirmDel=false; bump(); }
   else if(a==="del-yes"){ trash({item:"items",meeting:"meetings",task:"tasks",plan:"plans",contact:"contacts"}[D.kind], D.id); }
+  else if(a==="find-logos") findLogos();
+  else if(a==="logo-find"){ if(S.drawer) S.drawer.draft.logoByHand=false; drawerLogo(); }
+  else if(a==="logo-del"){ logoRun++; S.drawer.draft.logo=""; S.drawer.draft.logoByHand=false; paintLogo("Logo removed. Save to keep it that way."); }
   else if(a==="plan-to-news"){ const p=S.plans.find(x=>x.id===S.eventId); openItem(null,{type:"event",title:p.title,date:p.date,location:p.location,url:p.link||"",summary:p.description||""}); S.drawer.fromPlan=p.id; }
   else if(a==="ev-del"){ S.evConfirmDel=true; render(); }
   else if(a==="ev-del-no"){ S.evConfirmDel=false; render(); }
@@ -1378,8 +1411,10 @@ document.addEventListener("change", e=>{
   else if(ds.evsec!==undefined){ const p=S.plans.find(x=>x.id===S.eventId); const b=e.target.form.querySelector(".ppick"); if(b){ pickSet(b,roleFor(p,e.target.value)); b.dataset.dirty="1"; } }
   else if(id==="gContact"){ const c=S.contacts.find(x=>x.id===e.target.value); if(c){ $("#gName").value=c.name; const k={speaker:"speaker",sponsor:"sponsor",partner:"partner"}[c.kind]; if(k) $("#gKind").value=k; } }
   else if(id==="mRepeat"){ const w=$("#mUntilWrap"); if(w) w.hidden=e.target.value==="none"; }
-  else if(id==="dUrl"){ const u=e.target.value.trim(); if(u&&S.drawer&&!S.drawer.id){ readItemForm(); if(!S.drawer.draft.title) fetchMeta(u); } }
-  else if(e.target.name==="dType"&&S.drawer){ readItemForm(); bump(); }
+  else if(id==="dUrl"){ const u=e.target.value.trim(); if(u&&S.drawer&&!S.drawer.id){ readItemForm(); if(!S.drawer.draft.title) fetchMeta(u); else if(!S.drawer.draft.logo) drawerLogo(); } }
+  else if(e.target.name==="dType"&&S.drawer){ const was=S.drawer.draft.type, d=readItemForm(); bump(); if(!S.drawer.id&&!d.logo&&OPP_TYPES.includes(d.type)&&!OPP_TYPES.includes(was)) setTimeout(drawerLogo,60); }
+  else if(id==="dCompany"||id==="dSite"){ const d=S.drawer&&S.drawer.draft; if(d&&e.target.value.trim()&&!d.logoByHand){ d.logo=""; drawerLogo(); } }
+  else if(id==="dLogoFile"){ uploadLogo(e.target.files[0]); }
   else if(id==="dStatus"&&ds.quickstage&&S.drawer){ const st=e.target.value; moveStage(S.drawer.id,st).then(()=>{ if(S.drawer){ S.drawer.draft.status=st; toast(`Moved to ${STAGE[st]}.`);} }); }
   else if(id==="restoreFile"&&e.target.files[0]){ $("#restoreConfirm").innerHTML=`<div class="confirm">Restore “${esc(e.target.files[0].name)}”? Records in the file overwrite the current versions with the same ID; nothing else is deleted. <button class="btn sm danger" data-act="restore-yes">Restore</button><button class="btn sm" data-act="restore-no">Cancel</button></div>`; }
   else if(ds.access){ changeRole(ds.access, e.target.value); }
