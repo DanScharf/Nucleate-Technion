@@ -165,7 +165,7 @@ async function purgeOld(){ if(S.purged||!isAdmin()) return; S.purged=true; const
 
 const whenExists = (col,id) => new Promise(res=>{ let n=0; const tick=()=>{ if(S[col].some(x=>x.id===id)||++n>40) return res(); setTimeout(tick,50); }; tick(); });
 // ───────── render loop ─────────
-window.__APP_BUILD="202612232330";
+window.__APP_BUILD="202612241230";
 let raf=0, renderFails=0; function render(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ try{ doRender(); renderFails=0; }catch(err){ console.error(err); if(++renderFails<3) return; const m=$("#main"); if(m) m.innerHTML=`<div class="empty"><b>Something went wrong showing this page</b>Try a hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). If it keeps happening, send a screenshot of this message to Dan.<br><br><code style="font-size:12px">${esc(String(err&&err.message||err))}</code><br><br><button class="btn pri" onclick="location.reload()">Reload</button></div>`; } }); }
 const NAV=[["home","Home",[]],["news","Newsletter",[["board","Pipeline"],["issue","This issue"],["sources","Sources"],["inbox","Suggestions"],["archive","Archive"]]],["events","Events",[["events","Event planner"],["calendar","Calendar"]]],["team","Team",[["tasks","Tasks"],["contacts","Contacts"],["team","People & access"]]]];
 const sectionOf = v => v==="home"?"home":["board","issue","sources","inbox","archive","places"].includes(v)?"news":["events","event","calendar"].includes(v)?"events":["tasks","contacts","team"].includes(v)?"team":"";
@@ -486,13 +486,15 @@ const FLY_T = {
     ui:{issue:"גיליון",org:"נוקלייאט טכניון",thisWeek:"השבוע",foot:"כל הקישורים בהודעה 👇",empty:"אין עדיין פריטים בגיליון."}},
 };
 const clip = (t,n) => { t=String(t||"").replace(/\s+/g," ").trim(); return t.length>n? t.slice(0,n-1).replace(/\s+\S*$/,"").trim()+"…" : t; };
+// The picture shows every text in full. To shorten one, the team edits the item.
+const full = t => String(t||"").replace(/\s+/g," ").trim();
 const flyPref = (k,def) => { try{ return localStorage.getItem(k)||def; }catch{ return def; } };
 const flyerLang = () => flyPref("flyerLang","en")==="he"? "he" : "en";
 const flyLvl=(k,T)=>{ if(!k) return T.all; const p=k.split("+").map(x=>T.lvl[x]||x); return p.length<2? p[0] : p.slice(0,-1).join(", ")+T.and+p[p.length-1]; };
-function flyerItem(i, big, T, L){ const d=parseD(i.date||i.deadline); const where=inLang(i.city||i.location,L); const f=(x,o)=>x.toLocaleDateString(T.loc,o);
-  return {title:clip(inLang(i.title,L),110),
-    desc: clip(inLang(i.summary||i.why,L), big? 220 : 90),    // events: a short paragraph; everything else: one line
-    when: i.date? f(parseD(i.date),{weekday:"short",day:"numeric",month:"short"}) : "", where: where? clip(where,40) : (i.online? T.online : ""),
+function flyerItem(i, T, L){ const d=parseD(i.date||i.deadline); const where=inLang(i.city||i.location,L); const f=(x,o)=>x.toLocaleDateString(T.loc,o);
+  return {title:full(inLang(i.title,L)),
+    desc: full(inLang(i.summary||i.why,L)),
+    when: i.date? f(parseD(i.date),{weekday:"short",day:"numeric",month:"short"}) : "", where: where? full(where) : (i.online? T.online : ""),
     deadline: i.deadline&&daysTo(i.deadline)>=0? T.by+f(parseD(i.deadline),{day:"numeric",month:"short"}) : "",
     tags:[i.region==="abroad"?T.abroad:i.region==="israel"?T.israel:""].filter(Boolean),
     day: d? String(d.getDate()) : "", mon: d? f(d,{month:"short"}) : ""}; }
@@ -501,7 +503,7 @@ function flyerData(lang){
   return {lang:L, ui:T.ui, title:"Nucletter", issue:st.nextIssue, date:new Date().toLocaleDateString(T.loc,{day:"numeric",month:"long",year:"numeric"}), featured:FEAT,
     // Same sections and groups as the WhatsApp text (composeText).
     sections:SECTIONS.map(s=>{ const its=secs[s.key]; const gs=s.key==="opps"? oppGroups(its) : [{label:"",items:its}];
-      return {key:s.key, title:T.sec[s.key], groups:gs.map(g=>({kind:g.kindLabel? T.kind[g.key.split("|")[0]] : "", label:g.label? flyLvl(g.key.split("|").pop(),T) : "", items:g.items.map(i=>flyerItem(i,FEAT.includes(s.key),T,L))}))}; })};
+      return {key:s.key, title:T.sec[s.key], groups:gs.map(g=>({kind:g.kindLabel? T.kind[g.key.split("|")[0]] : "", label:g.label? flyLvl(g.key.split("|").pop(),T) : "", items:g.items.map(i=>flyerItem(i,T,L))}))}; })};
 }
 let flyerBusy=false, flyerCache=null;
 async function flyerExport(kind){
@@ -538,6 +540,7 @@ function vIssue(){
   const right=`<div>
     <div class="toolbar" style="margin:0 0 10px;align-items:center"><div class="eyebrow">1 · Picture</div>${langSw}<span class="hint">Language of the picture and the message</span></div>
     ${window.__flyer?`<div class="nlf-scroll"><div class="nlf-prev" id="flyerPrev">${window.__flyer.html(flyerData())}</div></div>`:`<div class="empty"><b>The picture didn't load</b>Hard-refresh the page (Cmd+Shift+R).</div>`}
+    <div class="hint" id="flyerHint" style="margin-top:8px" hidden>There's a lot of text, so the letters in the picture are small. To make them bigger, tap <b>Edit</b> on an item and shorten its blurb.</div>
     <div class="toolbar" style="margin-top:10px"><button class="btn pri" data-act="flyer-png" ${total?"":"disabled"}>Download image</button>${window.__flyer&&window.__flyer.canShareFiles()?`<button class="btn" data-act="flyer-share" ${total?"":"disabled"}>Share image</button>`:""}</div>
     ${trPanel()}
     <div class="phone" style="margin-top:18px"><div class="eyebrow" style="margin-bottom:8px">2 · WhatsApp message</div><div class="bubble" dir="auto">${waHtml(composeText())}</div></div>
@@ -662,7 +665,7 @@ function drawItem(key, live){
       <details class="more" ${isNew?"":"open"}><summary>More details (optional)</summary><div style="display:flex;flex-direction:column;gap:12px">
         ${isNew?"":`<label class="f">Stage<select id="dStatus" ${S.canWrite?"":"disabled"} ${locked?'data-quickstage="1"':""}>${STAGES.filter(([k])=>!locked||k!=="archived"||d.status==="archived").map(([k,l])=>`<option value="${k}" ${d.status===k?"selected":""}>${l}</option>`).join("")}</select></label>`}
         ${isNew||ro?"":`<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);font-weight:500">Writing it${pick("dWriters",iOwners(it),{label:"Who's writing it"})}</div>`}
-        <label class="f">Newsletter blurb<textarea id="dSummary" rows="3" dir="auto" placeholder="One or two short lines readers will see" ${dis}>${esc(d.summary||d.why||"")}</textarea></label>
+        <label class="f">Newsletter blurb<textarea id="dSummary" rows="3" dir="auto" placeholder="What readers will see. The newsletter picture shows all of it." ${dis}>${esc(d.summary||d.why||"")}</textarea></label>
         <div class="grid2">
           <label class="f">City / campus<input id="dCity" dir="auto" value="${esc(d.city)}" placeholder="Haifa" ${dis}></label>
           <label class="f">Audience<select id="dAud" ${dis}>${AUDIENCES.map(a=>`<option ${d.audience===a?"selected":""}>${a}</option>`).join("")}</select></label>
@@ -688,7 +691,7 @@ async function fetchMeta(url){
   const box=$("#formErr"); if(box) box.innerHTML=`<div class="hint">Looking up the page title…</div>`;
   try{ const m = metaCache[url] || (metaCache[url] = await fetch("https://api.microlink.io/?url="+encodeURIComponent(url)).then(r=>r.json()));
     if(S.drawer!==D) return; readItemForm();
-    if(m&&m.status==="success"&&m.data){ if(!D.draft.title&&m.data.title) D.draft.title=String(m.data.title).trim().slice(0,160); if(!D.draft.summary&&m.data.description) D.draft.summary=String(m.data.description).trim().slice(0,280); bump(); const b=$("#formErr"); if(b) b.innerHTML=`<div class="hint">Filled from the page. Check it before saving.</div>`; }
+    if(m&&m.status==="success"&&m.data){ if(!D.draft.title&&m.data.title) D.draft.title=String(m.data.title).trim(); if(!D.draft.summary&&m.data.description) D.draft.summary=String(m.data.description).trim(); bump(); const b=$("#formErr"); if(b) b.innerHTML=`<div class="hint">Filled from the page. Check it before saving.</div>`; }
     else { const b=$("#formErr"); if(b) b.innerHTML=""; }
   }catch{ const b=$("#formErr"); if(b) b.innerHTML=""; }
 }

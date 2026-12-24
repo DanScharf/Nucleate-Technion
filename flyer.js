@@ -107,7 +107,7 @@ function pack(cont, blocks, k){ if(!cont) return;
 // the other sections are packed into columns below. If it's still too tall, the page is laid out wider (more columns) and scaled down.
 function layout(nlf){ const bd=nlf.querySelector(".f-bd"), bi=nlf.querySelector(".f-bdi"), fc=nlf.querySelector(".f-fcols"), rest=nlf.querySelector(".f-rest"); if(!bd||!bi) return;
   const fb=fc?[...fc.querySelectorAll(".f-blk")]:[], rb=rest?[...rest.querySelectorAll(".f-blk")]:[];
-  bi.style.transform=""; bi.style.width=""; const room=bd.clientHeight;
+  bi.style.transform=""; bi.style.width=""; nlf.dataset.scale=1; const room=bd.clientHeight;
   const tries=[[1,2]]; if(fb.length>=3) tries.push([2,2]); for(let n=3;n<=6;n++) tries.push([fb.length>=3?2:1,n]);
   const apply=(k,n,V)=>{ bi.style.width=V+"px"; pack(fc,fb,k); pack(rest,rb,n); return bi.offsetHeight; };
   let best=null;
@@ -120,11 +120,13 @@ function layout(nlf){ const bd=nlf.querySelector(".f-bd"), bi=nlf.querySelector(
   // Find the largest scale that still fits with this column setup (bigger scale = bigger text).
   const fits=m=>apply(best.k,best.n,W/m)*m<=room;
   let lo=best.m, hi=1; if(!fits(lo)) lo=Math.min(W/best.V,room/apply(best.k,best.n,best.V))*0.98;
+  while(lo>.1&&!fits(lo)) lo*=.95;   // very long texts: keep shrinking until everything is on the page
   for(let i=0;i<12;i++){ const m=(lo+hi)/2; fits(m)? lo=m : hi=m; }
-  apply(best.k,best.n,W/lo); bi.style.transform=`scale(${lo})`; }
+  apply(best.k,best.n,W/lo); bi.style.transform=`scale(${lo})`; nlf.dataset.scale=lo.toFixed(3); }
 
 // Scale a preview box (.nlf-prev holding a .nlf) to the width it has.
-function fit(box){ if(!box) return; const f=box.querySelector(".nlf"); if(!f) return; layout(f); const s=box.clientWidth/W; f.style.transform=`scale(${s})`; box.style.height=Math.ceil(f.offsetHeight*s)+"px"; }
+function fit(box){ if(!box) return; const f=box.querySelector(".nlf"); if(!f) return; layout(f); const s=box.clientWidth/W; f.style.transform=`scale(${s})`; box.style.height=Math.ceil(f.offsetHeight*s)+"px";
+  const h=document.getElementById("flyerHint"); if(h) h.hidden=!(+f.dataset.scale<.7); }
 function fitAll(){ document.querySelectorAll(".nlf-prev").forEach(fit); }
 window.addEventListener("resize", ()=>requestAnimationFrame(fitAll));
 
