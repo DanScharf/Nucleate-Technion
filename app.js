@@ -165,7 +165,7 @@ async function purgeOld(){ if(S.purged||!isAdmin()) return; S.purged=true; const
 
 const whenExists = (col,id) => new Promise(res=>{ let n=0; const tick=()=>{ if(S[col].some(x=>x.id===id)||++n>40) return res(); setTimeout(tick,50); }; tick(); });
 // ───────── render loop ─────────
-window.__APP_BUILD="202612241330";
+window.__APP_BUILD="202612241430";
 let raf=0, renderFails=0; function render(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ try{ doRender(); renderFails=0; }catch(err){ console.error(err); if(++renderFails<3) return; const m=$("#main"); if(m) m.innerHTML=`<div class="empty"><b>Something went wrong showing this page</b>Try a hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows). If it keeps happening, send a screenshot of this message to Dan.<br><br><code style="font-size:12px">${esc(String(err&&err.message||err))}</code><br><br><button class="btn pri" onclick="location.reload()">Reload</button></div>`; } }); }
 const NAV=[["home","Home",[]],["news","Newsletter",[["board","Pipeline"],["issue","This issue"],["sources","Sources"],["inbox","Suggestions"],["archive","Archive"]]],["events","Events",[["events","Event planner"],["calendar","Calendar"]]],["team","Team",[["tasks","Tasks"],["contacts","Contacts"],["team","People & access"]]]];
 const sectionOf = v => v==="home"?"home":["board","issue","sources","inbox","archive","places"].includes(v)?"news":["events","event","calendar"].includes(v)?"events":["tasks","contacts","team"].includes(v)?"team":"";
@@ -497,7 +497,7 @@ function setFlyerZoom(k){ const now=+(document.querySelector("#flyerPrev .nlf")|
 const flyLvl=(k,T)=>{ if(!k) return T.all; const p=k.split("+").map(x=>T.lvl[x]||x); return p.length<2? p[0] : p.slice(0,-1).join(", ")+T.and+p[p.length-1]; };
 function flyerItem(i, T, L){ const d=parseD(i.date||i.deadline); const where=inLang(i.city||i.location,L); const f=(x,o)=>x.toLocaleDateString(T.loc,o);
   const opp=OPP_TYPES.includes(i.type);
-  return {title:full(inLang(i.title,L)), company:opp? full(i.company) : "", logo:opp? i.logo||"" : "",
+  return {title:full(inLang(i.title,L)), company:opp? full(i.company) : "", logo:opp? i.logo||"" : "", logoR:i.logoR||0, logoS:i.logoS||1,
     desc: full(inLang(i.summary||i.why,L)),
     when: i.date? f(parseD(i.date),{weekday:"short",day:"numeric",month:"short"}) : "", where: where? full(where) : (i.online? T.online : ""),
     deadline: i.deadline&&daysTo(i.deadline)>=0? T.by+f(parseD(i.deadline),{day:"numeric",month:"short"}) : "",
@@ -532,24 +532,31 @@ function hfBox(k,label,val,custom,rows){ const ad=isAdmin();
     ${ad?`<div class="toolbar" style="margin:8px 0 0">${custom?`<button class="btn sm" data-act="hf-reset" data-k="${k}">Back to the template</button>`:""}<button class="btn sm ghost" data-act="hf-default" data-k="${k}">Save as the template for future issues</button></div>`:`<div class="hint" style="margin-top:6px">Admins edit the opening and closing.</div>`}</div>`; }
 // ---- company logos (Opportunities) ----
 const OPP_TYPES = SECTIONS.find(s=>s.key==="opps").types;
-const logoImg = (src,px) => /^data:image\//.test(src||"")? `<img src="${esc(src)}" alt="" style="width:${px}px;height:${px}px;border-radius:50%;border:1px solid var(--line);flex:none;object-fit:cover">` : "";
-const noLogo = () => window.__logos&&S.canWrite? Object.values(issueItems()).flat().filter(i=>OPP_TYPES.includes(i.type)&&!i.logo&&canEditItem(i)) : [];
+const logoImg = (src,h,plain) => /^data:image\//.test(src||"")? `<img src="${esc(src)}" alt="" style="height:${h}px;flex:none;${plain?`width:auto;max-width:${h*2.4}px;object-fit:contain`:`width:${h}px;border-radius:50%;border:1px solid var(--line);object-fit:cover`}">` : "";
+const oppItems = () => Object.values(issueItems()).flat().filter(i=>OPP_TYPES.includes(i.type));
+const canLogo = i => window.__logos&&S.canWrite&&canEditItem(i);
+const noLogo = () => oppItems().filter(i=>!i.logo&&canLogo(i));
 let logoBusy=false;
 async function findLogos(){ if(logoBusy) return; const l=noLogo(); if(!l.length) return; logoBusy=true; let n=0; const miss=[]; toast(`Looking for ${plural(l.length,"logo")}…`);
   try{ for(const i of l){ let r=null; try{ r=await window.__logos.find({company:i.company,title:i.title,url:i.url}); }catch(e){ console.warn(e); }
-      if(r&&r.logo){ await upd("items",i.id,{logo:r.logo,company:i.company||r.company||"",...stamp()}); n++; } else { if(r&&r.company&&!i.company) await upd("items",i.id,{company:r.company,...stamp()}); miss.push(i.title); } }
+      if(r&&r.logo){ await upd("items",i.id,{logo:r.logo,logoR:null,company:i.company||r.company||"",...stamp()}); n++; } else { if(r&&r.company&&!i.company) await upd("items",i.id,{company:r.company,...stamp()}); miss.push(i.title); } }
     toast(miss.length? `Found ${n} of ${l.length}. For the rest, tap Edit and type the company name or website, or upload the logo.` : `Found ${n===1?"it":"all "+n}. Check they're the right companies.`); }
   finally{ logoBusy=false; render(); } }
+// One − / + per logo, right above the picture, and a button for "in a circle" or "as it is".
+function logoSizes(){ const l=oppItems().filter(i=>i.logo&&canLogo(i)); if(!l.length) return "";
+  return `<div class="toolbar" style="margin:0 0 10px;align-items:center;gap:8px"><span class="hint">Logo size</span>${l.map(i=>{ const s=+i.logoS||1, nm=esc(i.company||i.title); return `<div class="seg" style="margin:0;align-items:center;flex-wrap:nowrap;max-width:100%" role="group" aria-label="Logo size: ${nm}">${logoImg(i.logo,22,i.logoR)}<span dir="auto" style="font-size:12.5px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px">${nm}</span><button data-lsize="${esc(i.id)}:-" aria-label="Smaller logo: ${nm}" ${s<=.6?"disabled":""} style="font-size:18px;line-height:1;padding:6px 10px">−</button><span style="min-width:42px;text-align:center;font-weight:600;font-size:12.5px">${Math.round(s*100)}%</span><button data-lsize="${esc(i.id)}:+" aria-label="Bigger logo: ${nm}" ${s>=4?"disabled":""} style="font-size:18px;line-height:1;padding:6px 10px">+</button><button data-lshape="${esc(i.id)}" aria-pressed="${!i.logoR}" title="${i.logoR?"Put it in a circle":"Take it out of the circle"}" aria-label="In a circle: ${nm}" style="padding:6px 10px;font-size:12.5px">Circle</button></div>`; }).join("")}</div>`; }
+async function setLogoShape(id){ const i=S.items.find(x=>x.id===id); if(!i||!i.logo) return; try{ const t=await (i.logoR? window.__logos.toCircle(i.logo) : window.__logos.toPlain(i.logo)); await upd("items",id,{logo:t.logo,logoR:t.ratio||null,...stamp()}); }catch(e){ console.warn(e); toast("Couldn't change that logo. Upload it again from Edit."); } }
+function setLogoSize(v){ const k=v.slice(-1), id=v.slice(0,-2), i=S.items.find(x=>x.id===id); if(!i) return; const s=+i.logoS||1; const n=Math.max(.6,Math.min(4,Math.round((s+(k==="+"?.2:-.2))*10)/10)); if(n===s) return; i.logoS=n; render(); upd("items",id,{logoS:n,...stamp()}); }
 // The company box in the item form. It updates in place, so typing isn't interrupted.
-function logoBoxHtml(d,dis){ return `<div style="display:flex;gap:12px;align-items:center">${logoImg(d.logo,52)||`<span style="width:52px;height:52px;border-radius:50%;border:1px dashed var(--line);flex:none;display:grid;place-items:center;color:var(--muted);font-size:11px">logo</span>`}
+function logoBoxHtml(d,dis){ return `<div style="display:flex;gap:12px;align-items:center">${logoImg(d.logo,52,d.logoR)||`<span style="width:52px;height:52px;border-radius:10px;border:1px dashed var(--line);flex:none;display:grid;place-items:center;color:var(--muted);font-size:11px">logo</span>`}
   ${dis?"":`<div class="toolbar" style="margin:0"><button type="button" class="btn sm" data-act="logo-find">Find logo</button><label class="btn sm" style="cursor:pointer">Upload logo<input type="file" id="dLogoFile" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label>${d.logo?`<button type="button" class="btn sm ghost" data-act="logo-del">Remove</button>`:""}</div>`}</div>`; }
 function paintLogo(msg){ const D=S.drawer, b=$("#logoBox"); if(b&&D&&D.draft) b.innerHTML=logoBoxHtml(D.draft,""); const m=$("#logoMsg"); if(m) m.textContent=msg||""; }
 let logoRun=0;
 async function drawerLogo(){ const D=S.drawer; if(!D||D.kind!=="item"||!window.__logos) return; const d=readItemForm(); if(!OPP_TYPES.includes(d.type)) return; const run=++logoRun; const site=($("#dSite")||{}).value||""; if(!site&&!d.company&&!d.title&&!d.url) return;
   paintLogo("Looking for the logo…"); let r=null; try{ r=await window.__logos.find({site:site.trim(),company:d.company,title:d.title,url:d.url}); }catch(e){ console.warn(e); }
   if(S.drawer!==D||run!==logoRun) return; const c=$("#dCompany"); if(r&&r.company&&c&&!c.value.trim()){ c.value=r.company; d.company=r.company; }
-  if(r&&r.logo){ d.logo=r.logo; d.logoByHand=false; paintLogo(`Found at ${r.from}. Wrong one? Type the company's website, or upload the logo.`); } else paintLogo("Couldn't find it. Type the company's website, or upload the logo."); }
-async function uploadLogo(file){ const D=S.drawer; if(!D||!file) return; logoRun++; try{ const t=await window.__logos.tidy(file); if(S.drawer!==D) return; D.draft.logo=t.logo; D.draft.logoByHand=true; paintLogo("Logo added. Save to keep it."); }catch{ paintLogo("That file didn't open as a picture. Try a PNG or JPG."); } }
+  if(r&&r.logo){ d.logo=r.logo; d.logoR=null; d.logoByHand=false; paintLogo(`Found at ${r.from}. Wrong one? Type the company's website, or upload the logo.`); } else paintLogo("Couldn't find it. Type the company's website, or upload the logo."); }
+async function uploadLogo(file){ const D=S.drawer; if(!D||!file) return; logoRun++; try{ const t=await window.__logos.tidy(file); if(S.drawer!==D) return; D.draft.logo=t.logo; D.draft.logoR=t.ratio; D.draft.logoByHand=true; paintLogo("Logo added. Save to keep it."); }catch{ paintLogo("That file didn't open as a picture. Try a PNG or JPG."); } }
 function vIssue(){
   const st=settings(); const secs=issueItems(); const total=Object.values(secs).reduce((a,b)=>a+b.length,0);
   const ownerSel=key=>pick("sec-"+key,secOwners(key),{save:"sec:"+key,dis:!isAdmin(),label:"Section owners"});
@@ -557,7 +564,7 @@ function vIssue(){
     ${hfBox("header","Opening (header)",issueHeader(st),!!(st.draftHeader||"").trim(),3)}
     ${SECTIONS.map(s=>`<div class="sec"><div class="sec-h"><h3>${s.title}</h3>${s.key==="soon"?`<span class="eyebrow">auto: within 7 days</span>`:ownerSel(s.key)}</div>
       ${s.key==="opps"&&secs[s.key].length?`<div class="hint" style="margin:-2px 0 6px">Tap B / M / P to mark who it's for (Bachelor's, Master's, PhD). Items are grouped by level in the message. None marked = all levels.</div>`:""}
-      ${secs[s.key].length? (s.key==="opps"?oppGroups(secs[s.key]):[{key:"",label:"",items:secs[s.key]}]).map(g=>(g.kindLabel?`<div class="kindh">${esc(g.kindLabel)}</div>`:"")+(g.label?`<div class="lvlh">🎓 ${esc(g.label)}</div>`:"")+g.items.map((i,ix)=>`<div class="mini">${s.key==="opps"&&i.logo?logoImg(i.logo,24):`<span class="dot" style="color:${tcol(i.type)}"></span>`}<span class="t" dir="auto">${esc(i.title)}</span>${s.key==="opps"?`<span class="lvls">${LEVELS.map(([k,l])=>`<button class="lv" type="button" data-lvl="${esc(i.id)}:${k}" aria-pressed="${lvls(i).includes(k)}" title="${l}" ${S.canWrite?"":"disabled"}>${l[0]==="P"?"P":l[0]}</button>`).join("")}</span>`:""}${S.canWrite?`<button class="btn sm ghost" data-move="${esc(i.id)}" data-sec="${s.key}" data-grp="${esc(g.key)}" data-dir="-1" aria-label="Move up" ${ix===0?"disabled":""}>↑</button><button class="btn sm ghost" data-move="${esc(i.id)}" data-sec="${s.key}" data-grp="${esc(g.key)}" data-dir="1" aria-label="Move down" ${ix===g.items.length-1?"disabled":""}>↓</button>`:""}<button class="btn sm" data-open="${esc(i.id)}">Edit</button></div>`).join("")).join("") : `<div class="colempty">No items. Move cards to "In this issue" on the pipeline.</div>`}
+      ${secs[s.key].length? (s.key==="opps"?oppGroups(secs[s.key]):[{key:"",label:"",items:secs[s.key]}]).map(g=>(g.kindLabel?`<div class="kindh">${esc(g.kindLabel)}</div>`:"")+(g.label?`<div class="lvlh">🎓 ${esc(g.label)}</div>`:"")+g.items.map((i,ix)=>`<div class="mini">${s.key==="opps"&&i.logo?logoImg(i.logo,22,i.logoR):`<span class="dot" style="color:${tcol(i.type)}"></span>`}<span class="t" dir="auto">${esc(i.title)}</span>${s.key==="opps"?`<span class="lvls">${LEVELS.map(([k,l])=>`<button class="lv" type="button" data-lvl="${esc(i.id)}:${k}" aria-pressed="${lvls(i).includes(k)}" title="${l}" ${S.canWrite?"":"disabled"}>${l[0]==="P"?"P":l[0]}</button>`).join("")}</span>`:""}${S.canWrite?`<button class="btn sm ghost" data-move="${esc(i.id)}" data-sec="${s.key}" data-grp="${esc(g.key)}" data-dir="-1" aria-label="Move up" ${ix===0?"disabled":""}>↑</button><button class="btn sm ghost" data-move="${esc(i.id)}" data-sec="${s.key}" data-grp="${esc(g.key)}" data-dir="1" aria-label="Move down" ${ix===g.items.length-1?"disabled":""}>↓</button>`:""}<button class="btn sm" data-open="${esc(i.id)}">Edit</button></div>`).join("")).join("") : `<div class="colempty">No items. Move cards to "In this issue" on the pipeline.</div>`}
     </div>`).join("")}
     ${hfBox("footer","Closing (footer)",issueFooter(st),!!(st.draftFooter||"").trim(),9)}</div>`;
   const sendBtn=isAdmin()?`<button class="btn" data-act="send-issue" ${total?"":"disabled"}>Mark issue #${st.nextIssue} as sent</button>`:`<span class="hint">An admin sends the issue.</span>`;
@@ -565,6 +572,7 @@ function vIssue(){
   const right=`<div>
     <div class="toolbar" style="margin:0 0 10px;align-items:center"><div class="eyebrow">1 · Picture</div>${langSw}<span class="hint">Language of the picture and the message</span></div>
     <div class="toolbar" style="margin:0 0 10px;align-items:center"><span class="hint">Text size</span><div class="seg" style="margin:0" role="group" aria-label="Text size of the picture"><button data-fzoom="-" aria-label="Smaller text" style="font-size:18px;line-height:1">−</button><span id="flyerZoom" style="align-self:center;min-width:48px;text-align:center;font-weight:600" aria-live="polite">100%</span><button data-fzoom="+" aria-label="Bigger text" style="font-size:18px;line-height:1">+</button><button data-fzoom="auto" id="flyerAuto" aria-pressed="true">Auto</button></div>${noLogo().length?`<button class="btn sm" data-act="find-logos">Find ${plural(noLogo().length,"missing logo")}</button>`:""}</div>
+    ${logoSizes()}
     ${window.__flyer?`<div class="nlf-scroll"><div class="nlf-prev" id="flyerPrev">${window.__flyer.html(flyerData())}</div></div>`:`<div class="empty"><b>The picture didn't load</b>Hard-refresh the page (Cmd+Shift+R).</div>`}
     <div class="hint" id="flyerHint" style="margin-top:8px" hidden></div>
     <div class="toolbar" style="margin-top:10px"><button class="btn pri" data-act="flyer-png" ${total?"":"disabled"}>Download image</button>${window.__flyer&&window.__flyer.canShareFiles()?`<button class="btn" data-act="flyer-share" ${total?"":"disabled"}>Share image</button>`:""}</div>
@@ -730,7 +738,7 @@ async function submitItem(){
   if(miss.length){ $("#formErr").innerHTML=`<div class="dup">Add ${miss.join(", ").replace(/, ([^,]*)$/," and $1")} first.</div>`; return; }
   if(!D.id && !D.dupAck){ const nu=normUrl(d.url), nt=d.title.toLowerCase(); const dup=A("items").find(i=>(nu&&normUrl(i.url)===nu)||(i.title||"").trim().toLowerCase()===nt);
     if(dup){ D.dup=dup; D.dupAck=true; bump(); return; } }
-  const now=Date.now(); const fields=(({type,status,title,url,summary,date,location,city,audience,recurring,sourceId,online,tags,region,levels,company,logo})=>({company:company||"",logo:logo||"",type,status,title,url,summary,date,location,city,audience,recurring,sourceId,online:!!online,tags,region:region||"",levels:levels||[]}))(d);
+  const now=Date.now(); const fields=(({type,status,title,url,summary,date,location,city,audience,recurring,sourceId,online,tags,region,levels,company,logo,logoR,logoS})=>({company:company||"",logo:logo||"",logoR:logo&&logoR||null,logoS:logo&&logoS||null,type,status,title,url,summary,date,location,city,audience,recurring,sourceId,online:!!online,tags,region:region||"",levels:levels||[]}))(d);
   try{
     if(!D.id){ fields.status="found"; if(d.suggestedBy) fields.suggestedBy=d.suggestedBy; const id=await saveItem(null,Object.assign(fields,{addedBy:S.meId,owner:null,votes:{},comments:{},createdAt:now,...stamp()}),true); logAct("added",d.title,id); if(D.fromPlan) await upd("plans",D.fromPlan,{itemId:id,...stamp()}); toast("Added to the desk."); }
     else { const prev=S.items.find(i=>i.id===D.id); const wb=document.querySelector('.ppick[data-pp="dWriters"]'); if(wb){ const w=pickVal(wb); fields.owners=w; fields.owner=w[0]||null; } await saveItem(D.id,Object.assign(fields,stamp())); logAct(prev&&prev.status!==d.status?`moved to ${STAGE[d.status]}:`:"edited",d.title,D.id); toast("Saved."); }
@@ -1255,7 +1263,7 @@ async function importBackup(file){ let data; try{ data=JSON.parse(await file.tex
 document.addEventListener("click", async e=>{
   const mb=e.target.closest("[data-menu]"); if(mb){ const m=$("#menu-"+mb.dataset.menu); const open=m.hidden; closeMenus(); m.hidden=!open; mb.setAttribute("aria-expanded",String(open)); if(open) m.querySelector("button,a")?.focus(); return; }
   if(!e.target.closest(".menu")) closeMenus(); else setTimeout(closeMenus,0);
-  const t=e.target.closest("[data-act],[data-fzoom],[data-open],[data-meet],[data-plan],[data-task],[data-contact],[data-vote],[data-next],[data-pnext],[data-check],[data-delsrc],[data-move],[data-copyissue],[data-cal],[data-day],[data-done],[data-tf],[data-rsvp],[data-pstage],[data-ck],[data-ckdel],[data-mention],[data-restore],[data-purge],[data-sugg-ok],[data-lvl],[data-sugg-no],[data-unskip],[data-ppid],[data-itk],[data-flang],[data-dzset],[data-etab],[data-etf],[data-evstage],[data-tplapply],[data-roledel],[data-buddel],[data-guestdel],[data-rundel]");
+  const t=e.target.closest("[data-act],[data-fzoom],[data-lsize],[data-lshape],[data-open],[data-meet],[data-plan],[data-task],[data-contact],[data-vote],[data-next],[data-pnext],[data-check],[data-delsrc],[data-move],[data-copyissue],[data-cal],[data-day],[data-done],[data-tf],[data-rsvp],[data-pstage],[data-ck],[data-ckdel],[data-mention],[data-restore],[data-purge],[data-sugg-ok],[data-lvl],[data-sugg-no],[data-unskip],[data-ppid],[data-itk],[data-flang],[data-dzset],[data-etab],[data-etf],[data-evstage],[data-tplapply],[data-roledel],[data-buddel],[data-guestdel],[data-rundel]");
   if(!t){ if(e.target.classList.contains("scrim")) closeDrawer(); return; }
   const ds=t.dataset;
   if(ds.ppid){ const box=t.closest(".ppick"); const cur=pickVal(box); const next=cur.includes(ds.ppid)?cur.filter(x=>x!==ds.ppid):[...cur,ds.ppid]; pickSet(box,next); box.dataset.dirty="1"; if(box.dataset.ppsave) savePick(box,box.dataset.ppsave,next,cur); return; }
@@ -1276,6 +1284,8 @@ document.addEventListener("click", async e=>{
   if(ds.etab){ e.preventDefault(); S.etab=ds.etab; render(); window.scrollTo(0,0); return; }
   if(ds.etf){ S.etf=ds.etf; render(); return; }
   if(ds.itk){ S.itk=ds.itk; render(); return; }
+  if(ds.lshape){ setLogoShape(ds.lshape); return; }
+  if(ds.lsize){ setLogoSize(ds.lsize); return; }
   if(ds.fzoom){ setFlyerZoom(ds.fzoom); return; }
   if(ds.flang){ try{ localStorage.setItem("flyerLang",ds.flang); }catch{} render(); autoTranslate(ds.flang,true); return; }
   if(ds.dzset){ const p=S.plans.find(x=>x.id===S.eventId); const [k,v]=ds.dzset.split(":"); designState(p)[k]=v; render(); return; }

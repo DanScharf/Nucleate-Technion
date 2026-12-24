@@ -57,11 +57,11 @@ const CSS = `
 .nlf .f-ev .f-x{flex:1;min-width:0}
 .nlf .f-it{display:block;padding:10px 0}
 .nlf .f-it .f-ti{font-size:18px}
-.nlf .f-who{display:flex;gap:11px;align-items:center}
-.nlf .f-who .f-x{flex:1;min-width:0}
-.nlf .f-lg{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;background:var(--cs);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-.nlf .f-lg img{display:block;width:100%;height:100%;object-fit:cover}
-.nlf .f-lg b{font-size:19px;font-weight:800;color:var(--c);text-transform:uppercase}
+.nlf .f-who{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.nlf .f-who .f-x{flex:1 1 130px;min-width:0}
+.nlf .f-lg{flex:none;display:block;max-width:100%;object-fit:contain}
+.nlf .f-lg.f-rd{border-radius:50%;object-fit:cover;aspect-ratio:1;background:var(--cs);border:1px solid var(--line)}
+.nlf b.f-rd{display:flex;align-items:center;justify-content:center;width:42px;font-size:19px;font-weight:800;color:var(--c);text-transform:uppercase}
 .nlf .f-co{font-size:15px;font-weight:700;color:var(--c);text-align:start}
 .nlf .f-it .f-ds{font-size:15px;line-height:1.35;margin-top:3px}
 .nlf .f-it .f-mt{font-size:14.5px;margin-top:3px}
@@ -85,10 +85,12 @@ function html(d){
   const meta = (i,withDate) => [withDate&&i.when, i.where, i.deadline, ...(i.tags||[])].filter(Boolean).map(esc).join("  ·  ");
   const link = (i,inner,cls) => `<div class="${cls}">${inner}</div>`;
   const ev = (i,soon) => link(i, `<div class="f-date${i.day?"":" f-none"}"><b>${esc(i.day||"–")}</b><span>${esc(i.mon||"")}</span></div><div class="f-x">${soon?`<div class="f-wk">${esc(U.thisWeek||"This week")}</div>`:""}<div class="f-ti" dir="auto">${esc(i.title)}</div>${i.desc?`<div class="f-ds" dir="auto">${esc(i.desc)}</div>`:""}${meta(i,false)?`<div class="f-mt" dir="auto">${meta(i,false)}</div>`:""}</div>`, "f-ev");
-  // Company logo in a circle (or its first letter), with the company name unless the title already says it.
+  // The company's logo next to its name (or next to the title, when the title already says the name).
+  // Logos the site found sit in a circle. Logos the team uploaded (they have logoR, the shape of the picture) are shown as they are, up to 88 × 46. i.logoS makes one bigger or smaller. A very big one moves the text under it.
   const who = i => { const ti=`<div class="f-ti" dir="auto">${esc(i.title)}</div>`; if(!i.logo&&!i.company) return ti; const said=!i.company||i.title.toLowerCase().includes(i.company.toLowerCase());
     const heb=/^[^A-Za-z\u0590-\u05FF]*[\u0590-\u05FF]/.test(i.title);   // logo and name follow the title's side
-    return `<div class="f-who" dir="${heb?"rtl":"ltr"}"><div class="f-lg">${/^data:image\//.test(i.logo||"")?`<img src="${esc(i.logo)}" alt="">`:`<b>${esc([...i.company.trim()][0]||"")}</b>`}</div><div class="f-x">${said?"":`<div class="f-co">${esc(i.company)}</div>`}${ti}</div></div>`; };
+    const r=+i.logoR||0, w=Math.round((r?Math.min(88,46*r):42)*(+i.logoS||1)); const img=/^data:image\//.test(i.logo||"")?`<img class="f-lg${r?"":" f-rd"}" src="${esc(i.logo)}" alt="" style="width:${w}px${r?`;aspect-ratio:${r}`:""}">`:`<b class="f-lg f-rd">${esc([...i.company.trim()][0]||"")}</b>`;
+    return `<div class="f-who" dir="${heb?"rtl":"ltr"}">${img}<div class="f-x">${said?"":`<div class="f-co">${esc(i.company)}</div>`}${ti}</div></div>`; };
   const it = i => { const m=meta(i,true); return link(i, `${who(i)}${i.desc?`<div class="f-ds" dir="auto">${esc(i.desc)}</div>`:""}${m?`<div class="f-mt" dir="auto">${m}</div>`:""}`, "f-it"); };
   // Each item is a block; headings travel with the first item under them, so a heading never ends up alone at the bottom of a column.
   const blocks = s => { let head=`<div class="f-sh"><span class="f-tt">${esc(s.title)}</span><span class="f-rule"></span></div>`; let out=""; let first=true; const big=feat.has(s.key); const sc=SEC_C[s.key]||SEC_C.events;
