@@ -251,7 +251,7 @@
    "url": "https://www.rafa.co.il"
   },
   {
-   "name": "Ferring Israel (BTG לשעבר)",
+   "name": "Ferring Israel (formerly BTG)",
    "cat": "pharma",
    "size": {
     "he": "201-500",
@@ -306,7 +306,7 @@
     "field": "ביו-פארמה",
     "desc": "דבקים ביולוגיים ומוצרי פלזמה לעצירת דימום בניתוחים",
     "city": "נס ציונה/רחובות + ירושלים (הר חוצבים) + תל השומר",
-    "region": "לא ידוע",
+    "region": "רחובות–נס ציונה",
     "stage": "חברת בת של J&J",
     "note": "מבוסס על מסמכים ישנים (2006); לאמת מצב נוכחי"
    },
@@ -314,7 +314,7 @@
     "field": "Biopharma",
     "desc": "Biological sealants and plasma products for surgical bleeding control",
     "city": "Ness Ziona/Rehovot + Jerusalem (Har Hotzvim) + Tel HaShomer",
-    "region": "Unknown",
+    "region": "Rehovot–Ness Ziona",
     "stage": "J&J subsidiary",
     "note": "Based on old documents (2006); Current status to be verified"
    },
@@ -2241,7 +2241,7 @@
     "field": "ביו-פארמה",
     "desc": "גילוי תרופות לסרטן ממנגנוני עמידות בבעלי חיים (גנומיקה ו-AI)",
     "city": "ירושלים / נס ציונה",
-    "region": "לא ידוע",
+    "region": "ירושלים",
     "stage": "מוקדם",
     "note": ""
    },
@@ -2249,7 +2249,7 @@
     "field": "Biopharma",
     "desc": "Cancer drug discovery from resistance mechanisms in animals (genomics and AI)",
     "city": "Jerusalem / Ness Ziona",
-    "region": "Unknown",
+    "region": "Jerusalem",
     "stage": "Early stage",
     "note": ""
    },
@@ -3956,7 +3956,7 @@
    "url": "https://www.savicell.com"
   },
   {
-   "name": "Hy Laboratories",
+   "name": "Hy Laboratories (HyLabs)",
    "cat": "dx",
    "size": {
     "he": "51-200",
@@ -3970,19 +3970,19 @@
    },
    "he": {
     "field": "מעבדה ואבחון",
-    "desc": "מעבדת שירותים קליניים ומחקריים",
+    "desc": "מעבדת שירותים קליניים, מולקולריים וביולוגיים",
     "city": "רחובות",
     "region": "רחובות–נס ציונה",
     "stage": "מסחרית",
-    "note": ""
+    "note": "מנחם פלאוט 6, פארק תמר, רחובות"
    },
    "en": {
     "field": "Lab & diagnostics",
-    "desc": "Clinical and research services lab",
+    "desc": "Clinical, molecular and biological services lab",
     "city": "Rehovot",
     "region": "Rehovot–Ness Ziona",
     "stage": "Commercial",
-    "note": ""
+    "note": "6 Menachem Plaut St., Tamar Park, Rehovot"
    },
    "place": {
     "he": "רחובות",
@@ -5343,7 +5343,7 @@
     "city": "",
     "region": "לא ידוע",
     "stage": "פרה-קלינית",
-    "note": "ספין-אוף של ידע (ויצמן); חיפוש ממוקד לא העלה מיקום: לא נמצא מידע ציבורי; לפי המשתמש: החברה פועלת מחוץ לישראל"
+    "note": "ספין-אוף של ידע (ויצמן); חיפוש ממוקד לא העלה מיקום: לא נמצא מידע ציבורי; החברה פועלת מחוץ לישראל"
    },
    "en": {
     "field": "Regenerative medicine",
@@ -5412,7 +5412,7 @@
     "city": "",
     "region": "לא ידוע",
     "stage": "פיתוח",
-    "note": "ספין-אוף של ידע (ויצמן); חיפוש ממוקד לא העלה מיקום: לא נמצא מידע ציבורי (ייתכן ששמה שונה); לפי המשתמש: החברה פועלת מחוץ לישראל"
+    "note": "ספין-אוף של ידע (ויצמן); חיפוש ממוקד לא העלה מיקום: לא נמצא מידע ציבורי (ייתכן ששמה שונה); החברה פועלת מחוץ לישראל"
    },
    "en": {
     "field": "Liquid biopsy",
@@ -7196,7 +7196,7 @@
     "city": "",
     "region": "לא ידוע",
     "stage": "פיתוח",
-    "note": "ספין-אוף של יישום (העברית); חיפוש ממוקד לא העלה מיקום: לא נמצא מידע ציבורי; לפי המשתמש: החברה פועלת מחוץ לישראל"
+    "note": "ספין-אוף של יישום (העברית); חיפוש ממוקד לא העלה מיקום: לא נמצא מידע ציבורי; החברה פועלת מחוץ לישראל"
    },
    "en": {
     "field": "Diagnostics",
@@ -9205,7 +9205,7 @@
     "city": "תל אביב",
     "region": "גוש דן",
     "stage": "מוקדם",
-    "note": "ברשימת החברות שרשות החדשנות השקיעה בהן ב-2026; חיפוש ממוקד לא העלה מיקום: לא נמצא מידע ציבורי; כתובת לפי המשתמש: השלושה 52, תל אביב (מיקוד 6777016)"
+    "note": "ברשימת החברות שרשות החדשנות השקיעה בהן ב-2026; חיפוש ממוקד לא העלה מיקום: לא נמצא מידע ציבורי; כתובת: השלושה 52, תל אביב (מיקוד 6777016)"
    },
    "en": {
     "field": "Pharma",
@@ -9511,7 +9511,7 @@
     "city": "תל אביב",
     "region": "גוש דן",
     "stage": "מוקדם",
-    "note": "ברשימת החברות שרשות החדשנות השקיעה בהן ב-2026; חיפוש ממוקד לא העלה מיקום: לא נמצא מידע ציבורי; מיקום לפי המשתמש: תל אביב"
+    "note": "ברשימת החברות שרשות החדשנות השקיעה בהן ב-2026; חיפוש ממוקד לא העלה מיקום: לא נמצא מידע ציבורי; מיקום: תל אביב"
    },
    "en": {
     "field": "Oncology",
@@ -10863,7 +10863,7 @@
     "field": "אסתטיקה רפואית",
     "desc": "הפחתת שומן ללא ניתוח (הזרקה)",
     "city": "רחובות / הוד השרון",
-    "region": "לא ידוע",
+    "region": "רחובות–נס ציונה",
     "stage": "קלינית",
     "note": "מיקום ותיאור לפי BioPharmGuy"
    },
@@ -10871,7 +10871,7 @@
     "field": "Medical aesthetics",
     "desc": "Non-surgical fat reduction (injection)",
     "city": "Rehovot / Hod HaSharon",
-    "region": "Unknown",
+    "region": "Rehovot–Ness Ziona",
     "stage": "Clinical",
     "note": "Location and description per BioPharmGuy"
    },
@@ -11049,8 +11049,8 @@
    "name": "Accellix",
    "cat": "dx",
    "size": {
-    "he": "",
-    "en": ""
+    "he": "11-50",
+    "en": "11-50"
    },
    "founded": "",
    "certainty": "medium",
@@ -11060,7 +11060,7 @@
    },
    "he": {
     "field": "אבחון",
-    "desc": "בדיקות תאים לפי דרישה (ציטומטריה אוטומטית)",
+    "desc": "בקרת איכות לטיפולים תאיים וגנטיים (ציטומטריה אוטומטית)",
     "city": "ירושלים",
     "region": "ירושלים",
     "stage": "",
@@ -11068,7 +11068,7 @@
    },
    "en": {
     "field": "Diagnostics",
-    "desc": "On-demand cell testing (automated cytometry)",
+    "desc": "Quality control for cell and gene therapies (automated cytometry)",
     "city": "Jerusalem",
     "region": "Jerusalem",
     "stage": "",
@@ -11102,7 +11102,7 @@
     "field": "אבחון",
     "desc": "ציטולוגיה משופרת באולטרסאונד לגילוי מוקדם של סרטן הלבלב",
     "city": "ירושלים / רמת ישי",
-    "region": "לא ידוע",
+    "region": "ירושלים",
     "stage": "",
     "note": "מיקום ותיאור לפי BioPharmGuy"
    },
@@ -11110,7 +11110,7 @@
     "field": "Diagnostics",
     "desc": "Ultrasound-enhanced cytology for early pancreatic cancer detection",
     "city": "Jerusalem / Ramat Yishai",
-    "region": "Unknown",
+    "region": "Jerusalem",
     "stage": "",
     "note": "Location and description per BioPharmGuy"
    },
@@ -14031,7 +14031,7 @@
   },
   {
    "name": "Future Meat Technologies",
-   "cat": "pharma",
+   "cat": "food",
    "size": {
     "he": "51-200",
     "en": "51-200"
@@ -14382,8 +14382,8 @@
    "plon": 34.8878
   },
   {
-   "name": "MIGAL – מכון מחקר גליל",
-   "cat": "pharma",
+   "name": "MIGAL – Galilee Research Institute",
+   "cat": "tools",
    "size": {
     "he": "201-500",
     "en": "201-500"
@@ -14700,7 +14700,7 @@
   },
   {
    "name": "Prodalim",
-   "cat": "pharma",
+   "cat": "food",
    "size": {
     "he": "201-500",
     "en": "201-500"
@@ -15173,7 +15173,7 @@
     "city": "תל אביב",
     "region": "גוש דן",
     "stage": "Seed",
-    "note": "לא ביוטק – חברת תוכנה לתכנון מעגלים; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לא ביוטק – חברת תוכנה לתכנון מעגלים; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Software tools (AI for electronics design)",
@@ -15211,7 +15211,7 @@
     "city": "גבעתיים",
     "region": "גוש דן",
     "stage": "Seed",
-    "note": "ספין-אוף של הטכניון; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "ספין-אוף של הטכניון; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "AI / Microbiome",
@@ -15251,7 +15251,7 @@
     "city": "ירושלים",
     "region": "ירושלים",
     "stage": "תשתית אקדמית",
-    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; קמפוס גבעת רם; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; קמפוס גבעת רם; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Incubator / Lab infrastructure",
@@ -15289,7 +15289,7 @@
     "city": "שדרות",
     "region": "דרום",
     "stage": "חממה",
-    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Incubator (agtech)",
@@ -15327,7 +15327,7 @@
     "city": "כפר יונה",
     "region": "שרון",
     "stage": "מסחרית",
-    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; ייתכן גם נתניה; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; ייתכן גם נתניה; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Regulatory services",
@@ -15365,7 +15365,7 @@
     "city": "כפר סבא",
     "region": "שרון",
     "stage": "לא פעילה (מאי 2022)",
-    "note": "לשעבר FeelBeat; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לשעבר FeelBeat; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Neuromodulation",
@@ -15403,7 +15403,7 @@
     "city": "משגב",
     "region": "צפון / גליל",
     "stage": "ייעוץ",
-    "note": "מיקום לפי פרופיל המייסדת; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "מיקום לפי פרופיל המייסדת; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Services / Consulting",
@@ -15441,7 +15441,7 @@
     "city": "שוהם",
     "region": "מרכז",
     "stage": "ייתכן שהפסיקה פעילות",
-    "note": "לפי PitchBook – Out of Business; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לפי PitchBook – Out of Business; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Foodtech",
@@ -15479,7 +15479,7 @@
     "city": "אור יהודה",
     "region": "גוש דן",
     "stage": "Seed",
-    "note": "יוני נתניהו 6, אור יהודה; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "יוני נתניהו 6, אור יהודה; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Molecular diagnostics",
@@ -15518,7 +15518,7 @@
     "city": "גבעת חן",
     "region": "שרון",
     "stage": "סדרה A",
-    "note": "ברכת עם 56, גבעת חן; לשעבר CanBreed; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "ברכת עם 56, גבעת חן; לשעבר CanBreed; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Agro-biotech",
@@ -15557,7 +15557,7 @@
     "city": "ראש העין",
     "region": "מרכז",
     "stage": "Seed",
-    "note": "ספין-אוף של האוניברסיטה העברית; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "ספין-אוף של האוניברסיטה העברית; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Biomaterials",
@@ -15596,7 +15596,7 @@
     "city": "בני ציון",
     "region": "שרון",
     "stage": "פרה-קלינית",
-    "note": "נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Cell therapy",
@@ -15634,7 +15634,7 @@
     "city": "אור יהודה",
     "region": "גוש דן",
     "stage": "סדרה A",
-    "note": "נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Medical devices – Monitoring",
@@ -15674,7 +15674,7 @@
     "city": "רחובות",
     "region": "רחובות–נס ציונה",
     "stage": "מסחרית",
-    "note": "הייצור עבר לקליפורניה; המו״פ נשאר ברחובות; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "הייצור עבר לקליפורניה; המו״פ נשאר ברחובות; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Foodtech",
@@ -15713,7 +15713,7 @@
     "city": "רחובות",
     "region": "רחובות–נס ציונה",
     "stage": "Seed",
-    "note": "האלוף יעקב פרי 1, רחובות; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "האלוף יעקב פרי 1, רחובות; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Foodtech",
@@ -15753,7 +15753,7 @@
     "city": "",
     "region": "לא ידוע",
     "stage": "מוקדם",
-    "note": "לא נמצא מידע ציבורי; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לא נמצא מידע ציבורי; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Biopharma",
@@ -15783,7 +15783,7 @@
     "city": "באר שבע",
     "region": "דרום",
     "stage": "Seed",
-    "note": "טכנולוגיה מאוניברסיטת בן-גוריון; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "טכנולוגיה מאוניברסיטת בן-גוריון; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Diagnostics – Food safety",
@@ -15821,7 +15821,7 @@
     "city": "מאור",
     "region": "שרון",
     "stage": "פיתוח",
-    "note": "יש גם חברת בת באוסטריה (קלגנפורט); נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק; כתובת לפי רשות החדשנות: מאור"
+    "note": "יש גם חברת בת באוסטריה (קלגנפורט); נוסף מרשימת דוברים/משתתפים; כתובת לפי רשות החדשנות: מאור"
    },
    "en": {
     "field": "Medical devices – Wound care",
@@ -15860,7 +15860,7 @@
     "city": "לוד",
     "region": "מרכז",
     "stage": "לא פעילה (דצמבר 2024)",
-    "note": "לאה גולדברג 4, לוד; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לאה גולדברג 4, לוד; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Medical devices – Femtech",
@@ -15898,7 +15898,7 @@
     "city": "ירושלים",
     "region": "ירושלים",
     "stage": "פיתוח",
-    "note": "נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Biological models / Drug discovery",
@@ -15938,7 +15938,7 @@
     "city": "ירושלים",
     "region": "ירושלים",
     "stage": "קרן השקעות",
-    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Investment fund (services & infrastructure)",
@@ -15978,7 +15978,7 @@
     "city": "",
     "region": "לא ידוע",
     "stage": "קרן השקעות",
-    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Investment fund (services & infrastructure)",
@@ -16008,7 +16008,7 @@
     "city": "רחובות",
     "region": "רחובות–נס ציונה",
     "stage": "חממה",
-    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; הוקמה באשדוד, כיום ברחובות (The Kitchen Labs); נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; הוקמה באשדוד, כיום ברחובות (The Kitchen Labs); נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Incubator (foodtech)",
@@ -16047,7 +16047,7 @@
     "city": "רהט",
     "region": "דרום",
     "stage": "חממה",
-    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Incubator (deep tech / agri-food)",
@@ -16085,7 +16085,7 @@
     "city": "קריית שמונה",
     "region": "צפון / גליל",
     "stage": "חממה",
-    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק; החצב 30, קריית שמונה; חזרה לקריית שמונה אחרי פינוי במלחמה"
+    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת דוברים/משתתפים; החצב 30, קריית שמונה; חזרה לקריית שמונה אחרי פינוי במלחמה"
    },
    "en": {
     "field": "Incubator (foodtech)",
@@ -16103,46 +16103,6 @@
    "lon": 35.57353,
    "plat": 33.207,
    "plon": 35.57
-  },
-  {
-   "name": "HyLabs",
-   "cat": "dx",
-   "size": {
-    "he": "11-50",
-    "en": "11-50"
-   },
-   "founded": "",
-   "certainty": "high",
-   "exchange": {
-    "he": "",
-    "en": ""
-   },
-   "he": {
-    "field": "שירותים – מעבדה",
-    "desc": "מעבדת שירותים מולקולריים וביולוגיים",
-    "city": "רחובות",
-    "region": "רחובות–נס ציונה",
-    "stage": "מסחרית",
-    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק; מנחם פלאוט 6, פארק תמר, רחובות"
-   },
-   "en": {
-    "field": "Services – Lab",
-    "desc": "Molecular and biological services lab",
-    "city": "Rehovot",
-    "region": "Rehovot–Ness Ziona",
-    "stage": "Commercial",
-    "note": "Not a biotech company – included as an ecosystem organization; Added from a speaker/participant list; 6 Menachem Plaut St., Tamar Park, Rehovot"
-   },
-   "place": {
-    "he": "רחובות",
-    "en": "Rehovot"
-   },
-   "lat": 31.88031,
-   "lon": 34.78867,
-   "plat": 31.8928,
-   "plon": 34.8113,
-   "url": "https://www.hylabs.co.il",
-   "linkedin": "https://www.linkedin.com/company/hylabs-hy-laboratories-ltd/"
   },
   {
    "name": "Rhenium",
@@ -16163,7 +16123,7 @@
     "city": "מודיעין",
     "region": "מרכז",
     "stage": "מסחרית",
-    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Services – Equipment distribution",
@@ -16185,7 +16145,7 @@
    "linkedin": "https://www.linkedin.com/company/rhenium/"
   },
   {
-   "name": "אלי״ן – בית חולים שיקומי",
+   "name": "ALYN Rehabilitation Hospital",
    "cat": "tools",
    "size": {
     "he": "501+",
@@ -16203,7 +16163,7 @@
     "city": "ירושלים",
     "region": "ירושלים",
     "stage": "מוסד רפואי",
-    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Services – Hospital",
@@ -16243,7 +16203,7 @@
     "city": "רעננה",
     "region": "שרון",
     "stage": "עמותה",
-    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק; מקור אחד מציין רעננה ואחר תל אביב"
+    "note": "לא חברת ביוטק – נכלל כארגון באקוסיסטם; נוסף מרשימת דוברים/משתתפים; מקור אחד מציין רעננה ואחר תל אביב"
    },
    "en": {
     "field": "Services – Nonprofit",
@@ -16283,7 +16243,7 @@
     "city": "תל אביב",
     "region": "גוש דן",
     "stage": "מסחרית",
-    "note": "אגריטק – לא ביוטק; נוסף מרשימת הדוברים/המשתתפים שהמשתמש סיפק"
+    "note": "אגריטק – לא ביוטק; נוסף מרשימת דוברים/משתתפים"
    },
    "en": {
     "field": "Agtech (AI)",
@@ -16913,46 +16873,6 @@
    "url": "https://www.diptera.ai"
   },
   {
-   "name": "Accelix",
-   "cat": "tools",
-   "size": {
-    "he": "11-50",
-    "en": "11-50"
-   },
-   "founded": "",
-   "certainty": "medium",
-   "exchange": {
-    "he": "",
-    "en": ""
-   },
-   "he": {
-    "field": "כלים (בקרת איכות לטיפולים תאיים)",
-    "desc": "בקרת איכות לטיפולים תאיים וגנטיים",
-    "city": "ירושלים",
-    "region": "ירושלים",
-    "stage": "Seed",
-    "note": "מיקום לפי FundedIQ; נוסף בסבב חיפוש אחרון (דצמבר 2026)"
-   },
-   "en": {
-    "field": "Tools (QC for cell therapies)",
-    "desc": "Quality control for cell and gene therapies",
-    "city": "Jerusalem",
-    "region": "Jerusalem",
-    "stage": "Seed",
-    "note": "Location per FundedIQ; Added in the latest search round (December 2026)"
-   },
-   "place": {
-    "he": "ירושלים",
-    "en": "Jerusalem"
-   },
-   "lat": 31.76017,
-   "lon": 35.19352,
-   "plat": 31.7683,
-   "plon": 35.2137,
-   "url": "https://www.accellix.com",
-   "linkedin": "https://www.linkedin.com/company/accellix/"
-  },
-  {
    "name": "CannaSoul Analytics",
    "cat": "dx",
    "size": {
@@ -17066,6 +16986,3089 @@
    "plat": 31.8928,
    "plon": 34.8113,
    "url": "https://www.pocared.com"
+  },
+  {
+   "name": "Lamu",
+   "cat": "food",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "2020",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – הפחתת סוכר",
+    "desc": "תהליך תעשייתי להפחתת סוכר, כולל לקטוז, מחלב וממשקאות טבעיים אחרים",
+    "city": "יקנעם עילית",
+    "region": "צפון / גליל",
+    "stage": "Seed",
+    "note": "הוקמה על ידי עדי זייפרט; כתובת לפי רשות החדשנות: הכרמל 2, יקנעם עילית; חלק מהמאגרים מציינים חיפה"
+   },
+   "en": {
+    "field": "Foodtech – Sugar reduction",
+    "desc": "Industrial process that removes sugar, including lactose, from milk and other natural beverages",
+    "city": "Yokneam Illit",
+    "region": "North / Galilee",
+    "stage": "Seed",
+    "note": "Founded by Adi Seifert; Address per the Israel Innovation Authority: 2 HaCarmel St., Yokneam Illit; Some directories list Haifa"
+   },
+   "place": {
+    "he": "יקנעם עילית",
+    "en": "Yokneam Illit"
+   },
+   "lat": 32.64827,
+   "lon": 35.10298,
+   "plat": 32.659,
+   "plon": 35.105,
+   "url": "https://www.drinklamu.com",
+   "linkedin": "https://www.linkedin.com/company/79996897"
+  },
+  {
+   "name": "Gruda Food Lab",
+   "cat": "food",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "שירותים – מעבדה לפיתוח מזון",
+    "desc": "פיתוח מוצרי מזון מהרעיון ועד ההשקה: פורמולציה, תכנון תהליך, מעבדה להשכרה ומבחני טעימה",
+    "city": "חיפה",
+    "region": "חיפה והקריות",
+    "stage": "מסחרית",
+    "note": "גרודה – מעבדת שירותים לחברות מזון ופודטק, נכללת כארגון באקוסיסטם; כתובת מדויקת לא פורסמה"
+   },
+   "en": {
+    "field": "Services – Food development lab",
+    "desc": "Food product development from idea to launch: formulation, process design, a lab for rent and taste tests",
+    "city": "Haifa",
+    "region": "Haifa & Krayot",
+    "stage": "Commercial",
+    "note": "Service lab for food and foodtech companies – included as an ecosystem organization; Exact address not published"
+   },
+   "place": {
+    "he": "חיפה",
+    "en": "Haifa"
+   },
+   "lat": 32.79164,
+   "lon": 34.99596,
+   "plat": 32.794,
+   "plon": 34.9896,
+   "url": "https://www.gruda.co.il",
+   "linkedin": "https://www.linkedin.com/company/grudafoodlab"
+  },
+  {
+   "name": "ChickP",
+   "cat": "food",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "2016",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – חלבון צמחי",
+    "desc": "רכיבי חלבון חומוס ליצרני מזון",
+    "city": "רחובות",
+    "region": "רחובות–נס ציונה",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Foodtech – Plant protein",
+    "desc": "Chickpea protein ingredients for food manufacturers",
+    "city": "Rehovot",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "רחובות",
+    "en": "Rehovot"
+   },
+   "lat": 31.88485,
+   "lon": 34.80928,
+   "plat": 31.8928,
+   "plon": 34.8113,
+   "url": "https://www.chickp-protein.com"
+  },
+  {
+   "name": "Mermade Seafoods",
+   "cat": "food",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "2021",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – פירות ים מתורבתים",
+    "desc": "צדפות סקאלופ מתורבתות; פסולת התאים ממוחזרת להזנת אצות",
+    "city": "ירושלים",
+    "region": "ירושלים",
+    "stage": "Seed",
+    "note": "שם רשום: WeForeSea"
+   },
+   "en": {
+    "field": "Foodtech – Cultivated seafood",
+    "desc": "Cultivated scallops; cell waste is recycled to feed algae",
+    "city": "Jerusalem",
+    "region": "Jerusalem",
+    "stage": "Seed",
+    "note": "Legal name: WeForeSea"
+   },
+   "place": {
+    "he": "ירושלים",
+    "en": "Jerusalem"
+   },
+   "lat": 31.7624,
+   "lon": 35.22114,
+   "plat": 31.7683,
+   "plon": 35.2137,
+   "url": "https://mermadefoods.com"
+  },
+  {
+   "name": "Fabumin",
+   "cat": "food",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "2020",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – תחליפי ביצה",
+    "desc": "אבקה תחליפית לחלבון ביצה, ממי בישול של קטניות",
+    "city": "תל אביב",
+    "region": "גוש דן",
+    "stage": "Pre-seed",
+    "note": "מייסדים: Adi Yehezkeli ו-Adi Lengel"
+   },
+   "en": {
+    "field": "Foodtech – Egg replacement",
+    "desc": "Egg-white replacement powder made from legume cooking water",
+    "city": "Tel Aviv",
+    "region": "Gush Dan",
+    "stage": "Pre-seed",
+    "note": "Founded by Adi Yehezkeli and Adi Lengel"
+   },
+   "place": {
+    "he": "תל אביב",
+    "en": "Tel Aviv"
+   },
+   "lat": 32.07754,
+   "lon": 34.789,
+   "plat": 32.0853,
+   "plon": 34.7818,
+   "url": "https://www.fabumin.com"
+  },
+  {
+   "name": "Vanilla Vida",
+   "cat": "food",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "2020",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אגרי-פוד – וניל",
+    "desc": "גידול וניל מבוקר והבשלה מואצת של התרמילים",
+    "city": "תל אביב",
+    "region": "גוש דן",
+    "stage": "סדרה A",
+    "note": ""
+   },
+   "en": {
+    "field": "Agri-food – Vanilla",
+    "desc": "Controlled vanilla growing and accelerated ripening of the pods",
+    "city": "Tel Aviv",
+    "region": "Gush Dan",
+    "stage": "Series A",
+    "note": ""
+   },
+   "place": {
+    "he": "תל אביב",
+    "en": "Tel Aviv"
+   },
+   "lat": 32.08887,
+   "lon": 34.78014,
+   "plat": 32.0853,
+   "plon": 34.7818,
+   "url": "https://vanillavida.com"
+  },
+  {
+   "name": "Chunk Foods",
+   "cat": "food",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – תסיסה",
+    "desc": "נתחי בשר שלמים מהצומח בתסיסה על מצע מוצק",
+    "city": "תל אביב",
+    "region": "גוש דן",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Foodtech – Fermentation",
+    "desc": "Plant-based whole cuts of meat made with solid-state fermentation",
+    "city": "Tel Aviv",
+    "region": "Gush Dan",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "תל אביב",
+    "en": "Tel Aviv"
+   },
+   "lat": 32.08608,
+   "lon": 34.7847,
+   "plat": 32.0853,
+   "plon": 34.7818,
+   "url": "https://www.chunkfoods.com"
+  },
+  {
+   "name": "NextFerm",
+   "cat": "food",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "2013",
+   "certainty": "medium",
+   "exchange": {
+    "he": "TASE",
+    "en": "TASE"
+   },
+   "he": {
+    "field": "פודטק – תסיסה",
+    "desc": "חלבון טבעוני המיוצר בתסיסת שמרים",
+    "city": "יקנעם עילית",
+    "region": "צפון / גליל",
+    "stage": "ציבורית",
+    "note": ""
+   },
+   "en": {
+    "field": "Foodtech – Fermentation",
+    "desc": "Vegan protein produced by yeast fermentation",
+    "city": "Yokneam Illit",
+    "region": "North / Galilee",
+    "stage": "Public",
+    "note": ""
+   },
+   "place": {
+    "he": "יקנעם עילית",
+    "en": "Yokneam Illit"
+   },
+   "lat": 32.65708,
+   "lon": 35.11595,
+   "plat": 32.659,
+   "plon": 35.105
+  },
+  {
+   "name": "Egg'n'Up",
+   "cat": "food",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "2021",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – תחליפי ביצה",
+    "desc": "רכיבי ביצה מהצומח ליצרני מזון",
+    "city": "נס ציונה",
+    "region": "רחובות–נס ציונה",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Foodtech – Egg replacement",
+    "desc": "Plant-based egg ingredients for food manufacturers",
+    "city": "Ness Ziona",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "נס ציונה",
+    "en": "Ness Ziona"
+   },
+   "lat": 31.92035,
+   "lon": 34.79533,
+   "plat": 31.9293,
+   "plon": 34.7987
+  },
+  {
+   "name": "Kayama Foods",
+   "cat": "food",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "2023",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – שומנים אלטרנטיביים",
+    "desc": "פיתוח שומנים מהדור הבא למזון",
+    "city": "תל אביב",
+    "region": "גוש דן",
+    "stage": "מוקדם",
+    "note": "מיקום לפי F6S"
+   },
+   "en": {
+    "field": "Foodtech – Alternative fats",
+    "desc": "Next-generation fats for food",
+    "city": "Tel Aviv",
+    "region": "Gush Dan",
+    "stage": "Early stage",
+    "note": "Location per F6S"
+   },
+   "place": {
+    "he": "תל אביב",
+    "en": "Tel Aviv"
+   },
+   "lat": 32.09498,
+   "lon": 34.78404,
+   "plat": 32.0853,
+   "plon": 34.7818
+  },
+  {
+   "name": "Ingrediome",
+   "cat": "food",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "2022",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – חלבון ללא חי",
+    "desc": "חלבונים זהים לחלבוני החי המיוצרים מ-CO2, לבשר ולפירות ים",
+    "city": "תל אביב",
+    "region": "גוש דן",
+    "stage": "מוקדם",
+    "note": "מיקום לפי F6S"
+   },
+   "en": {
+    "field": "Foodtech – Animal-free protein",
+    "desc": "Nature-identical animal proteins grown from CO2, for meat and seafood",
+    "city": "Tel Aviv",
+    "region": "Gush Dan",
+    "stage": "Early stage",
+    "note": "Location per F6S"
+   },
+   "place": {
+    "he": "תל אביב",
+    "en": "Tel Aviv"
+   },
+   "lat": 32.07867,
+   "lon": 34.78298,
+   "plat": 32.0853,
+   "plon": 34.7818
+  },
+  {
+   "name": "AgPlenus",
+   "cat": "food",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אגטק – הגנת הצומח",
+    "desc": "פלטפורמת AI לגילוי קוטלי עשבים, פטריות וחרקים",
+    "city": "רחובות",
+    "region": "רחובות–נס ציונה",
+    "stage": "",
+    "note": "חברת בת של אבוג׳ן"
+   },
+   "en": {
+    "field": "Agtech – Crop protection",
+    "desc": "AI platform for discovering herbicides, fungicides and insecticides",
+    "city": "Rehovot",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "",
+    "note": "Evogene subsidiary"
+   },
+   "place": {
+    "he": "רחובות",
+    "en": "Rehovot"
+   },
+   "lat": 31.88983,
+   "lon": 34.82164,
+   "plat": 31.8928,
+   "plon": 34.8113
+  },
+  {
+   "name": "Algatechnologies",
+   "cat": "food",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "1998",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "מיקרו-אצות",
+    "desc": "אסטקסנטין טבעי ורכיבים נוספים ממיקרו-אצות",
+    "city": "קיבוץ קטורה",
+    "region": "דרום",
+    "stage": "מסחרית",
+    "note": "הייצור בערבה"
+   },
+   "en": {
+    "field": "Microalgae",
+    "desc": "Natural astaxanthin and other ingredients from microalgae",
+    "city": "Kibbutz Ketura",
+    "region": "South",
+    "stage": "Commercial",
+    "note": "Production in the Arava desert"
+   },
+   "place": {
+    "he": "קיבוץ קטורה",
+    "en": "Kibbutz Ketura"
+   },
+   "lat": 29.97,
+   "lon": 35.045,
+   "plat": 29.97,
+   "plon": 35.045
+  },
+  {
+   "name": "Elixrbio",
+   "cat": "pharma",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "2024",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "דרמטולוגיה / אריכות ימים",
+    "desc": "סרום לקרקפת שנועד לעכב שיער שיבה (Prologue)",
+    "city": "רחובות",
+    "region": "רחובות–נס ציונה",
+    "stage": "Seed, $15M (דצמבר 2026)",
+    "note": "מייסד שותף ומנכ״ל: Roy Hessel"
+   },
+   "en": {
+    "field": "Dermatology / Longevity",
+    "desc": "Scalp serum designed to delay gray hair (Prologue)",
+    "city": "Rehovot",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "Seed, $15M (December 2026)",
+    "note": "Co-founder and CEO: Roy Hessel"
+   },
+   "place": {
+    "he": "רחובות",
+    "en": "Rehovot"
+   },
+   "lat": 31.89467,
+   "lon": 34.81566,
+   "plat": 31.8928,
+   "plon": 34.8113
+  },
+  {
+   "name": "Nevia Bio",
+   "cat": "dx",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "",
+   "certainty": "high",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אבחון – בריאות האישה",
+    "desc": "גילוי מוקדם של סרטן השחלה מהפרשות נרתיקיות בעזרת למידת מכונה",
+    "city": "חיפה",
+    "region": "חיפה והקריות",
+    "stage": "Seed",
+    "note": "לשעבר Gina Life; נתיב האור 1, פארק מדעי החיים, חיפה"
+   },
+   "en": {
+    "field": "Diagnostics – Women's health",
+    "desc": "Early detection of ovarian cancer from vaginal secretions using machine learning",
+    "city": "Haifa",
+    "region": "Haifa & Krayot",
+    "stage": "Seed",
+    "note": "Formerly Gina Life; 1 Netiv HaOr St., Haifa Life Sciences Park"
+   },
+   "place": {
+    "he": "חיפה",
+    "en": "Haifa"
+   },
+   "lat": 32.80398,
+   "lon": 34.99823,
+   "plat": 32.794,
+   "plon": 34.9896,
+   "url": "https://www.nevia.bio",
+   "linkedin": "https://www.linkedin.com/company/gina-life-diagnostics"
+  },
+  {
+   "name": "Tripod Therapeutics",
+   "cat": "pharma",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "2022",
+   "certainty": "high",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אונקולוגיה",
+    "desc": "תרופה פומית שמשנה את מיקום הפרוטאזום בתא כדי להמית תאי סרטן",
+    "city": "חיפה",
+    "region": "חיפה והקריות",
+    "stage": "פיתוח",
+    "note": "מבוסס על מחקר של חתן פרס נובל פרופ׳ אהרן צ׳חנובר (הטכניון); אוסקר שינדלר 3, חיפה"
+   },
+   "en": {
+    "field": "Oncology",
+    "desc": "Oral drug that changes where the proteasome sits in the cell, to kill cancer cells",
+    "city": "Haifa",
+    "region": "Haifa & Krayot",
+    "stage": "Development",
+    "note": "Based on research by Nobel laureate Prof. Aaron Ciechanover (Technion); 3 Oskar Schindler St., Haifa"
+   },
+   "place": {
+    "he": "חיפה",
+    "en": "Haifa"
+   },
+   "lat": 32.79082,
+   "lon": 34.98892,
+   "plat": 32.794,
+   "plon": 34.9896,
+   "url": "https://tripodtherapeutics.com"
+  },
+  {
+   "name": "Igentify",
+   "cat": "dx",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "2016",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "גנומיקה",
+    "desc": "כלים דיגיטליים לסקר גנטי ולגנומיקה מונעת",
+    "city": "חיפה",
+    "region": "חיפה והקריות",
+    "stage": "",
+    "note": "מייסדים: Galit Delmar ו-Yagil Tzur; מיקום לפי StartupBlink"
+   },
+   "en": {
+    "field": "Genomics",
+    "desc": "Digital tools for genetic screening and preventive genomics",
+    "city": "Haifa",
+    "region": "Haifa & Krayot",
+    "stage": "",
+    "note": "Founded by Galit Delmar and Yagil Tzur; Location per StartupBlink"
+   },
+   "place": {
+    "he": "חיפה",
+    "en": "Haifa"
+   },
+   "lat": 32.8014,
+   "lon": 35.00044,
+   "plat": 32.794,
+   "plon": 34.9896
+  },
+  {
+   "name": "Syntezza",
+   "cat": "tools",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "2003",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "ציוד וחומרים למחקר",
+    "desc": "מוצרים למעבדות ביולוגיה מולקולרית",
+    "city": "ירושלים",
+    "region": "ירושלים",
+    "stage": "מסחרית",
+    "note": "מיקום לפי StartupBlink"
+   },
+   "en": {
+    "field": "Research supplies",
+    "desc": "Products for molecular biology labs",
+    "city": "Jerusalem",
+    "region": "Jerusalem",
+    "stage": "Commercial",
+    "note": "Location per StartupBlink"
+   },
+   "place": {
+    "he": "ירושלים",
+    "en": "Jerusalem"
+   },
+   "lat": 31.75797,
+   "lon": 35.22081,
+   "plat": 31.7683,
+   "plon": 35.2137
+  },
+  {
+   "name": "O'Taste",
+   "cat": "food",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "2022",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – הפחתת סוכר ומלח",
+    "desc": "טחינה רטובה לחלקיקים זעירים שמחזקת את טעם הסוכר והמלח, כך שצריך פחות מהם במזון",
+    "city": "משגב",
+    "region": "צפון / גליל",
+    "stage": "Seed",
+    "note": "הוקמה על ידי גיא בן צבי; חברת בת של Omega Galilee"
+   },
+   "en": {
+    "field": "Foodtech – Sugar & salt reduction",
+    "desc": "Wet micromilling that makes sugar and salt taste stronger, so foods need less of them",
+    "city": "Misgav",
+    "region": "North / Galilee",
+    "stage": "Seed",
+    "note": "Founded by Guy Ben Zvi; Subsidiary of Omega Galilee"
+   },
+   "place": {
+    "he": "משגב",
+    "en": "Misgav"
+   },
+   "lat": 32.8706,
+   "lon": 35.25288,
+   "plat": 32.8625,
+   "plon": 35.247,
+   "url": "https://otaste.com",
+   "linkedin": "https://www.linkedin.com/company/90913598"
+  },
+  {
+   "name": "Incredo (formerly DouxMatok)",
+   "cat": "food",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "2014",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – הפחתת סוכר",
+    "desc": "רכיב מבוסס סוכר בעל מתיקות מוגברת, המאפשר להפחית סוכר במוצרים",
+    "city": "פתח תקווה",
+    "region": "גוש דן",
+    "stage": "מסחרית",
+    "note": "מטה נוסף בארה״ב: אוסטין, טקסס"
+   },
+   "en": {
+    "field": "Foodtech – Sugar reduction",
+    "desc": "Sugar-based ingredient that tastes sweeter, so products need less sugar",
+    "city": "Petah Tikva",
+    "region": "Gush Dan",
+    "stage": "Commercial",
+    "note": "Also has a US headquarters in Austin, Texas"
+   },
+   "place": {
+    "he": "פתח תקווה",
+    "en": "Petah Tikva"
+   },
+   "lat": 32.0778,
+   "lon": 34.89582,
+   "plat": 32.084,
+   "plon": 34.8878
+  },
+  {
+   "name": "Hargol FoodTech",
+   "cat": "food",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "2014",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – חלבון מחרקים",
+    "desc": "גידול חגבים וייצור אבקת חלבון ליצרני מזון",
+    "city": "אליפלט",
+    "region": "צפון / גליל",
+    "stage": "סדרה A",
+    "note": "הוקמה על ידי דרור תמיר, חנן אביב ובן פרידמן; לשעבר Steak TzarTzar; חלק מהמאגרים מציינים משגב"
+   },
+   "en": {
+    "field": "Foodtech – Insect protein",
+    "desc": "Farms grasshoppers and makes a protein powder for food manufacturers",
+    "city": "Elifelet",
+    "region": "North / Galilee",
+    "stage": "Series A",
+    "note": "Founded by Dror Tamir, Chanan Aviv and Ben Friedman; Formerly Steak TzarTzar; Some directories list Misgav"
+   },
+   "place": {
+    "he": "אליפלט",
+    "en": "Elifelet"
+   },
+   "lat": 32.946,
+   "lon": 35.545,
+   "plat": 32.946,
+   "plon": 35.545,
+   "url": "https://hargol.com",
+   "linkedin": "https://www.linkedin.com/company/steak-tzartzar"
+  },
+  {
+   "name": "Groundwork BioAg",
+   "cat": "food",
+   "size": {
+    "he": "51-200",
+    "en": "51-200"
+   },
+   "founded": "2014",
+   "certainty": "high",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אגטק – תכשירים ביולוגיים",
+    "desc": "תכשירי פטריות מיקוריזה לשיפור בריאות הקרקע והיבול",
+    "city": "מזור",
+    "region": "מרכז",
+    "stage": "Series C",
+    "note": "רח׳ השחר 27, מושב מזור"
+   },
+   "en": {
+    "field": "Agtech – Biologicals",
+    "desc": "Mycorrhizal fungi products that improve soil health and crop yields",
+    "city": "Mazor",
+    "region": "Center",
+    "stage": "Series C",
+    "note": "27 HaShahar St., Moshav Mazor"
+   },
+   "place": {
+    "he": "מזור",
+    "en": "Mazor"
+   },
+   "lat": 32.053,
+   "lon": 34.925,
+   "plat": 32.053,
+   "plon": 34.925,
+   "url": "https://www.groundworkbioag.com"
+  },
+  {
+   "name": "STK Bio-Ag Technologies",
+   "cat": "food",
+   "size": {
+    "he": "51-200",
+    "en": "51-200"
+   },
+   "founded": "1994",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אגטק – הדברה ביולוגית",
+    "desc": "תכשירי הדברה ממקור צמחי לגידולים חקלאיים ולחקלאות ימית (Timorex)",
+    "city": "פתח תקווה",
+    "region": "גוש דן",
+    "stage": "מסחרית",
+    "note": "לשעבר Stockton"
+   },
+   "en": {
+    "field": "Agtech – Biopesticides",
+    "desc": "Botanical biopesticides for crops and aquaculture (Timorex)",
+    "city": "Petah Tikva",
+    "region": "Gush Dan",
+    "stage": "Commercial",
+    "note": "Formerly Stockton"
+   },
+   "place": {
+    "he": "פתח תקווה",
+    "en": "Petah Tikva"
+   },
+   "lat": 32.07933,
+   "lon": 34.89467,
+   "plat": 32.084,
+   "plon": 34.8878
+  },
+  {
+   "name": "Hazera Seeds",
+   "cat": "food",
+   "size": {
+    "he": "501+",
+    "en": "501+"
+   },
+   "founded": "1939",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אגטק – זרעים",
+    "desc": "השבחה וייצור של זרעי ירקות",
+    "city": "ברורים",
+    "region": "שפלה",
+    "stage": "מסחרית",
+    "note": "חלק מקבוצת Limagrain"
+   },
+   "en": {
+    "field": "Agtech – Seeds",
+    "desc": "Breeding and production of vegetable seeds",
+    "city": "Berurim",
+    "region": "Shfela",
+    "stage": "Commercial",
+    "note": "Part of the Limagrain Group"
+   },
+   "place": {
+    "he": "ברורים",
+    "en": "Berurim"
+   },
+   "lat": 31.77,
+   "lon": 34.73,
+   "plat": 31.77,
+   "plon": 34.73,
+   "url": "https://www.hazera.com"
+  },
+  {
+   "name": "Kaiima",
+   "cat": "food",
+   "size": {
+    "he": "51-200",
+    "en": "51-200"
+   },
+   "founded": "2006",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אגטק – השבחת צמחים",
+    "desc": "השבחת גידולים ללא הנדסה גנטית, כולל מכלואי קיקיון",
+    "city": "כפר תבור",
+    "region": "צפון / גליל",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Agtech – Plant breeding",
+    "desc": "Non-GMO crop breeding, including castor hybrids",
+    "city": "Kfar Tavor",
+    "region": "North / Galilee",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "כפר תבור",
+    "en": "Kfar Tavor"
+   },
+   "lat": 32.687,
+   "lon": 35.42,
+   "plat": 32.687,
+   "plon": 35.42,
+   "url": "https://www.kaiima.com"
+  },
+  {
+   "name": "FuturaGene",
+   "cat": "food",
+   "size": {
+    "he": "51-200",
+    "en": "51-200"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אגטק – גנטיקה של צמחים",
+    "desc": "שיפור היבול והקיימות של גידולים מעוצים",
+    "city": "רחובות",
+    "region": "רחובות–נס ציונה",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Agtech – Plant genetics",
+    "desc": "Improving the yield and sustainability of woody crops",
+    "city": "Rehovot",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "רחובות",
+    "en": "Rehovot"
+   },
+   "lat": 31.88642,
+   "lon": 34.81587,
+   "plat": 31.8928,
+   "plon": 34.8113,
+   "url": "https://www.futuragene.com"
+  },
+  {
+   "name": "Origene Seeds",
+   "cat": "food",
+   "size": {
+    "he": "51-200",
+    "en": "51-200"
+   },
+   "founded": "2004",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אגטק – זרעים",
+    "desc": "פיתוח וייצור זרעי ירקות מכלואים",
+    "city": "רחובות",
+    "region": "רחובות–נס ציונה",
+    "stage": "מסחרית",
+    "note": "מאגר אחד מציין ראשון לציון"
+   },
+   "en": {
+    "field": "Agtech – Seeds",
+    "desc": "R&D and production of hybrid vegetable seeds",
+    "city": "Rehovot",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "Commercial",
+    "note": "One directory lists Rishon LeZion"
+   },
+   "place": {
+    "he": "רחובות",
+    "en": "Rehovot"
+   },
+   "lat": 31.89281,
+   "lon": 34.81851,
+   "plat": 31.8928,
+   "plon": 34.8113,
+   "url": "https://www.origeneseeds.com"
+  },
+  {
+   "name": "Zeraim Gedera – Syngenta",
+   "cat": "food",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "1952",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אגטק – זרעים",
+    "desc": "זרעי ירקות; חלק מ-Syngenta",
+    "city": "רבדים",
+    "region": "שפלה",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Agtech – Seeds",
+    "desc": "Vegetable seeds; part of Syngenta",
+    "city": "Revadim",
+    "region": "Shfela",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "רבדים",
+    "en": "Revadim"
+   },
+   "lat": 31.775,
+   "lon": 34.814,
+   "plat": 31.775,
+   "plon": 34.814,
+   "url": "https://www.zeraim.com"
+  },
+  {
+   "name": "Seed-X",
+   "cat": "food",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "2016",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אגטק – AI",
+    "desc": "ראייה ממוחשבת ולמידה עמוקה להשבחה ולאיכות זרעים",
+    "city": "מגשימים",
+    "region": "מרכז",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Agtech – AI",
+    "desc": "Machine vision and deep learning for seed breeding and quality",
+    "city": "Magshimim",
+    "region": "Center",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "מגשימים",
+    "en": "Magshimim"
+   },
+   "lat": 32.045,
+   "lon": 34.892,
+   "plat": 32.045,
+   "plon": 34.892,
+   "url": "https://www.seed-x.com"
+  },
+  {
+   "name": "Lycored",
+   "cat": "food",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "רכיבים טבעיים",
+    "desc": "קרוטנואידים וצבעים טבעיים, כולל ליקופן מעגבניות",
+    "city": "באר שבע",
+    "region": "דרום",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Natural ingredients",
+    "desc": "Natural carotenoids and colorants, including lycopene from tomatoes",
+    "city": "Be'er Sheva",
+    "region": "South",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "באר שבע",
+    "en": "Be'er Sheva"
+   },
+   "lat": 31.25213,
+   "lon": 34.79853,
+   "plat": 31.252,
+   "plon": 34.7915
+  },
+  {
+   "name": "Gadot Biochemical Industries",
+   "cat": "food",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "ביוכימיקלים",
+    "desc": "חומצת לימון, ציטרטים ומלחי מינרלים למזון ולתוספים",
+    "city": "חיפה",
+    "region": "חיפה והקריות",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Biochemicals",
+    "desc": "Citric acid, citrates and mineral salts for food and supplements",
+    "city": "Haifa",
+    "region": "Haifa & Krayot",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "חיפה",
+    "en": "Haifa"
+   },
+   "lat": 32.78829,
+   "lon": 34.99046,
+   "plat": 32.794,
+   "plon": 34.9896
+  },
+  {
+   "name": "Lipogen",
+   "cat": "food",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "1991",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "נוטרצבטיקה",
+    "desc": "פוספטידילסרין המופק מלציטין סויה",
+    "city": "חיפה",
+    "region": "חיפה והקריות",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Nutraceuticals",
+    "desc": "Phosphatidylserine made from soy lecithin",
+    "city": "Haifa",
+    "region": "Haifa & Krayot",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "חיפה",
+    "en": "Haifa"
+   },
+   "lat": 32.78657,
+   "lon": 34.99594,
+   "plat": 32.794,
+   "plon": 34.9896
+  },
+  {
+   "name": "TripleW",
+   "cat": "food",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "2015",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "ביוטכנולוגיה תעשייתית",
+    "desc": "חומצה לקטית וביו-פלסטיק PLA מפסולת מזון",
+    "city": "נתניה",
+    "region": "שרון",
+    "stage": "Series B",
+    "note": ""
+   },
+   "en": {
+    "field": "Industrial biotech",
+    "desc": "Lactic acid and PLA bioplastic made from food waste",
+    "city": "Netanya",
+    "region": "Sharon",
+    "stage": "Series B",
+    "note": ""
+   },
+   "place": {
+    "he": "נתניה",
+    "en": "Netanya"
+   },
+   "lat": 32.32211,
+   "lon": 34.85266,
+   "plat": 32.3215,
+   "plon": 34.8532
+  },
+  {
+   "name": "Vgarden",
+   "cat": "food",
+   "size": {
+    "he": "51-200",
+    "en": "51-200"
+   },
+   "founded": "2017",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – מהצומח",
+    "desc": "תחליפי בשר וחלב מהצומח",
+    "city": "גן שמואל",
+    "region": "שרון",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Foodtech – Plant-based",
+    "desc": "Plant-based meat and dairy alternatives",
+    "city": "Gan Shmuel",
+    "region": "Sharon",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "גן שמואל",
+    "en": "Gan Shmuel"
+   },
+   "lat": 32.455,
+   "lon": 34.95,
+   "plat": 32.455,
+   "plon": 34.95
+  },
+  {
+   "name": "Alfred's FoodTech",
+   "cat": "food",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "2021",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – מהצומח",
+    "desc": "טכנולוגיה לתחליפי בשר וחלב מהצומח עם פחות טעמי לוואי",
+    "city": "מודיעין",
+    "region": "מרכז",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Foodtech – Plant-based",
+    "desc": "Technology for plant-based meat and dairy with fewer off-flavors",
+    "city": "Modi'in",
+    "region": "Center",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "מודיעין",
+    "en": "Modi'in"
+   },
+   "lat": 31.8926,
+   "lon": 35.01412,
+   "plat": 31.898,
+   "plon": 35.0104,
+   "url": "https://www.alfreds.tech"
+  },
+  {
+   "name": "Yo! Egg",
+   "cat": "food",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – תחליפי ביצה",
+    "desc": "ביצת עין מהצומח",
+    "city": "פרדס חנה",
+    "region": "שרון",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Foodtech – Egg replacement",
+    "desc": "Plant-based sunny-side-up egg",
+    "city": "Pardes Hanna",
+    "region": "Sharon",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "פרדס חנה",
+    "en": "Pardes Hanna"
+   },
+   "lat": 32.473,
+   "lon": 34.975,
+   "plat": 32.473,
+   "plon": 34.975,
+   "url": "https://www.yo-egg.com"
+  },
+  {
+   "name": "Sufresca",
+   "cat": "food",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "2018",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אגרי-פוד – חיי מדף",
+    "desc": "ציפויים אכילים שמאריכים את הטריות של פירות וירקות",
+    "city": "כפר ויתקין",
+    "region": "שרון",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Agri-food – Shelf life",
+    "desc": "Edible coatings that keep fruit and vegetables fresh longer",
+    "city": "Kfar Vitkin",
+    "region": "Sharon",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "כפר ויתקין",
+    "en": "Kfar Vitkin"
+   },
+   "lat": 32.383,
+   "lon": 34.88,
+   "plat": 32.383,
+   "plon": 34.88
+  },
+  {
+   "name": "Beyond Oil",
+   "cat": "food",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – שמן טיגון",
+    "desc": "מוצר פודטק שמאריך את חיי שמן הטיגון",
+    "city": "קיבוץ יפעת",
+    "region": "צפון / גליל",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Foodtech – Frying oil",
+    "desc": "Food-tech product that extends the life of frying oil",
+    "city": "Kibbutz Yifat",
+    "region": "North / Galilee",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "קיבוץ יפעת",
+    "en": "Kibbutz Yifat"
+   },
+   "lat": 32.677,
+   "lon": 35.225,
+   "plat": 32.677,
+   "plon": 35.225
+  },
+  {
+   "name": "Asterix Foods",
+   "cat": "food",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – חלבון ללא חי",
+    "desc": "חלבונים ללא מקור מן החי למזון",
+    "city": "תל אביב",
+    "region": "גוש דן",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Foodtech – Animal-free protein",
+    "desc": "Animal-free proteins for food",
+    "city": "Tel Aviv",
+    "region": "Gush Dan",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "תל אביב",
+    "en": "Tel Aviv"
+   },
+   "lat": 32.08968,
+   "lon": 34.789,
+   "plat": 32.0853,
+   "plon": 34.7818
+  },
+  {
+   "name": "Enzymofit",
+   "cat": "food",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – רכיבים ביו-אקטיביים",
+    "desc": "רכיבים ביו-אקטיביים מותאמים",
+    "city": "שפרעם",
+    "region": "צפון / גליל",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Foodtech – Bioactives",
+    "desc": "Modified bioactive ingredients",
+    "city": "Shefa-'Amr",
+    "region": "North / Galilee",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "שפרעם",
+    "en": "Shefa-'Amr"
+   },
+   "lat": 32.805,
+   "lon": 35.17,
+   "plat": 32.805,
+   "plon": 35.17
+  },
+  {
+   "name": "Meatologic",
+   "cat": "food",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פודטק – חקלאות תאית",
+    "desc": "טכנולוגיה עמוקה לחקלאות תאית",
+    "city": "רחובות",
+    "region": "רחובות–נס ציונה",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Foodtech – Cellular agriculture",
+    "desc": "Deep-tech for cellular agriculture",
+    "city": "Rehovot",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "רחובות",
+    "en": "Rehovot"
+   },
+   "lat": 31.88523,
+   "lon": 34.81768,
+   "plat": 31.8928,
+   "plon": 34.8113,
+   "url": "https://www.meatologic.com"
+  },
+  {
+   "name": "Reagenics",
+   "cat": "food",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "טכנולוגיית תאי צמח",
+    "desc": "ייצור תרכובות מולקולריות בצמחים ובביוריאקטורים",
+    "city": "נס ציונה",
+    "region": "רחובות–נס ציונה",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Plant cell technology",
+    "desc": "Producing molecular compounds in plants and bioreactors",
+    "city": "Ness Ziona",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "נס ציונה",
+    "en": "Ness Ziona"
+   },
+   "lat": 31.92998,
+   "lon": 34.79698,
+   "plat": 31.9293,
+   "plon": 34.7987,
+   "url": "https://www.reagenics.com"
+  },
+  {
+   "name": "Medison Pharma",
+   "cat": "pharma",
+   "size": {
+    "he": "501+",
+    "en": "501+"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פארמה – מסחור",
+    "desc": "שיווק תרופות חדשניות של חברות ביוטק בשווקים בינלאומיים",
+    "city": "פתח תקווה",
+    "region": "גוש דן",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Pharma – Commercialization",
+    "desc": "Brings innovative biotech drugs to international markets",
+    "city": "Petah Tikva",
+    "region": "Gush Dan",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "פתח תקווה",
+    "en": "Petah Tikva"
+   },
+   "lat": 32.08301,
+   "lon": 34.89412,
+   "plat": 32.084,
+   "plon": 34.8878,
+   "url": "https://www.medisonpharma.com"
+  },
+  {
+   "name": "CTS",
+   "cat": "pharma",
+   "size": {
+    "he": "201-500",
+    "en": "201-500"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פארמה וחקלאות",
+    "desc": "מוצרים לבריאות ולחקלאות",
+    "city": "הוד השרון",
+    "region": "שרון",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Pharma & agriculture",
+    "desc": "Products for healthcare and agriculture",
+    "city": "Hod HaSharon",
+    "region": "Sharon",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "הוד השרון",
+    "en": "Hod HaSharon"
+   },
+   "lat": 32.15,
+   "lon": 34.888,
+   "plat": 32.15,
+   "plon": 34.888,
+   "url": "https://www.cts.co.il"
+  },
+  {
+   "name": "Dr. Fischer (Fischer Pharmaceuticals)",
+   "cat": "pharma",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פארמה וטיפוח עור",
+    "desc": "מוצרי עיניים, דרמטולוגיה וטיפוח עור",
+    "city": "תל אביב",
+    "region": "גוש דן",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Pharma & skin care",
+    "desc": "Eye care, dermatology and skin-care products",
+    "city": "Tel Aviv",
+    "region": "Gush Dan",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "תל אביב",
+    "en": "Tel Aviv"
+   },
+   "lat": 32.09316,
+   "lon": 34.77948,
+   "plat": 32.0853,
+   "plon": 34.7818
+  },
+  {
+   "name": "Trima",
+   "cat": "pharma",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פארמה",
+    "desc": "מוצרי דרמטולוגיה ומשככי כאבים ללא מרשם",
+    "city": "מעברות",
+    "region": "שרון",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Pharma",
+    "desc": "Over-the-counter dermatology and pain-relief products",
+    "city": "Ma'abarot",
+    "region": "Sharon",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "מעברות",
+    "en": "Ma'abarot"
+   },
+   "lat": 32.367,
+   "lon": 34.903,
+   "plat": 32.367,
+   "plon": 34.903
+  },
+  {
+   "name": "Mileutis",
+   "cat": "pharma",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "2004",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "תרופות ביולוגיות",
+    "desc": "טיפולים ממקור ביולוגי",
+    "city": "נס ציונה",
+    "region": "רחובות–נס ציונה",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Biologics",
+    "desc": "Biologically sourced therapies",
+    "city": "Ness Ziona",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "נס ציונה",
+    "en": "Ness Ziona"
+   },
+   "lat": 31.93382,
+   "lon": 34.80705,
+   "plat": 31.9293,
+   "plon": 34.7987,
+   "url": "https://www.mileutis.com"
+  },
+  {
+   "name": "Se-cure Pharmaceuticals",
+   "cat": "pharma",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "1997",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "תרופות מהצומח",
+    "desc": "גילוי ופיתוח טיפולים ממקור צמחי",
+    "city": "איירפורט סיטי",
+    "region": "מרכז",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Botanical drugs",
+    "desc": "Discovery and development of plant-based therapies",
+    "city": "Airport City",
+    "region": "Center",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "איירפורט סיטי",
+    "en": "Airport City"
+   },
+   "lat": 31.99056,
+   "lon": 34.90963,
+   "plat": 31.99,
+   "plon": 34.91,
+   "url": "https://www.se-curepharma.com"
+  },
+  {
+   "name": "Youdim Pharmaceuticals",
+   "cat": "pharma",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "פארמה / חממה",
+    "desc": "חברת תרופות וחממה",
+    "city": "יקנעם עילית",
+    "region": "צפון / גליל",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Pharma / Incubator",
+    "desc": "Pharmaceutical company and incubator",
+    "city": "Yokneam Illit",
+    "region": "North / Galilee",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "יקנעם עילית",
+    "en": "Yokneam Illit"
+   },
+   "lat": 32.6585,
+   "lon": 35.11086,
+   "plat": 32.659,
+   "plon": 35.105,
+   "url": "https://www.youdim.com"
+  },
+  {
+   "name": "Immune System Key (ISK)",
+   "cat": "pharma",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "2005",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "אימונולוגיה",
+    "desc": "פיתוח תרופות המבוססות על מערכת החיסון",
+    "city": "ירושלים",
+    "region": "ירושלים",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Immunology",
+    "desc": "Drug development based on the immune system",
+    "city": "Jerusalem",
+    "region": "Jerusalem",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "ירושלים",
+    "en": "Jerusalem"
+   },
+   "lat": 31.77313,
+   "lon": 35.21531,
+   "plat": 31.7683,
+   "plon": 35.2137,
+   "url": "https://www.immunesk.com"
+  },
+  {
+   "name": "Drug Rediscovery Group",
+   "cat": "pharma",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "שימוש מחדש בתרופות",
+    "desc": "איתור שימושים חדשים לתרופות קיימות",
+    "city": "רחובות",
+    "region": "רחובות–נס ציונה",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Drug repurposing",
+    "desc": "Finding new uses for established drugs",
+    "city": "Rehovot",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "רחובות",
+    "en": "Rehovot"
+   },
+   "lat": 31.90085,
+   "lon": 34.80872,
+   "plat": 31.8928,
+   "plon": 34.8113,
+   "url": "https://www.drugrediscovery.com"
+  },
+  {
+   "name": "Lepton Pharmaceuticals",
+   "cat": "cgt",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "עריכת גנום",
+    "desc": "טכנולוגיות לעריכת גנום",
+    "city": "תל אביב",
+    "region": "גוש דן",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Genome editing",
+    "desc": "Genome editing technologies",
+    "city": "Tel Aviv",
+    "region": "Gush Dan",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "תל אביב",
+    "en": "Tel Aviv"
+   },
+   "lat": 32.08522,
+   "lon": 34.77927,
+   "plat": 32.0853,
+   "plon": 34.7818,
+   "url": "https://www.leptonpharma.com"
+  },
+  {
+   "name": "Beta-O2 Technologies",
+   "cat": "regen",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "2004",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "סוכרת / איברים ביו-מלאכותיים",
+    "desc": "לבלב ביו-מלאכותי לטיפול בסוכרת",
+    "city": "ראש העין",
+    "region": "מרכז",
+    "stage": "פיתוח",
+    "note": ""
+   },
+   "en": {
+    "field": "Diabetes / Bio-artificial organs",
+    "desc": "Bio-artificial pancreas for diabetes",
+    "city": "Rosh HaAyin",
+    "region": "Center",
+    "stage": "Development",
+    "note": ""
+   },
+   "place": {
+    "he": "ראש העין",
+    "en": "Rosh HaAyin"
+   },
+   "lat": 32.09304,
+   "lon": 34.96547,
+   "plat": 32.0956,
+   "plon": 34.9566
+  },
+  {
+   "name": "FuGene Genetics",
+   "cat": "dx",
+   "size": {
+    "he": "51-200",
+    "en": "51-200"
+   },
+   "founded": "2008",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "בדיקות גנטיות",
+    "desc": "שירותי בדיקות גנטיות",
+    "city": "תל אביב",
+    "region": "גוש דן",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Genetic testing",
+    "desc": "Genetic testing services",
+    "city": "Tel Aviv",
+    "region": "Gush Dan",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "תל אביב",
+    "en": "Tel Aviv"
+   },
+   "lat": 32.07842,
+   "lon": 34.79063,
+   "plat": 32.0853,
+   "plon": 34.7818,
+   "url": "https://www.fugene.co.il"
+  },
+  {
+   "name": "OpenDNA",
+   "cat": "dx",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "רפואה מדויקת",
+    "desc": "רפואה מדויקת המבוססת על מידע גנטי",
+    "city": "חיפה",
+    "region": "חיפה והקריות",
+    "stage": "",
+    "note": ""
+   },
+   "en": {
+    "field": "Precision medicine",
+    "desc": "Precision medicine based on genetic data",
+    "city": "Haifa",
+    "region": "Haifa & Krayot",
+    "stage": "",
+    "note": ""
+   },
+   "place": {
+    "he": "חיפה",
+    "en": "Haifa"
+   },
+   "lat": 32.80129,
+   "lon": 34.99486,
+   "plat": 32.794,
+   "plon": 34.9896
+  },
+  {
+   "name": "GemmaCert",
+   "cat": "dx",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "2015",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "בדיקות קנאביס",
+    "desc": "טכנולוגיה לבדיקת קנאביס",
+    "city": "רעננה",
+    "region": "שרון",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Cannabis testing",
+    "desc": "Technology for testing cannabis",
+    "city": "Ra'anana",
+    "region": "Sharon",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "רעננה",
+    "en": "Ra'anana"
+   },
+   "lat": 32.17681,
+   "lon": 34.87396,
+   "plat": 32.1848,
+   "plon": 34.8713
+  },
+  {
+   "name": "Danyel Biotech",
+   "cat": "tools",
+   "size": {
+    "he": "51-200",
+    "en": "51-200"
+   },
+   "founded": "1998",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "ציוד וחומרים למחקר",
+    "desc": "מוצרים ושירותים למעבדות ולייצור ביוטכנולוגי; חלק מקבוצת גמידע",
+    "city": "רחובות",
+    "region": "רחובות–נס ציונה",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Research supplies",
+    "desc": "Products and services for biotech labs and manufacturing; part of Gamida for Life",
+    "city": "Rehovot",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "רחובות",
+    "en": "Rehovot"
+   },
+   "lat": 31.89626,
+   "lon": 34.80944,
+   "plat": 31.8928,
+   "plon": 34.8113,
+   "url": "https://www.danyel.co.il"
+  },
+  {
+   "name": "IMBH",
+   "cat": "tools",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "ציוד וחומרים למחקר",
+    "desc": "מוצרים לביולוגיה מולקולרית, לתרביות תאים ולסינון",
+    "city": "קיבוץ בית העמק",
+    "region": "צפון / גליל",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Research supplies",
+    "desc": "Molecular biology, cell culture and filtration products",
+    "city": "Kibbutz Beit HaEmek",
+    "region": "North / Galilee",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "קיבוץ בית העמק",
+    "en": "Kibbutz Beit HaEmek"
+   },
+   "lat": 32.96137,
+   "lon": 35.1481,
+   "plat": 32.965,
+   "plon": 35.15,
+   "url": "https://www.bemek.co.il"
+  },
+  {
+   "name": "Almog Diagnostic & Medical Equipment",
+   "cat": "tools",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "ציוד וחומרים למחקר",
+    "desc": "הפצת ציוד למדעי החיים",
+    "city": "שוהם",
+    "region": "מרכז",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Research supplies",
+    "desc": "Life-science equipment distributor",
+    "city": "Shoham",
+    "region": "Center",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "שוהם",
+    "en": "Shoham"
+   },
+   "lat": 32.00478,
+   "lon": 34.95488,
+   "plat": 31.9986,
+   "plon": 34.9469,
+   "url": "https://www.almog.co.il"
+  },
+  {
+   "name": "A2S Technologies",
+   "cat": "tools",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "2013",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "ציוד וחומרים למחקר",
+    "desc": "ספק ומפיץ למעבדות ביוטק",
+    "city": "יבנה",
+    "region": "שפלה",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Research supplies",
+    "desc": "Supplier and distributor for biotech labs",
+    "city": "Yavne",
+    "region": "Shfela",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "יבנה",
+    "en": "Yavne"
+   },
+   "lat": 31.88563,
+   "lon": 34.74501,
+   "plat": 31.878,
+   "plon": 34.739,
+   "url": "https://www.a2s.co.il"
+  },
+  {
+   "name": "Sigma-Aldrich Israel (Merck)",
+   "cat": "tools",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "ציוד וחומרים למחקר",
+    "desc": "ביוכימיקלים, ריאגנטים וחומרי מעבדה",
+    "city": "רחובות",
+    "region": "רחובות–נס ציונה",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Research supplies",
+    "desc": "Biochemicals, reagents and lab materials",
+    "city": "Rehovot",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "רחובות",
+    "en": "Rehovot"
+   },
+   "lat": 31.89416,
+   "lon": 34.80905,
+   "plat": 31.8928,
+   "plon": 34.8113
+  },
+  {
+   "name": "Fermentek",
+   "cat": "tools",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "כלי מחקר",
+    "desc": "תרכובות טבעיות פעילות ביולוגית המופקות ממיקרואורגניזמים",
+    "city": "ירושלים",
+    "region": "ירושלים",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Research tools",
+    "desc": "Bioactive natural compounds isolated from microorganisms",
+    "city": "Jerusalem",
+    "region": "Jerusalem",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "ירושלים",
+    "en": "Jerusalem"
+   },
+   "lat": 31.76797,
+   "lon": 35.21983,
+   "plat": 31.7683,
+   "plon": 35.2137
+  },
+  {
+   "name": "KinBio",
+   "cat": "tools",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "שירותים – פיתוח תרופות",
+    "desc": "פיתוח ביו-פארמצבטי",
+    "city": "רחובות",
+    "region": "רחובות–נס ציונה",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Services – Drug development",
+    "desc": "Biopharmaceutical development",
+    "city": "Rehovot",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "רחובות",
+    "en": "Rehovot"
+   },
+   "lat": 31.89741,
+   "lon": 34.80862,
+   "plat": 31.8928,
+   "plon": 34.8113,
+   "url": "https://www.kinbio.co.il"
+  },
+  {
+   "name": "Nextar Chempharma Solutions",
+   "cat": "tools",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "שירותים – פיתוח תרופות",
+    "desc": "שירותי כימיה ופיתוח תרופות",
+    "city": "נס ציונה",
+    "region": "רחובות–נס ציונה",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Services – Drug development",
+    "desc": "Chemistry and drug-development services",
+    "city": "Ness Ziona",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "נס ציונה",
+    "en": "Ness Ziona"
+   },
+   "lat": 31.92045,
+   "lon": 34.79676,
+   "plat": 31.9293,
+   "plon": 34.7987,
+   "url": "https://www.nextar.co.il"
+  },
+  {
+   "name": "Aminolab",
+   "cat": "tools",
+   "size": {
+    "he": "51-200",
+    "en": "51-200"
+   },
+   "founded": "1988",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "שירותים – מעבדה",
+    "desc": "בדיקות אנליטיות ומיקרוביולוגיות לפארמה, למזון ולקוסמטיקה",
+    "city": "נס ציונה",
+    "region": "רחובות–נס ציונה",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Services – Lab",
+    "desc": "Analytical and microbiological tests for pharma, food and cosmetics",
+    "city": "Ness Ziona",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "נס ציונה",
+    "en": "Ness Ziona"
+   },
+   "lat": 31.93694,
+   "lon": 34.79706,
+   "plat": 31.9293,
+   "plon": 34.7987
+  },
+  {
+   "name": "GSAP",
+   "cat": "tools",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "2009",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "שירותי רגולציה",
+    "desc": "ייעוץ רגולטורי ואיכות לחברות בתחום הבריאות",
+    "city": "חיפה",
+    "region": "חיפה והקריות",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Regulatory services",
+    "desc": "Regulatory and quality consulting for healthcare companies",
+    "city": "Haifa",
+    "region": "Haifa & Krayot",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "חיפה",
+    "en": "Haifa"
+   },
+   "lat": 32.79202,
+   "lon": 34.99231,
+   "plat": 32.794,
+   "plon": 34.9896
+  },
+  {
+   "name": "Biopharmax",
+   "cat": "tools",
+   "size": {
+    "he": "51-200",
+    "en": "51-200"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "שירותים – הנדסה",
+    "desc": "תכנון והקמה של מפעלי פארמה וביוטק",
+    "city": "הרצליה",
+    "region": "שרון",
+    "stage": "מסחרית",
+    "note": ""
+   },
+   "en": {
+    "field": "Services – Engineering",
+    "desc": "Design and construction of pharma and biotech plants",
+    "city": "Herzliya",
+    "region": "Sharon",
+    "stage": "Commercial",
+    "note": ""
+   },
+   "place": {
+    "he": "הרצליה",
+    "en": "Herzliya"
+   },
+   "lat": 32.16931,
+   "lon": 34.84333,
+   "plat": 32.1624,
+   "plon": 34.8447
+  },
+  {
+   "name": "National Institute for Biotechnology in the Negev (NIBN)",
+   "cat": "tools",
+   "size": {
+    "he": "51-200",
+    "en": "51-200"
+   },
+   "founded": "2009",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "מכון מחקר",
+    "desc": "המכון הלאומי לביוטכנולוגיה בנגב, אוניברסיטת בן-גוריון",
+    "city": "באר שבע",
+    "region": "דרום",
+    "stage": "מכון מחקר",
+    "note": ""
+   },
+   "en": {
+    "field": "Research institute",
+    "desc": "Biotechnology research institute at Ben-Gurion University",
+    "city": "Be'er Sheva",
+    "region": "South",
+    "stage": "Research institute",
+    "note": ""
+   },
+   "place": {
+    "he": "באר שבע",
+    "en": "Be'er Sheva"
+   },
+   "lat": 31.24771,
+   "lon": 34.79776,
+   "plat": 31.252,
+   "plon": 34.7915
+  },
+  {
+   "name": "The Trendlines Group",
+   "cat": "tools",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "משקיע / חממה",
+    "desc": "השקעה בחדשנות באגרי-פוד וברפואה",
+    "city": "משגב",
+    "region": "צפון / גליל",
+    "stage": "קרן השקעות",
+    "note": ""
+   },
+   "en": {
+    "field": "Investor / Incubator",
+    "desc": "Invests in agrifood and medical innovations",
+    "city": "Misgav",
+    "region": "North / Galilee",
+    "stage": "Investment fund",
+    "note": ""
+   },
+   "place": {
+    "he": "משגב",
+    "en": "Misgav"
+   },
+   "lat": 32.85505,
+   "lon": 35.24597,
+   "plat": 32.8625,
+   "plon": 35.247
+  },
+  {
+   "name": "NGT Healthcare",
+   "cat": "tools",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "משקיע / חממה",
+    "desc": "קרן וחממה לסטארטאפים בתחילת הדרך בתחום הבריאות",
+    "city": "נצרת",
+    "region": "צפון / גליל",
+    "stage": "קרן השקעות",
+    "note": ""
+   },
+   "en": {
+    "field": "Investor / Incubator",
+    "desc": "Venture fund and incubator for early-stage healthcare startups",
+    "city": "Nazareth",
+    "region": "North / Galilee",
+    "stage": "Investment fund",
+    "note": ""
+   },
+   "place": {
+    "he": "נצרת",
+    "en": "Nazareth"
+   },
+   "lat": 32.69105,
+   "lon": 35.312,
+   "plat": 32.6996,
+   "plon": 35.3035
+  },
+  {
+   "name": "aMoon Fund",
+   "cat": "tools",
+   "size": {
+    "he": "11-50",
+    "en": "11-50"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "משקיע (קרן הון סיכון)",
+    "desc": "קרן הון סיכון לטכנולוגיות בריאות ומדעי החיים",
+    "city": "רעננה",
+    "region": "שרון",
+    "stage": "קרן השקעות",
+    "note": ""
+   },
+   "en": {
+    "field": "Investor (VC fund)",
+    "desc": "Health-tech and life-sciences venture fund",
+    "city": "Ra'anana",
+    "region": "Sharon",
+    "stage": "Investment fund",
+    "note": ""
+   },
+   "place": {
+    "he": "רעננה",
+    "en": "Ra'anana"
+   },
+   "lat": 32.18,
+   "lon": 34.87432,
+   "plat": 32.1848,
+   "plon": 34.8713
+  },
+  {
+   "name": "Integra Holdings",
+   "cat": "tools",
+   "size": {
+    "he": "1-10",
+    "en": "1-10"
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "משקיע",
+    "desc": "קרן המציעה ליווי מו״פ ומימון",
+    "city": "ירושלים",
+    "region": "ירושלים",
+    "stage": "קרן השקעות",
+    "note": ""
+   },
+   "en": {
+    "field": "Investor",
+    "desc": "Venture fund offering R&D guidance and funding",
+    "city": "Jerusalem",
+    "region": "Jerusalem",
+    "stage": "Investment fund",
+    "note": ""
+   },
+   "place": {
+    "he": "ירושלים",
+    "en": "Jerusalem"
+   },
+   "lat": 31.76612,
+   "lon": 35.22248,
+   "plat": 31.7683,
+   "plon": 35.2137,
+   "url": "https://www.integra-holdings.com"
+  },
+  {
+   "name": "Yissum",
+   "cat": "tools",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "חברת מסחור ידע",
+    "desc": "רישוי ידע והקמת סטארטאפים ממחקר של האוניברסיטה העברית",
+    "city": "ירושלים",
+    "region": "ירושלים",
+    "stage": "מסחור טכנולוגיות",
+    "note": ""
+   },
+   "en": {
+    "field": "Technology transfer office",
+    "desc": "Licenses research and founds startups from the Hebrew University",
+    "city": "Jerusalem",
+    "region": "Jerusalem",
+    "stage": "Technology transfer",
+    "note": ""
+   },
+   "place": {
+    "he": "ירושלים",
+    "en": "Jerusalem"
+   },
+   "lat": 31.77212,
+   "lon": 35.21791,
+   "plat": 31.7683,
+   "plon": 35.2137
+  },
+  {
+   "name": "Yeda",
+   "cat": "tools",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "חברת מסחור ידע",
+    "desc": "רישוי ידע והקמת סטארטאפים ממחקר של מכון ויצמן",
+    "city": "רחובות",
+    "region": "רחובות–נס ציונה",
+    "stage": "מסחור טכנולוגיות",
+    "note": ""
+   },
+   "en": {
+    "field": "Technology transfer office",
+    "desc": "Licenses research and founds startups from the Weizmann Institute",
+    "city": "Rehovot",
+    "region": "Rehovot–Ness Ziona",
+    "stage": "Technology transfer",
+    "note": ""
+   },
+   "place": {
+    "he": "רחובות",
+    "en": "Rehovot"
+   },
+   "lat": 31.89261,
+   "lon": 34.81151,
+   "plat": 31.8928,
+   "plon": 34.8113
+  },
+  {
+   "name": "Ramot",
+   "cat": "tools",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "חברת מסחור ידע",
+    "desc": "רישוי ידע והקמת סטארטאפים ממחקר של אוניברסיטת תל אביב",
+    "city": "תל אביב",
+    "region": "גוש דן",
+    "stage": "מסחור טכנולוגיות",
+    "note": ""
+   },
+   "en": {
+    "field": "Technology transfer office",
+    "desc": "Licenses research and founds startups from Tel Aviv University",
+    "city": "Tel Aviv",
+    "region": "Gush Dan",
+    "stage": "Technology transfer",
+    "note": ""
+   },
+   "place": {
+    "he": "תל אביב",
+    "en": "Tel Aviv"
+   },
+   "lat": 32.09141,
+   "lon": 34.78004,
+   "plat": 32.0853,
+   "plon": 34.7818
+  },
+  {
+   "name": "T3 – Technion Technology Transfer",
+   "cat": "tools",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "חברת מסחור ידע",
+    "desc": "רישוי ידע והקמת סטארטאפים ממחקר של הטכניון",
+    "city": "חיפה",
+    "region": "חיפה והקריות",
+    "stage": "מסחור טכנולוגיות",
+    "note": ""
+   },
+   "en": {
+    "field": "Technology transfer office",
+    "desc": "Licenses research and founds startups from the Technion",
+    "city": "Haifa",
+    "region": "Haifa & Krayot",
+    "stage": "Technology transfer",
+    "note": ""
+   },
+   "place": {
+    "he": "חיפה",
+    "en": "Haifa"
+   },
+   "lat": 32.79619,
+   "lon": 34.99014,
+   "plat": 32.794,
+   "plon": 34.9896
+  },
+  {
+   "name": "BioRap Technologies",
+   "cat": "tools",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "חברת מסחור ידע",
+    "desc": "רישוי ידע והקמת סטארטאפים ממחקר של מכון רפפורט בטכניון",
+    "city": "חיפה",
+    "region": "חיפה והקריות",
+    "stage": "מסחור טכנולוגיות",
+    "note": ""
+   },
+   "en": {
+    "field": "Technology transfer office",
+    "desc": "Licenses research and founds startups from the Rappaport Institute at the Technion",
+    "city": "Haifa",
+    "region": "Haifa & Krayot",
+    "stage": "Technology transfer",
+    "note": ""
+   },
+   "place": {
+    "he": "חיפה",
+    "en": "Haifa"
+   },
+   "lat": 32.78997,
+   "lon": 34.99204,
+   "plat": 32.794,
+   "plon": 34.9896
+  },
+  {
+   "name": "BGN Technologies",
+   "cat": "tools",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "חברת מסחור ידע",
+    "desc": "רישוי ידע והקמת סטארטאפים ממחקר של אוניברסיטת בן-גוריון",
+    "city": "באר שבע",
+    "region": "דרום",
+    "stage": "מסחור טכנולוגיות",
+    "note": ""
+   },
+   "en": {
+    "field": "Technology transfer office",
+    "desc": "Licenses research and founds startups from Ben-Gurion University",
+    "city": "Be'er Sheva",
+    "region": "South",
+    "stage": "Technology transfer",
+    "note": ""
+   },
+   "place": {
+    "he": "באר שבע",
+    "en": "Be'er Sheva"
+   },
+   "lat": 31.2464,
+   "lon": 34.7956,
+   "plat": 31.252,
+   "plon": 34.7915
+  },
+  {
+   "name": "BIRAD",
+   "cat": "tools",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "חברת מסחור ידע",
+    "desc": "רישוי ידע והקמת סטארטאפים ממחקר של אוניברסיטת בר-אילן",
+    "city": "רמת גן",
+    "region": "גוש דן",
+    "stage": "מסחור טכנולוגיות",
+    "note": ""
+   },
+   "en": {
+    "field": "Technology transfer office",
+    "desc": "Licenses research and founds startups from Bar-Ilan University",
+    "city": "Ramat Gan",
+    "region": "Gush Dan",
+    "stage": "Technology transfer",
+    "note": ""
+   },
+   "place": {
+    "he": "רמת גן",
+    "en": "Ramat Gan"
+   },
+   "lat": 32.06067,
+   "lon": 34.82203,
+   "plat": 32.0684,
+   "plon": 34.8248
+  },
+  {
+   "name": "Carmel – University of Haifa Economic Corp.",
+   "cat": "tools",
+   "size": {
+    "he": "",
+    "en": ""
+   },
+   "founded": "",
+   "certainty": "medium",
+   "exchange": {
+    "he": "",
+    "en": ""
+   },
+   "he": {
+    "field": "חברת מסחור ידע",
+    "desc": "רישוי ידע והקמת סטארטאפים ממחקר של אוניברסיטת חיפה",
+    "city": "חיפה",
+    "region": "חיפה והקריות",
+    "stage": "מסחור טכנולוגיות",
+    "note": ""
+   },
+   "en": {
+    "field": "Technology transfer office",
+    "desc": "Licenses research and founds startups from the University of Haifa",
+    "city": "Haifa",
+    "region": "Haifa & Krayot",
+    "stage": "Technology transfer",
+    "note": ""
+   },
+   "place": {
+    "he": "חיפה",
+    "en": "Haifa"
+   },
+   "lat": 32.78754,
+   "lon": 34.98768,
+   "plat": 32.794,
+   "plon": 34.9896
   }
  ]
 }

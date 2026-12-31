@@ -188,7 +188,7 @@ const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } 
 const placeLabel = d => d.place ? d.place[lang] : "";
 
 /* ---------- filtering ---------- */
-const norm = s => (s || "").toLocaleLowerCase();
+const norm = s => (s || "").toLocaleLowerCase().replace(/['’׳]/g, ""); // apostrophes don't matter in search
 function inRegion(d) {
   if (st.region === "all") return true;
   if (d.lat == null) return false;
