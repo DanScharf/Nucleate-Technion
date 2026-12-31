@@ -2,7 +2,14 @@
 
 // The WhatsApp link lives here and nowhere else: change it once, every button follows.
 window.NUCLEATE_WHATSAPP = "https://chat.whatsapp.com/G3W1YmnVYJpI4gkq1LAKXu";
-document.querySelectorAll("a[data-join]").forEach(a => { a.href = window.NUCLEATE_WHATSAPP; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll("a[data-join]").forEach(a => { a.href = window.NUCLEATE_WHATSAPP; a.target = "_blank"; a.rel = "noopener"; a.dataset.umamiEvent = "Join WhatsApp"; });
+
+// Visitor statistics (Umami, no cookies): https://cloud.umami.is. Counts only on the real site, not on test copies.
+(() => {
+  const s = document.createElement("script"); s.defer = true; s.src = "https://cloud.umami.is/script.js";
+  s.dataset.websiteId = "4c7476ca-82fd-42a9-8431-e84540afb843"; s.dataset.domains = "danscharf.github.io";
+  document.head.appendChild(s);
+})();
 
 // Hebrew wording for the menu, footer, front page and newsletter: "English text": "Hebrew text".
 // If you change an English sentence on a page, change it here too, or it stays in English.
